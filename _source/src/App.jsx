@@ -1,4 +1,4 @@
-import {useEffect, useMemo, useState} from 'react';
+import {useEffect, useMemo, useRef, useState} from 'react';
 import {Theme} from '@astryxdesign/core/theme';
 import {neutralTheme} from '@astryxdesign/theme-neutral/built';
 import {Button} from '@astryxdesign/core/Button';
@@ -58,19 +58,22 @@ function useReveal(lang) {
 
 function Nav({lang, setLang, t}) {
   const [solid, setSolid] = useState(false);
+  const [open, setOpen] = useState(false);
   useEffect(() => {
     const on = () => setSolid(scrollY > 24);
     on(); addEventListener('scroll', on, {passive: true});
     return () => removeEventListener('scroll', on);
   }, []);
   return (
-    <header className={'nav' + (solid ? ' solid' : '')}>
+    <header className={'nav' + (solid ? ' solid' : '') + (open ? ' open' : '')}>
       <div className="nav-in">
         <a className="brand" href="/" aria-label={t.home}><img src="/logo-bianco.png" alt="ELX Entertainment" width="834" height="262" /></a>
-        <nav className="nav-links" aria-label="Main">{t.nav.map(([h, l], i) => <a key={h} href={h} aria-current={i === page ? 'page' : undefined}>{l}</a>)}</nav>
+        <nav className="nav-links" id="nav-links" aria-label="Main">{t.nav.map(([h, l], i) => <a key={h} href={h} aria-current={i === page ? 'page' : undefined}>{l}</a>)}</nav>
         <div className="nav-end">
           <LangSwitch lang={lang} setLang={setLang} t={t} />
           <a className="nav-cta" href="#contatti">{t.navCta}<span aria-hidden="true">→</span></a>
+          {/* phone only: opens the page links, which the bar hides below 760px */}
+          <button type="button" className="burger" aria-expanded={open} aria-controls="nav-links" aria-label="Menu" onClick={() => setOpen(!open)}><i /><i /></button>
         </div>
       </div>
     </header>
@@ -78,8 +81,19 @@ function Nav({lang, setLang, t}) {
 }
 
 function Bento({b, cta, href}) {
+  const ref = useRef(null);
+  // phones show the grid scaled down to fit: the scale is the free width over the grid's own fixed width
+  useEffect(() => {
+    const el = ref.current, fit = () => {
+      const p = el.parentElement, k = Math.min(1, (p.clientWidth - 2 * parseFloat(getComputedStyle(p).paddingLeft)) / el.offsetWidth);
+      el.style.setProperty('--bz', k);
+      el.style.setProperty('--bzm', `${-el.offsetHeight * (1 - k)}px`); // scaling does not shrink the box, so pull up what follows
+    };
+    fit(); addEventListener('resize', fit);
+    return () => removeEventListener('resize', fit);
+  }, []);
   return (
-    <div className="bento r">
+    <div className="bento r" ref={ref}>
       <article className="card integ">
         <h3 className="card-t">{b.integ.t}</h3>
         <div className="flow-d">
