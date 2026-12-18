@@ -1,0 +1,41 @@
+# Builds the site in _source/ and publishes the built files at the repository root,
+# which GitHub Pages serves. Runs when the source changes, or by hand from the Actions tab.
+name: Build site
+on:
+  push:
+    branches: [main]
+    paths: ['_source/**', '.github/workflows/build.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: build-site
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build
+        working-directory: _source
+        run: |
+          mkdir -p public
+          cp ../favicon* ../android-chrome-* ../apple-touch-icon.png ../logo-bianco.png public/
+          npm install --no-audit --no-fund
+          npm run build
+      - name: Publish built files at the root
+        run: |
+          rm -rf assets
+          cp -R _source/dist/. .
+          # one folder per menu page, so direct links like /pricing work on GitHub Pages
+          for p in sectors how-we-work pricing about; do mkdir -p $p; cp _source/dist/index.html $p/index.html; done
+          rm -rf _source/dist _source/node_modules
+          git checkout -- _source
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898283+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          git diff --cached --quiet || git commit -m 'Build site from _source'
+          git push
