@@ -272,14 +272,13 @@ p{margin:0;max-width:60ch}
   .hero{padding-bottom:calc(66vw + var(--s5))}
   .ball{width:66vw;opacity:.9}
   .ball-fallback{width:60vw;margin-top:0;top:auto;bottom:var(--s3);right:-6%}
-  .bento-wrap{margin-top:var(--s8)}
+  .bento-wrap{margin-top:var(--s9)}
   .bento{grid-template-columns:minmax(0,1fr)}
   .sec{padding:var(--s9) 0 0}
   #contatti{padding-bottom:var(--s9)}
   .iso{--k:.78}
   .why-in,.sx,.us{grid-template-columns:minmax(0,1fr);gap:var(--s6)}
   .stages{grid-template-columns:minmax(0,1fr)}
-  .foot-grid{grid-template-columns:1fr}
 }
 .how-head{text-align:center}.how-head .h2{margin-inline:auto}
 .page-head{padding-top:calc(var(--s10) + 40px)}
@@ -313,3 +312,49 @@ p{margin:0;max-width:60ch}
 .plan-p:has(.plan-badge){display:flex;flex-wrap:wrap;align-items:center;gap:var(--s3) var(--s4)}
 .plan-badge{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;font:400 .8125rem/1.3 var(--font-body);color:var(--ink-2);letter-spacing:0}
 .plan-badge::before{content:"↺";display:grid;place-items:center;flex:none;width:22px;height:22px;border-radius:50%;background:oklch(58% 0.2 260 / .22);color:var(--accent-ink);font-size:.8125rem}
+/* phone only (desktop untouched): menu button, swipeable card rows, tighter contact box */
+.burger{display:none}
+@media (max-width:760px){
+  .nav-in{position:relative}
+  .burger{display:grid;place-content:center;gap:5px;width:34px;height:34px;padding:0;border:0;border-radius:50%;background:oklch(100% 0 0 / .08);cursor:pointer}
+  .burger i{display:block;width:14px;height:1.5px;border-radius:2px;background:var(--ink);transition:transform .25s var(--ease)}
+  .nav.open .burger i:first-child{transform:translateY(3.25px) rotate(45deg)}
+  .nav.open .burger i:last-child{transform:translateY(-3.25px) rotate(-45deg)}
+  .nav.open .nav-links{display:flex;flex-direction:column;gap:0;position:absolute;top:calc(100% + var(--s2));left:0;right:0;padding:var(--s2);border-radius:20px;border:1px solid oklch(100% 0 0 / .1);background:oklch(15% 0.035 262 / .92);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+  .nav.open .nav-links a{padding:var(--s3) var(--s4);font-size:1rem;border-radius:12px}
+  .nav.open .nav-links a[aria-current="page"]{background:oklch(100% 0 0 / .06)}
+  .nav-cta{padding:0 12px}
+  /* stages: slider kept, the four steps in a compact 2x2 grid so all fit on one screen */
+  .stages{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s2)}
+  .stage{padding:var(--s4);gap:var(--s2)}
+  .stage-n{font-size:1.75rem;margin-bottom:var(--s1)}
+  .stage .h3{font-size:1.05rem!important}
+  .stage p{font-size:.8125rem;line-height:1.45}
+  /* what we do: two cards per row, laid out at 560px and scaled down to the screen width (Bento sets --bz and the height it frees, --bzm) */
+  .bento{width:560px;grid-template-columns:repeat(2,minmax(0,1fr));transform:scale(var(--bz,.6));transform-origin:0 0;margin-bottom:var(--bzm,0)}
+  /* automations: half width like the rest, without the run log so it matches the card beside it */
+  .auto{grid-column:auto!important;min-height:0}
+  .auto .log{display:none}
+  .custom{grid-row:auto;flex-wrap:nowrap}
+  .tf{margin-bottom:var(--s5)}
+  .stages .stage.r.v,.stage{opacity:calc(.5 + .5 * var(--lit))}
+  /* sectors: tabs become a row of chips above the panel */
+  .sx-list{display:flex;gap:var(--s2);overflow-x:auto;margin-inline:calc(var(--pad) * -1);padding:0 var(--pad);scrollbar-width:none}
+  .sx-list::-webkit-scrollbar{display:none}
+  .sx-list button{width:auto;white-space:nowrap;padding:8px 14px;border:1px solid var(--rule-2);border-radius:999px;font-size:.9375rem}
+  .sx-list button[aria-pressed="true"]{background:var(--accent);border-color:transparent;color:#fff}
+  .sx-list .sx-custom[aria-pressed="true"]{color:#fff}
+  /* sectors: only the open panel takes space, so the gap to the next section stays the same whichever chip is chosen */
+  .sx-panel[aria-hidden]{display:none}
+  /* footer: brand on top, page links in two columns, then contact and the legal line */
+  .foot{padding:var(--s8) 0 var(--s5)}
+  .foot-grid{grid-template-columns:1fr;gap:var(--s6)}
+  .foot-brand p{max-width:none}
+  .foot-grid nav.foot-col{display:grid;grid-template-columns:1fr 1fr;gap:var(--s3) var(--s5)}
+  .foot-grid nav.foot-col h2{grid-column:1/-1;margin:0}
+  .foot-bar{border-top:0}
+  .foot-bar{flex-direction:column;align-items:center;text-align:center;gap:var(--s3);margin-top:var(--s6);padding-top:var(--s5)}
+  .foot-links{justify-content:center}
+  .end{padding:var(--s6) var(--s5)}
+  .end-row .astryx-button{width:100%}
+}
