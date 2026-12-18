@@ -63,7 +63,7 @@ export const pages = {
               'Your data stays yours',
             ]],
           ]},
-          {name: 'ELX Consulting', price: '$340', badge: 'Amortized if it becomes a project', featured: true, cta: 'Book a consultation', points: [
+          {name: 'ELX Consulting', price: '$340', badge: 'Amortized if it becomes a project', featured: true, href: '/consulting', cta: 'Book a consultation', points: [
             ['The session', [
               'Private session about your business and goals',
               'A review of the tools and processes you use today',
@@ -161,7 +161,7 @@ export const pages = {
               'I tuoi dati restano tuoi',
             ]],
           ]},
-          {name: 'ELX Consulting', price: '€290', badge: 'Ammortizzato se diventa un progetto', featured: true, cta: 'Prenota una consulenza', points: [
+          {name: 'ELX Consulting', price: '€290', badge: 'Ammortizzato se diventa un progetto', featured: true, href: '/consulting', cta: 'Prenota una consulenza', points: [
             ['La sessione', [
               'Sessione privata sulla tua attività e sui tuoi obiettivi',
               'Un\'analisi degli strumenti e dei processi che usi oggi',
