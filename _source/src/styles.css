@@ -272,7 +272,9 @@ p{margin:0;max-width:60ch}
   .hero{padding-bottom:calc(66vw + var(--s5))}
   .ball{width:66vw;opacity:.9}
   .ball-fallback{width:60vw;margin-top:0;top:auto;bottom:var(--s3);right:-6%}
-  .bento-wrap{margin-top:var(--s9)}
+  /* the moving line's pills sit flush on the bottom edge of the first screen (50px = ticker height minus its 12px bottom padding); 84px + that padding keeps 96px to the cards */
+  .ticker{margin-top:-50px}
+  .bento-wrap{margin-top:calc(var(--s9) - var(--s3))}
   .bento{grid-template-columns:minmax(0,1fr)}
   .sec{padding:var(--s9) 0 0}
   #contatti{padding-bottom:var(--s9)}
@@ -337,7 +339,7 @@ p{margin:0;max-width:60ch}
   .auto .log{display:none}
   .custom{grid-row:auto;flex-wrap:nowrap}
   .tf{margin-bottom:var(--s5)}
-  .stages .stage.r.v,.stage{opacity:calc(.5 + .5 * var(--lit))}
+  .stages .stage.r.v,.stage{opacity:calc(.3 + .7 * var(--lit))}
   /* sectors: tabs become a row of chips above the panel */
   .sx-list{display:flex;gap:var(--s2);overflow-x:auto;margin-inline:calc(var(--pad) * -1);padding:0 var(--pad);scrollbar-width:none}
   .sx-list::-webkit-scrollbar{display:none}
