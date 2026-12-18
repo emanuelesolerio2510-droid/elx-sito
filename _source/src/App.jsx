@@ -364,7 +364,7 @@ function PageBlock({b, t}) {
                     </div>
                   ))}
                 </div>
-                <a className="nav-cta" href={t.contact}>{x.cta}<span aria-hidden="true">→</span></a>
+                <a className="nav-cta" href={x.href || t.contact}>{x.cta}<span aria-hidden="true">→</span></a>
               </li>
             ))}
           </ul>
