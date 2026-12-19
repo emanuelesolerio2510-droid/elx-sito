@@ -26,7 +26,7 @@ export const copy = {
     },
     kicker: 'App, piattaforme e software su misura',
     h1: "Soluzioni digitali per l'intrattenimento.",
-    lead: "Lavoriamo con locali e operatori dell'intrattenimento su progetti digitali su misura. Dalla vita notturna all'ospitalità, fino agli eventi dal vivo.",
+    lead: "Lavoriamo con locali e operatori dell'intrattenimento su progetti digitali su misura. Dalla vita notturna all'ospitalità, fino agli eventi dal vivo.",
     ctaMain: 'Parliamo del tuo progetto',
     ctaHow: 'Cosa facciamo',
     tickerLabel: 'Cosa realizziamo',
