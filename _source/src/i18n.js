@@ -103,7 +103,7 @@ export const copy = {
   en: {
     lang: 'en',
     title: 'ELX Entertainment · Digital solutions for entertainment',
-    description: 'ELX Entertainment designs and builds apps, web platforms and custom software for venues, clubs, theatres, live events and hospitality.',
+    description: 'ELX Entertainment designs and builds apps, web platforms and custom software for venues in the entertainment industry and related businesses.',
     contact: mailto('New project', "Hi, we'd like to talk to you about a project.\n\nBusiness name:\nCity:\nWhat we need:\n"),
     skip: 'Skip to content',
     home: 'ELX Entertainment, back to top',

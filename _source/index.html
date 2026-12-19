@@ -28,7 +28,9 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@300;400;500;600&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<!-- fonts load without blocking the first paint -->
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Urbanist:wght@300;400;500;600&family=Instrument+Sans:wght@400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Urbanist:wght@300;400;500;600&family=Instrument+Sans:wght@400;500;600&display=swap"></noscript>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"ELX Entertainment","url":"https://elxentertainment.com/","logo":"https://elxentertainment.com/logo-bianco.png","email":"info@elxentertainment.com","founder":[{"@type":"Person","name":"Ludovico Fallace"},{"@type":"Person","name":"Emanuele Solerio"}]}</script>
 </head>
 <body>
