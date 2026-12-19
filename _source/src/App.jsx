@@ -417,7 +417,7 @@ export default function App() {
       <Nav lang={lang} setLang={setLang} t={t} />
       <main id="main">
         {paid ? (<>
-          <header className="page-top" id="top">
+          <header className="page-top paid-top" id="top">
             <div className="beam" aria-hidden="true" />
             <Glyphs />
             <div className="page-head wrap">
