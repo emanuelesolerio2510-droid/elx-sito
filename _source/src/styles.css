@@ -361,3 +361,4 @@ p{margin:0;max-width:60ch}
   .end-row .astryx-button{width:100%}
 }
 .paid{padding-bottom:var(--s9)}
+.paid .pg-grid{grid-template-columns:repeat(auto-fit,minmax(230px,1fr));max-width:980px;margin-inline:auto}
