@@ -296,7 +296,9 @@ function Copy({t}) {
 
 // Menu pages: each path shows one section on its own page. Unknown paths fall back to home.
 const PAGES = {'/sectors': 0, '/how-we-work': 1, '/pricing': 2, '/about': 3};
-const page = PAGES[location.pathname.replace(/\/$/, '')];
+const path = location.pathname.replace(/\/$/, '');
+const page = PAGES[path];
+const paid = path === '/payment-complete'; // where Stripe sends the customer after paying
 
 function How({t}) {
   return (
@@ -401,6 +403,8 @@ export default function App() {
   useEffect(() => {
     document.documentElement.lang = lang;
     document.title = t.title;
+    if (paid) document.title = `${t.paid.h} \u00b7 ELX Entertainment`;
+    if (paid) { const m = document.createElement('meta'); m.name = 'robots'; m.content = 'noindex'; document.head.append(m); }
     document.querySelector('meta[name="description"]')?.setAttribute('content', t.description);
     try { localStorage.setItem('elx-lang', lang); } catch {}
     const u = new URL(location.href);
@@ -411,7 +415,22 @@ export default function App() {
       <a className="skip" href="#main">{t.skip}</a>
       <Nav lang={lang} setLang={setLang} t={t} />
       <main id="main">
-        {page === undefined ? (<>
+        {paid ? (<>
+          <header className="page-top" id="top">
+            <div className="beam" aria-hidden="true" />
+            <Glyphs />
+            <div className="page-head wrap">
+              <Heading level={1} className="h2 page-h r">{t.paid.h}</Heading>
+              <Text type="large" color="secondary" as="p" display="block" className="page-lead r">{t.paid.lead}</Text>
+            </div>
+          </header>
+          <section className="sec pg paid">
+            <div className="wrap">
+              <ul className="pg-grid r">{t.paid.items.map(([h, d]) => <li key={h} className="glass"><h3 className="card-t">{h}</h3><p>{d}</p></li>)}</ul>
+              <div className="cta r"><Button label={t.paid.back} href="/" variant="primary" size="lg" className="btn-blue" /></div>
+            </div>
+          </section>
+        </>) : page === undefined ? (<>
         <section className="hero" id="top">
           <div className="beam" aria-hidden="true" />
           <Glyphs />
@@ -466,7 +485,7 @@ export default function App() {
           </header>
           {pages[lang][page].blocks.map((b, i) => <PageBlock key={i} b={b} t={t} />)}
         </>)}
-        <Contact t={t} />
+        {!paid && <Contact t={t} />}
       </main>
 
       <footer className="foot">

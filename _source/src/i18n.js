@@ -87,6 +87,11 @@ export const copy = {
     copied: 'Copiato',
     top: 'Torna su ↑',
     footPages: 'Pagine', footHome: 'Home', footContact: 'Contatti', sitemap: 'Mappa del sito', incl: 'Incluso', excl: 'Non incluso',
+    paid: {h: 'Pagamento completato', lead: 'Grazie. Abbiamo ricevuto il pagamento per la consulenza ELX Consulting.', back: 'Torna alla home', items: [
+      ['Ricevuta', "Stripe invia la ricevuta all'indirizzo email usato per il pagamento."],
+      ['Prossimo passo', 'Ti scriviamo via email per fissare giorno e ora della consulenza.'],
+      ['Domande', 'Scrivici a ' + MAIL + ' e rispondiamo noi.'],
+    ]},
   },
   en: {
     lang: 'en',
@@ -172,6 +177,11 @@ export const copy = {
     copied: 'Copied',
     top: 'Back to top ↑',
     footPages: 'Pages', footHome: 'Home', footContact: 'Contact', sitemap: 'Sitemap', incl: 'Included', excl: 'Not included',
+    paid: {h: 'Payment completed', lead: 'Thank you. We have received your payment for the ELX Consulting session.', back: 'Back to home', items: [
+      ['Receipt', 'Stripe sends the receipt to the email address you paid with.'],
+      ['Next step', 'We will email you to set the day and time of the session.'],
+      ['Questions', 'Write to ' + MAIL + ' and we will answer.'],
+    ]},
   },
 };
 
