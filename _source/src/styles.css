@@ -271,8 +271,8 @@ p{margin:0;max-width:60ch}
   .hero{align-items:flex-start;padding:calc(var(--s9) + var(--s4)) 0 var(--s10)}
   /* phone: ball sits low on the right, drifting across the free space, as on the current site */
   .hero{padding-bottom:calc(66vw + var(--s5))}
-  /* Italian labels are longer, so the 2nd hero button wraps under the 1st (36px + 12px gap): take that back so the section is as tall as the English one */
-  html[lang="it"] .hero{padding-bottom:calc(66vw + var(--s5) - 48px)}
+  /* Italian labels are longer, so the 2nd hero button wraps under the 1st (+48px) but its intro is one line shorter than the English one (-28px): net 20px, measured on an iPhone */
+  html[lang="it"] .hero{padding-bottom:calc(66vw + var(--s5) - 20px)}
   .ball{width:66vw;opacity:.9}
   .ball-fallback{width:60vw;margin-top:0;top:auto;bottom:var(--s3);right:-6%}
   /* the moving line's pills sit flush on the bottom edge of the first screen (50px = ticker height minus its 12px bottom padding); 84px + that padding keeps 96px to the cards */
