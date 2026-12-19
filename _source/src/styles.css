@@ -362,3 +362,4 @@ p{margin:0;max-width:60ch}
 }
 .paid{padding-bottom:var(--s9)}
 .paid .pg-grid{grid-template-columns:repeat(auto-fit,minmax(230px,1fr));max-width:980px;margin-inline:auto}
+@media (max-width:760px){.paid .wrap{display:flex;flex-direction:column}.paid .cta{order:-1;margin:0}}
