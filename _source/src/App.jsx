@@ -299,6 +299,7 @@ const PAGES = {'/sectors': 0, '/how-we-work': 1, '/pricing': 2, '/about': 3};
 const path = location.pathname.replace(/\/$/, '');
 const page = PAGES[path];
 const paid = path === '/payment-complete'; // where Stripe sends the customer after paying
+const policies = path === '/policies';
 
 function How({t}) {
   return (
@@ -404,6 +405,7 @@ export default function App() {
     document.documentElement.lang = lang;
     document.title = t.title;
     if (paid) document.title = `${t.paid.h} \u00b7 ELX Entertainment`;
+    else if (policies) document.title = `${t.policies.h} \u00b7 ELX Entertainment`;
     else if (page !== undefined) document.title = `${t.nav[page][1]} \u00b7 ELX Entertainment`;
     if (paid) { const m = document.createElement('meta'); m.name = 'robots'; m.content = 'noindex'; document.head.append(m); }
     document.querySelector('meta[name="description"]')?.setAttribute('content', t.description);
@@ -431,6 +433,15 @@ export default function App() {
               <div className="cta r"><Button label={t.paid.back} href="/" variant="primary" size="lg" className="btn-blue" /></div>
             </div>
           </section>
+        </>) : policies ? (<>
+          <header className="page-top" id="top">
+            <div className="beam" aria-hidden="true" />
+            <Glyphs />
+            <div className="page-head wrap">
+              <Heading level={1} className="h2 page-h r">{t.policies.h}</Heading>
+            </div>
+          </header>
+          {t.policies.blocks.map(([h, p]) => <PageBlock key={h} b={{h, p}} t={t} />)}
         </>) : page === undefined ? (<>
         <section className="hero" id="top">
           <div className="beam" aria-hidden="true" />
@@ -509,7 +520,7 @@ export default function App() {
           <div className="foot-bar">
             <span>© 2026 ELX Entertainment</span>
             {/* Quando disponibili, aggiungere ragione sociale, partita IVA e sede legale */}
-            <span className="foot-links"><a href="/sitemap.xml">{t.sitemap}</a><a href="#top">{t.top}</a></span>
+            <span className="foot-links"><a href="/policies">{t.policies.h}</a><a href="/sitemap.xml">{t.sitemap}</a><a href="#top">{t.top}</a></span>
           </div>
         </div>
       </footer>

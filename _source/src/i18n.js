@@ -87,6 +87,13 @@ export const copy = {
     copied: 'Copiato',
     top: 'Torna su ↑',
     footPages: 'Pagine', footHome: 'Home', footContact: 'Contatti', sitemap: 'Mappa del sito', incl: 'Incluso', excl: 'Non incluso',
+    policies: {h: 'Condizioni', blocks: [
+      ['Rimborsi della consulenza', 'Puoi disdire una consulenza ELX Consulting e ricevere il rimborso della quota fino a una settimana prima della sessione. Per disdire scrivi a ' + MAIL + '. I costi di elaborazione del pagamento non vengono rimborsati: la somma restituita è la quota della consulenza meno quei costi. Le disdette fatte a meno di una settimana dalla sessione non sono rimborsabili.'],
+      ['Pagamenti', 'I pagamenti per ELX Consulting sono elaborati da Stripe. Non vediamo e non conserviamo i dati della tua carta. Stripe ci comunica nome, indirizzo email, numero di telefono e conferma del pagamento.'],
+      ['Progetti dopo la consulenza', 'La consulenza è una sessione a pagamento. Un eventuale progetto successivo viene concordato per iscritto, con ambito, prezzo e tempi, prima dell\'inizio dei lavori. Se la consulenza diventa un progetto, la quota non viene scalata dal prezzo: viene aggiunta in piccole parti alle rate del progetto fino a essere completamente ammortizzata.'],
+      ['Privacy', 'Quando ci scrivi o paghi, usiamo nome, email, numero di telefono e messaggio solo per risponderti, svolgere il lavoro e conservare i documenti richiesti dalla legge. Puoi chiederci di accedere ai tuoi dati, correggerli o cancellarli scrivendo a ' + MAIL + ' e puoi presentare reclamo al Garante per la protezione dei dati personali.'],
+      ['Cookie e dati nel browser', 'Il browser conserva la lingua che scegli, così alla visita successiva il sito si apre in quella lingua. I caratteri vengono caricati da Google Fonts, quindi Google riceve il tuo indirizzo IP quando la pagina si carica.'],
+    ]},
     paid: {h: 'Pagamento completato', lead: 'Grazie. Abbiamo ricevuto il pagamento per la consulenza ELX Consulting.', back: 'Torna alla home', items: [
       ['Ricevuta', "Stripe invia la ricevuta all'indirizzo email usato per il pagamento."],
       ['Prossimo passo', 'Ti scriviamo via email per fissare giorno e ora della consulenza.'],
@@ -177,6 +184,13 @@ export const copy = {
     copied: 'Copied',
     top: 'Back to top ↑',
     footPages: 'Pages', footHome: 'Home', footContact: 'Contact', sitemap: 'Sitemap', incl: 'Included', excl: 'Not included',
+    policies: {h: 'Policies', blocks: [
+      ['Consulting refunds', 'You can cancel an ELX Consulting session and get the consulting fee back up to one week before the session. To cancel, write to ' + MAIL + '. Payment processing fees are not refunded, so the amount returned is the consulting fee minus those fees. Cancellations made less than one week before the session are not refunded.'],
+      ['Payments', 'Payments for ELX Consulting are processed by Stripe. We never see or store your card details. Stripe shares with us your name, email address, phone number and the payment confirmation.'],
+      ['Projects after the consultation', 'The consultation is a paid session. Any project that follows is agreed in writing, with scope, price and timeline, before work starts. If the consultation becomes a project, its fee is not deducted from the project price: it is added in small parts to the project installments until it is fully amortized.'],
+      ['Privacy', 'When you write to us or pay, we use your name, email address, phone number and message only to reply, to do the work and to keep the records the law requires. You can ask us to access, correct or delete your data by writing to ' + MAIL + ', and you can complain to the Italian data protection authority (Garante per la protezione dei dati personali).'],
+      ['Cookies and browser storage', 'Your browser stores the language you choose so the site opens in it next time. The fonts load from Google Fonts, so Google receives your IP address when the page loads.'],
+    ]},
     paid: {h: 'Payment completed', lead: 'Thank you. We have received your payment for the ELX Consulting session.', back: 'Back to home', items: [
       ['Receipt', 'Stripe sends the receipt to the email address you paid with.'],
       ['Next step', 'We will email you to set the day and time of the session.'],
