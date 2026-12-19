@@ -452,7 +452,7 @@ export default function App() {
             <Text type="large" color="secondary" as="p" display="block" className="lead r">{t.lead}</Text>
             <div className="cta r">
               <Button label={t.ctaMain} href={t.contact} variant="primary" size="lg" className="btn-blue" />
-              <Button label={t.ctaHow} href="#cosa" variant="ghost" size="lg" />
+              <Button label={t.ctaHow} href="#what-we-do" variant="ghost" size="lg" />
             </div>
           </div>
         </section>
@@ -465,7 +465,7 @@ export default function App() {
           ))}
         </div>
 
-        <div className="wrap bento-wrap" id="cosa"><Bento b={t.bento} cta={t.ctaMain} href={t.contact} /></div>
+        <div className="wrap bento-wrap" id="what-we-do"><Bento b={t.bento} cta={t.ctaMain} href={t.contact} /></div>
 
         <section className="sec why">
           <div className="wrap why-in">
