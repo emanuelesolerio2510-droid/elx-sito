@@ -404,6 +404,7 @@ export default function App() {
     document.documentElement.lang = lang;
     document.title = t.title;
     if (paid) document.title = `${t.paid.h} \u00b7 ELX Entertainment`;
+    else if (page !== undefined) document.title = `${t.nav[page][1]} \u00b7 ELX Entertainment`;
     if (paid) { const m = document.createElement('meta'); m.name = 'robots'; m.content = 'noindex'; document.head.append(m); }
     document.querySelector('meta[name="description"]')?.setAttribute('content', t.description);
     try { localStorage.setItem('elx-lang', lang); } catch {}

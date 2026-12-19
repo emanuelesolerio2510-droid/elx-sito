@@ -31,7 +31,13 @@ jobs:
           rm -rf assets
           cp -R _source/dist/. .
           # one folder per menu page, so direct links like /pricing work on GitHub Pages
-          for p in sectors how-we-work pricing about payment-complete; do mkdir -p $p; cp _source/dist/index.html $p/index.html; done
+          for p in sectors how-we-work pricing about payment-complete; do
+            mkdir -p $p
+            # each page names itself as canonical, so Google does not fold them into the home page
+            sed -e "/rel=\"canonical\"/s#com/\"#com/$p/\"#" -e "/property=\"og:url\"/s#com/\"#com/$p/\"#" _source/dist/index.html > $p/index.html
+          done
+          # the payment confirmation stays out of search results
+          sed -i 's#content="index,follow,max-image-preview:large"#content="noindex"#' payment-complete/index.html
           rm -rf _source/dist _source/node_modules
           git checkout -- _source
           git config user.name 'github-actions[bot]'
