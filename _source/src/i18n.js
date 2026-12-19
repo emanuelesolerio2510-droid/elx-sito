@@ -6,7 +6,7 @@ export const copy = {
   it: {
     lang: 'it',
     title: "ELX Entertainment · Soluzioni digitali per l'intrattenimento",
-    description: "ELX Entertainment progetta e sviluppa app, piattaforme web e software su misura per locali, club, teatri, eventi e ospitalità.",
+    description: "ELX Entertainment progetta e sviluppa app, piattaforme web e software su misura per locali del settore dell'intrattenimento e attività collegate.",
     contact: mailto('Nuovo progetto', "Ciao, vorremmo parlarvi di un progetto.\n\nNome dell'attività:\nCittà:\nDi cosa avremmo bisogno:\n"),
     skip: 'Vai al contenuto',
     home: "ELX Entertainment, torna all'inizio",
@@ -92,7 +92,7 @@ export const copy = {
       ['Pagamenti', 'I pagamenti per ELX Consulting sono elaborati da Stripe. Non vediamo e non conserviamo i dati della tua carta. Stripe ci comunica nome, indirizzo email, numero di telefono e conferma del pagamento.'],
       ['Progetti dopo la consulenza', 'La consulenza è una sessione a pagamento. Un eventuale progetto successivo viene concordato per iscritto, con ambito, prezzo e tempi, prima dell\'inizio dei lavori. Se la consulenza diventa un progetto, la quota non viene scalata dal prezzo: viene aggiunta in piccole parti alle rate del progetto fino a essere completamente ammortizzata.'],
       ['Privacy', 'Quando ci scrivi o paghi, usiamo nome, email, numero di telefono e messaggio solo per risponderti, svolgere il lavoro e conservare i documenti richiesti dalla legge. Puoi chiederci di accedere ai tuoi dati, correggerli o cancellarli scrivendo a ' + MAIL + ' e puoi presentare reclamo al Garante per la protezione dei dati personali.'],
-      ['Cookie e dati nel browser', 'Il browser conserva la lingua che scegli, così alla visita successiva il sito si apre in quella lingua. I caratteri vengono caricati da Google Fonts, quindi Google riceve il tuo indirizzo IP quando la pagina si carica.'],
+      ['Caratteri', 'I caratteri vengono caricati da Google Fonts, quindi Google riceve il tuo indirizzo IP quando la pagina si carica.'],
     ]},
     paid: {h: 'Pagamento completato', lead: 'Grazie. Abbiamo ricevuto il pagamento per la consulenza ELX Consulting.', back: 'Torna alla home', items: [
       ['Ricevuta', "Stripe invia la ricevuta all'indirizzo email usato per il pagamento."],
@@ -189,7 +189,7 @@ export const copy = {
       ['Payments', 'Payments for ELX Consulting are processed by Stripe. We never see or store your card details. Stripe shares with us your name, email address, phone number and the payment confirmation.'],
       ['Projects after the consultation', 'The consultation is a paid session. Any project that follows is agreed in writing, with scope, price and timeline, before work starts. If the consultation becomes a project, its fee is not deducted from the project price: it is added in small parts to the project installments until it is fully amortized.'],
       ['Privacy', 'When you write to us or pay, we use your name, email address, phone number and message only to reply, to do the work and to keep the records the law requires. You can ask us to access, correct or delete your data by writing to ' + MAIL + ', and you can complain to the Italian data protection authority (Garante per la protezione dei dati personali).'],
-      ['Cookies and browser storage', 'Your browser stores the language you choose so the site opens in it next time. The fonts load from Google Fonts, so Google receives your IP address when the page loads.'],
+      ['Fonts', 'The fonts load from Google Fonts, so Google receives your IP address when the page loads.'],
     ]},
     paid: {h: 'Payment completed', lead: 'Thank you. We have received your payment for the ELX Consulting session.', back: 'Back to home', items: [
       ['Receipt', 'Stripe sends the receipt to the email address you paid with.'],

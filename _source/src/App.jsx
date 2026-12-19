@@ -9,12 +9,10 @@ import Ball from './Ball.jsx';
 import {copy, MAIL} from './i18n.js';
 import {pages} from './pages.js';
 
-function initialLang() {
-  const q = new URLSearchParams(location.search).get('lang');
-  if (q === 'it' || q === 'en') return q;
-  try { const s = localStorage.getItem('elx-lang'); if (s === 'it' || s === 'en') return s; } catch {}
-  return 'en';
-}
+// The address decides the language: /it/... is Italian, everything else English.
+const IT = /^\/it(\/|$)/.test(location.pathname);
+const pre = IT ? '/it' : '';
+if (!IT && new URLSearchParams(location.search).get('lang') === 'it') location.replace('/it' + location.pathname + location.hash); // old ?lang=it links
 
 const FlagIT = () => (
   <svg viewBox="0 0 3 2" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="1" height="2" fill="#009246"/><rect x="1" width="1" height="2" fill="#f1f2f1"/><rect x="2" width="1" height="2" fill="#ce2b37"/></svg>
@@ -28,11 +26,13 @@ const FlagUS = () => (
   </svg>
 );
 
-function LangSwitch({lang, setLang, t}) {
+function LangSwitch({lang, t}) {
+  // each language lives at its own address, so the flags go to the same page in the other language
+  const go = (to) => { if (to !== lang) location.assign((to === 'it' ? '/it' : '') + (path || '') + '/' + location.hash); };
   return (
     <div className="langs" role="group" aria-label={t.langLabel}>
-      <button type="button" className="flag" aria-pressed={lang === 'it'} lang="it" aria-label="Italiano" title="Italiano" onClick={() => setLang('it')}><FlagIT /></button>
-      <button type="button" className="flag" aria-pressed={lang === 'en'} lang="en" aria-label="English" title="English" onClick={() => setLang('en')}><FlagUS /></button>
+      <button type="button" className="flag" aria-pressed={lang === 'it'} lang="it" aria-label="Italiano" title="Italiano" onClick={() => go('it')}><FlagIT /></button>
+      <button type="button" className="flag" aria-pressed={lang === 'en'} lang="en" aria-label="English" title="English" onClick={() => go('en')}><FlagUS /></button>
     </div>
   );
 }
@@ -56,7 +56,7 @@ function useReveal(lang) {
   }, [lang]);
 }
 
-function Nav({lang, setLang, t}) {
+function Nav({lang, t}) {
   const [solid, setSolid] = useState(false);
   const [open, setOpen] = useState(false);
   useEffect(() => {
@@ -67,10 +67,10 @@ function Nav({lang, setLang, t}) {
   return (
     <header className={'nav' + (solid ? ' solid' : '') + (open ? ' open' : '')}>
       <div className="nav-in">
-        <a className="brand" href="/" aria-label={t.home}><img src="/logo-bianco.png" alt="ELX Entertainment" width="834" height="262" /></a>
-        <nav className="nav-links" id="nav-links" aria-label="Main">{t.nav.map(([h, l], i) => <a key={h} href={h} aria-current={i === page ? 'page' : undefined}>{l}</a>)}</nav>
+        <a className="brand" href={pre + '/'} aria-label={t.home}><img src="/logo-bianco.png" alt="ELX Entertainment" width="834" height="262" /></a>
+        <nav className="nav-links" id="nav-links" aria-label="Main">{t.nav.map(([h, l], i) => <a key={h} href={pre + h} aria-current={i === page ? 'page' : undefined}>{l}</a>)}</nav>
         <div className="nav-end">
-          <LangSwitch lang={lang} setLang={setLang} t={t} />
+          <LangSwitch lang={lang} t={t} />
           <a className="nav-cta" href="#contatti">{t.navCta}<span aria-hidden="true">→</span></a>
           {/* phone only: opens the page links, which the bar hides below 760px */}
           <button type="button" className="burger" aria-expanded={open} aria-controls="nav-links" aria-label="Menu" onClick={() => setOpen(!open)}><i /><i /></button>
@@ -296,7 +296,7 @@ function Copy({t}) {
 
 // Menu pages: each path shows one section on its own page. Unknown paths fall back to home.
 const PAGES = {'/sectors': 0, '/how-we-work': 1, '/pricing': 2, '/about': 3};
-const path = location.pathname.replace(/\/$/, '');
+const path = location.pathname.replace(/^\/it(?=\/|$)/, '').replace(/\/$/, '');
 const page = PAGES[path];
 const paid = path === '/payment-complete'; // where Stripe sends the customer after paying
 const policies = path === '/policies';
@@ -398,7 +398,7 @@ function PageBlock({b, t}) {
 }
 
 export default function App() {
-  const [lang, setLang] = useState(initialLang);
+  const lang = IT ? 'it' : 'en';
   const t = copy[lang];
   useReveal(lang);
   useEffect(() => {
@@ -408,15 +408,11 @@ export default function App() {
     else if (policies) document.title = `${t.policies.h} \u00b7 ELX Entertainment`;
     else if (page !== undefined) document.title = `${t.nav[page][1]} \u00b7 ELX Entertainment`;
     if (paid) { const m = document.createElement('meta'); m.name = 'robots'; m.content = 'noindex'; document.head.append(m); }
-    document.querySelector('meta[name="description"]')?.setAttribute('content', t.description);
-    try { localStorage.setItem('elx-lang', lang); } catch {}
-    const u = new URL(location.href);
-    if (u.searchParams.has('lang')) { u.searchParams.set('lang', lang); history.replaceState(null, '', u); }
   }, [lang, t]);
   return (
     <Theme theme={neutralTheme} mode="dark">
       <a className="skip" href="#main">{t.skip}</a>
-      <Nav lang={lang} setLang={setLang} t={t} />
+      <Nav lang={lang} t={t} />
       <main id="main">
         {paid ? (<>
           <header className="page-top paid-top" id="top">
@@ -430,7 +426,7 @@ export default function App() {
           <section className="sec pg paid">
             <div className="wrap">
               <ul className="pg-grid r">{t.paid.items.map(([h, d]) => <li key={h} className="glass"><h3 className="card-t">{h}</h3><p>{d}</p></li>)}</ul>
-              <div className="cta r"><Button label={t.paid.back} href="/" variant="primary" size="lg" className="btn-blue" /></div>
+              <div className="cta r"><Button label={t.paid.back} href={pre + '/'} variant="primary" size="lg" className="btn-blue" /></div>
             </div>
           </section>
         </>) : policies ? (<>
@@ -504,13 +500,13 @@ export default function App() {
         <div className="wrap">
           <div className="foot-grid">
             <div className="foot-brand">
-              <a href="/" aria-label={t.home}><img src="/logo-bianco.png" alt="ELX Entertainment" width="834" height="262" /></a>
+              <a href={pre + '/'} aria-label={t.home}><img src="/logo-bianco.png" alt="ELX Entertainment" width="834" height="262" /></a>
               <p>{t.h1}</p>
             </div>
             <nav className="foot-col" aria-label={t.footPages}>
               <h2>{t.footPages}</h2>
-              <a href="/">{t.footHome}</a>
-              {t.nav.map(([h, l]) => <a key={h} href={h}>{l}</a>)}
+              <a href={pre + '/'}>{t.footHome}</a>
+              {t.nav.map(([h, l]) => <a key={h} href={pre + h}>{l}</a>)}
             </nav>
             <div className="foot-col">
               <h2>{t.footContact}</h2>
@@ -520,7 +516,7 @@ export default function App() {
           <div className="foot-bar">
             <span>© 2026 ELX Entertainment</span>
             {/* Quando disponibili, aggiungere ragione sociale, partita IVA e sede legale */}
-            <span className="foot-links"><a href="/policies">{t.policies.h}</a><a href="/sitemap.xml">{t.sitemap}</a><a href="#top">{t.top}</a></span>
+            <span className="foot-links"><a href={pre + '/policies'}>{t.policies.h}</a><a href="/sitemap.xml">{t.sitemap}</a><a href="#top">{t.top}</a></span>
           </div>
         </div>
       </footer>
