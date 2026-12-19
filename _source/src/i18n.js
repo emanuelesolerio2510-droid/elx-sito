@@ -87,7 +87,7 @@ export const copy = {
     copied: 'Copiato',
     top: 'Torna su ↑',
     footPages: 'Pagine', footHome: 'Home', footContact: 'Contatti', sitemap: 'Mappa del sito', incl: 'Incluso', excl: 'Non incluso',
-    policies: {h: 'Condizioni', blocks: [
+    policies: {h: 'Policies', blocks: [
       ['Rimborsi della consulenza', 'Puoi disdire una consulenza ELX Consulting e ricevere il rimborso della quota fino a una settimana prima della sessione. Per disdire scrivi a ' + MAIL + '. I costi di elaborazione del pagamento non vengono rimborsati: la somma restituita è la quota della consulenza meno quei costi. Le disdette fatte a meno di una settimana dalla sessione non sono rimborsabili.'],
       ['Pagamenti', 'I pagamenti per ELX Consulting sono elaborati da Stripe. Non vediamo e non conserviamo i dati della tua carta. Stripe ci comunica nome, indirizzo email, numero di telefono e conferma del pagamento.'],
       ['Progetti dopo la consulenza', 'La consulenza è una sessione a pagamento. Un eventuale progetto successivo viene concordato per iscritto, con ambito, prezzo e tempi, prima dell\'inizio dei lavori. Se la consulenza diventa un progetto, la quota non viene scalata dal prezzo: viene aggiunta in piccole parti alle rate del progetto fino a essere completamente ammortizzata.'],
