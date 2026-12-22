@@ -295,6 +295,66 @@ p{margin:0;max-width:60ch}
 .pg-grid{list-style:none;margin:var(--s6) 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:var(--s4)}
 .pg-grid li{padding:var(--s5)}
 .pg-grid p{margin:var(--s2) 0 0;font-size:.9375rem;color:var(--ink-3)}
+/* four steps as tagged cards: four across, two on narrower screens, one on phones */
+.pg-grid.pg-flow{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:1023px){.pg-grid.pg-flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.pg-grid.pg-flow{grid-template-columns:minmax(0,1fr)}}
+/* How we work: the three-box rows after the steps fill the whole width instead of leaving a gap on the right */
+.pg:has(.pg-flow)~.pg .pg-grid{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.pg-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:var(--s7);align-items:center}
+.pg-split .h2{white-space:pre-line}
+.menu-page .pg-split .pg-p{color:var(--ink)!important}
+.pg-split+.pg-flow{margin-top:var(--s8)}
+/* macOS Terminal in dark mode: neutral greys on purpose, so the window stands apart from the navy page */
+.term{border-radius:12px;overflow:hidden;border:1px solid #4a4a4c;background:#1e1e1e;box-shadow:0 24px 48px -16px rgb(0 0 0 / .7)}
+.term-bar{display:flex;gap:8px;padding:11px 14px;background:#38383a;border-bottom:1px solid #000}
+.term-bar i{width:12px;height:12px;border-radius:50%;background:#ff5f57}.term-bar i:nth-child(2){background:#febc2e}.term-bar i:nth-child(3){background:#28c840}
+.term pre{margin:0;padding:var(--s4);font:400 13px/1.9 ui-monospace,SFMono-Regular,Menlo,monospace;color:#d1d1d6;white-space:pre-wrap}
+.term pre span{display:block}
+/* only the "Last login" row copies macOS Terminal exactly: small white Menlo, tight under the bar at the left edge */
+.pg-split .term.term pre,.term.term pre{padding-top:4px}
+.term pre span.login{margin-left:-16px;font:400 12px/1.4 Menlo,ui-monospace,SFMono-Regular,monospace;color:#ececec;margin-bottom:var(--s2)}
+/* plays once: output appears line by line, commands are typed, then the window stays still */
+.term pre span{animation:t-show 0s var(--d) both}
+.term pre span.cmd{width:max-content;max-width:100%;animation:t-type .6s steps(24) var(--d) backwards}
+.term b{animation:t-blink 1s steps(1) infinite}
+@keyframes t-show{from{visibility:hidden}to{visibility:visible}}
+@keyframes t-type{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+@keyframes t-blink{50%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.term pre span,.term b{animation:none!important}}
+.term .cmd{color:#fff}
+.term em{font-style:normal}.term .t-ok{color:#32d74b}.term .t-key{color:#64d2ff}.term .t-str{color:#ffd60a}.term .t-opt{color:#bf8cff}
+.term pre span.bar{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* 19 characters wide: the size follows the window so it never gets cut */
+.term pre{container-type:inline-size}
+.term pre span.art{white-space:pre;font-size:min(22px,calc(100cqw / 13));line-height:1.15;color:var(--accent);font-weight:700;margin:var(--s3) 0}
+.term b{display:inline-block;width:8px;height:15px;vertical-align:text-bottom;background:#d1d1d6}
+/* desktop: the terminal is the right half of the content, 500px tall (the proportion of aikido.dev's side panel) */
+@media (min-width:861px){
+  .pg-split{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+  .pg-split .term{align-self:stretch;max-width:none;min-height:500px}
+  .pg-split .term pre{padding:var(--s5);font-size:14px}
+}
+/* desktop: the window ends at the bottom of the first screen and scrolls inside, like a real terminal */
+@media (min-width:861px){
+  .menu-page .pg:has(.pg-split){padding-top:var(--s5)}
+  .pg-split .term{min-height:0;height:calc(100svh - 299px);align-self:start;display:flex;flex-direction:column}
+  .pg-split .term pre{flex:1;min-height:0;overflow-y:auto;position:relative;scroll-behavior:smooth;scrollbar-width:none}
+  .pg-split .term.term pre{font-size:14px;line-height:1.9;padding-bottom:var(--s4)}
+  .pg-split .term pre span.art{font-size:min(16px,1.15em);margin:var(--s2) 0}
+}
+@media (max-width:860px){.pg-split{grid-template-columns:minmax(0,1fr)}}
+/* tagged cards, aikido.dev layout, sober: same navy and one blue on the first three, the last filled with the button blue */
+.menu-page .pg-grid.pg-tags li{display:flex;flex-direction:column;align-items:flex-start;min-height:340px;padding:24px;border-radius:14px;border:0;background:var(--card)}
+.menu-page .pg-tags .tag{display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:6px;background:oklch(99% .005 262 / .07);color:var(--ink);font-size:15px;line-height:1.2}
+.menu-page .pg-tags .tag::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--accent-ink)}
+/* fourth card: fine grain over a diagonal sheen, like aikido.dev's last tile */
+.menu-page .pg-grid.pg-tags li:last-child{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E"),linear-gradient(160deg,oklch(48% .18 262) 30%,var(--accent) 65%,oklch(72% .15 250));background-blend-mode:overlay,normal}
+.menu-page.menu-page .pg-grid.pg-tags li:last-child p{color:#fff}
+.menu-page .pg-grid.pg-tags li:last-child .tag{background:oklch(99% .005 262 / .18)}
+.menu-page .pg-grid.pg-tags li:last-child .tag::before{background:#fff}
+.menu-page .pg-grid.pg-tags .card-t{margin-top:var(--s8);font-size:26px;font-weight:400;-webkit-text-stroke:.25px currentColor;line-height:1.1;color:var(--ink)}
+.menu-page.menu-page .pg-grid.pg-tags p{margin-top:var(--s4);color:var(--ink-2)}
 .pg-center{text-align:center}.pg-center .h2{margin-inline:auto}
 .pg-logos{list-style:none;margin:var(--s6) 0 0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:var(--s5) 72px}
 .pg-logos li{display:flex;flex-direction:column;align-items:center;gap:6px;font:400 12px/1.2 -apple-system,BlinkMacSystemFont,system-ui,sans-serif;color:var(--ink-2,var(--ink))}
@@ -307,15 +367,17 @@ p{margin:0;max-width:60ch}
 .pg-people{margin-top:var(--s6);max-width:620px}
 .pg-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:var(--s7) var(--s9)}
 .offers{list-style:none;max-width:980px;margin:0 auto;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:var(--s5)}
+.menu-page .page-head{padding-top:var(--s10)}
+.menu-page .page-h{font-weight:400!important}
 .page-head{text-align:center}.page-h,.page-lead{margin-inline:auto}
 .page-top{position:relative;overflow:clip;padding-bottom:var(--s6)}
 .page-top .page-head{position:relative;z-index:1}
 .page-top .beam,.page-top .glyphs{-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent)}
 .foot-links{display:flex;gap:var(--s5)}
-.offer{display:flex;flex-direction:column;align-items:flex-start;padding:var(--s6) var(--s5);border-radius:var(--radius)}
-.offer.hi{background:oklch(40% 0.14 258 / .12)}
+.offer{display:flex;flex-direction:column;align-items:center;gap:var(--s5)}
+.offer-card{flex:1;width:100%;display:flex;flex-direction:column;align-items:flex-start;padding:var(--s6) var(--s5);border-radius:var(--radius)}
 .offer .plan-n{margin:0}
-.offer-groups{width:100%;flex:1;margin:var(--s5) 0 var(--s6);display:grid;gap:var(--s5);align-content:start}
+.offer-groups{width:100%;flex:1;margin:var(--s5) 0 0;display:grid;gap:var(--s5);align-content:start}
 .offer-g{margin:0 0 var(--s2);font:500 .75rem/1.2 var(--font-body);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
 .offer-list{list-style:none;margin:0;padding:0}
 .offer-list li{display:flex;gap:var(--s3);padding:var(--s2) 0;font-size:.9375rem;color:var(--ink-2)}
@@ -373,3 +435,281 @@ p{margin:0;max-width:60ch}
 .paid .pg-grid{grid-template-columns:repeat(auto-fit,minmax(230px,1fr));max-width:980px;margin-inline:auto}
 @media (max-width:760px){.paid{padding-top:0}.paid .wrap{display:flex;flex-direction:column}.paid .cta{order:-1;margin:0}.paid .pg-grid{width:100%;grid-template-columns:minmax(0,1fr);gap:var(--s2);margin-top:var(--s6)}.paid .pg-grid li{padding:var(--s4)}.paid-top .page-head{padding-top:calc(var(--s9) + var(--s2))}}
 .paid .pg-grid li:nth-child(2){border-color:var(--accent-ink)}.paid .pg-grid li:nth-child(2) .card-t{color:var(--accent-ink)}
+
+/* menu pages: intro and box text at 17px, small titles at 19px */
+.menu-page .page-lead,.menu-page .pg-p{font-size:17px;line-height:1.5;max-width:667px}
+.menu-page.menu-page .pg-grid p,.menu-page .offer-list li,.menu-page .plan-note,.menu-page .prole{font-size:17px;line-height:1.5}
+.menu-page .pg-grid .card-t,.menu-page .pname{font-size:19px}
+/* How we work: larger intro beside the terminal, then the MCP line */
+.pg-soon{margin:var(--s7) 0 0;font:400 1.5rem/1.3 var(--font-display);color:var(--ink)}
+
+/* after launch: the climbing half of a parabola, with one stop per service */
+.arc{position:relative;height:600px;margin-top:var(--s7)}
+.arc>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;background:repeating-linear-gradient(to right,var(--rule) 0 1px,transparent 1px 40px),repeating-linear-gradient(to top,var(--rule) 0 1px,transparent 1px 40px)}
+.arc-line.arc-tail{stroke-dasharray:0 7 9 7 9 7 9 999;stroke-linecap:butt}
+.arc-thread{fill:none;vector-effect:non-scaling-stroke}
+.arc-thread{stroke:url(#arc-fade);stroke-width:1.5}
+.arc-line{fill:none;stroke:url(#arc-end);stroke-width:2.5;shape-rendering:geometricPrecision;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.arc-zero{position:absolute;left:-7px;bottom:-7px;width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 0 0 6px oklch(58% .2 260 / .35)}
+.arc-label{position:absolute;left:0;top:calc(100% + 14px);font:400 19px/1.2 var(--font-display);color:var(--ink)}
+.arc ol{list-style:none;margin:0;padding:0}
+.arc li{position:absolute;left:var(--x);top:var(--y);width:21%;transform:translate(-100%,-100%);padding:0 var(--s2) var(--s4) 0;text-align:center}
+.arc li::before{content:'';position:absolute;right:-4px;bottom:-4px;width:8px;height:8px;border-radius:50%;background:var(--accent)}
+/* desktop: 2nd and 4th hang under the curve; the 4th sits left of its dot, lowered to clear the line */
+@media (min-width:861px){
+  .arc li:nth-child(even){transform:none;padding:var(--s3) 0 0 var(--s2)}
+  .arc li:nth-child(even)::before{left:-4px;top:-4px;right:auto;bottom:auto}
+  .arc li:nth-child(4){transform:translateX(-100%);padding:64px var(--s2) 0 0}
+  .arc li:nth-child(4)::before{left:auto;right:-4px}
+  .arc li:first-child{width:19%}
+  /* nudge the words only: moving the li would pull its dot off the curve */
+  .arc li:nth-child(odd)>*{translate:40% -40px}
+  .arc li:nth-child(4)>*{translate:65% -28px}
+}
+.arc .arc-card{padding:var(--s3);border-radius:14px;text-align:center;background:oklch(99% .005 262 / .04);border-color:oklch(99% .005 262 / .16);backdrop-filter:none;-webkit-backdrop-filter:none}
+.arc .card-t{margin:0;font-size:19px;text-align:center}
+.arc li p{margin:var(--s2) 0 0;font-size:17px;line-height:1.5;color:var(--ink-2)}
+/* narrow screens: the curve on top, the services listed under it */
+@media (max-width:860px){
+  .arc{height:auto;padding-top:200px}
+  .arc>svg{height:200px}
+  .arc-zero{bottom:auto;top:193px}
+  .arc-label{top:208px}
+  .arc li:first-child{margin-top:var(--s10)}
+  .arc li{position:relative;left:0;top:0;width:auto;transform:none;text-align:left;padding:0 0 0 var(--s5);margin-top:var(--s5)}
+  .arc li::before{left:0;right:auto;top:6px;bottom:auto}
+  .arc .card-t{margin-top:0}
+}
+/* with a mouse: a small card with the name beside its dot; hover or keyboard focus opens it, growing away from the line.
+   The small card stays inside the open one, so the pointer never falls out and flickers. Touch screens always show all */
+@media (min-width:861px) and (hover:hover){
+  .arc{container-type:inline-size;interpolate-size:allow-keywords}
+  .arc .arc-card{width:max-content;margin-inline:auto;padding:var(--s2) var(--s3);transition:padding .35s ease,background-color .35s ease}
+  .arc .arc-card p{width:0;height:0;margin:0 auto;overflow:hidden;opacity:0;transition:width .35s ease,height .35s ease,opacity .35s ease,margin .35s ease}
+  .arc .arc-card p span{display:block;width:calc(21cqw - 40px)}
+  .arc li:first-child .arc-card p span{width:calc(19cqw - 40px)}
+  .arc .arc-card:is(:hover,:focus-visible){padding:var(--s3);background:oklch(16% .03 262 / .92)}
+  .arc .arc-card:is(:hover,:focus-visible) p{width:calc(21cqw - 40px);height:auto;margin-top:var(--s2);opacity:1}
+  .arc li:first-child .arc-card:is(:hover,:focus-visible) p{width:calc(19cqw - 40px)}
+  .arc li:nth-child(odd)>.arc-card{translate:40px 0}
+  .arc li:nth-child(odd){padding-bottom:28px}
+  .arc li:nth-child(2)>.arc-card{translate:-30px 0}
+  .arc li:nth-child(4)>.arc-card{translate:calc(10.5cqw + 24px) 0}
+  .arc li:nth-child(4){padding-top:24px}
+}
+@media (prefers-reduced-motion:reduce){.arc .arc-card,.arc .arc-card p{transition:none!important}}
+/* Monitoring: a turning ring before the name, for "watching all the time" */
+.arc li:first-child .card-t::before{content:'';display:inline-block;width:12px;height:12px;margin-right:var(--s2);border:2px solid oklch(58% .2 260 / .3);border-top-color:var(--accent-ink);border-radius:50%;animation:arc-spin 2.5s linear infinite}
+@keyframes arc-spin{to{transform:rotate(1turn)}}
+@media (prefers-reduced-motion:reduce){.arc li:first-child .card-t::before{animation:none}}
+/* the cards drift a few pixels, each out of step; never stopping */
+/* both move by transform and add up: animating top snapped to whole pixels and ticked */
+.arc .arc-card{will-change:transform;animation:arc-x 7s cubic-bezier(.37,0,.63,1) infinite alternate,arc-y 5s cubic-bezier(.37,0,.63,1) infinite alternate;animation-composition:add}
+.arc li:nth-child(2) .arc-card{animation-delay:-3.2s}
+.arc li:nth-child(3) .arc-card{animation-delay:-6.4s}
+.arc li:nth-child(4) .arc-card{animation-delay:-9.2s}
+@keyframes arc-x{from{transform:translateX(-7px)}to{transform:translateX(7px)}}
+@keyframes arc-y{from{transform:translateY(-5px)}to{transform:translateY(5px)}}
+@media (prefers-reduced-motion:reduce){.arc .arc-card{animation:none}}
+/* after launch: heading on one line wherever it fits */
+.menu-page .pg:has(.arc) .h2{max-width:none;text-wrap:wrap}
+.arc-chat{display:inline-block;width:16px;height:16px;margin-left:var(--s2);vertical-align:-2px;fill:none;stroke:var(--accent-ink);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.arc-chat.arc-before{margin:0 var(--s2) 0 0}
+.arc-dots{font-size:1.6em;line-height:0;letter-spacing:-1.5px;margin-left:1px}
+/* "What you can expect from us", right after the chart: three tall columns */
+@media (min-width:861px){.menu-page .pg:has(.arc)+.pg .pg-grid>li{min-height:420px}}
+.menu-page.menu-page .pg:has(.arc)+.pg .pg-grid>li{border-color:transparent;box-shadow:none}
+.menu-page.menu-page .pg:has(.arc)+.pg .pg-grid .card-t{font-size:26px;line-height:1.1;-webkit-text-stroke:.25px currentColor}
+.menu-page.menu-page .pg:has(.arc)+.pg .pg-grid p{font-size:17px;line-height:1.5}
+.menu-page.menu-page .pg:has(.arc)+.pg .pg-grid :is(.card-t,p){color:var(--ink)}
+/* drawings at the foot of the three columns */
+.menu-page .pg-grid li:has(.pg-art){display:flex;flex-direction:column}
+.pg-art{width:100%;height:auto;margin-top:auto;fill:none;stroke:var(--accent-ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pg-art .fill{fill:oklch(58% .2 260 / .14)}
+.pg-art .soft{stroke:var(--accent)}
+/* Clear costs: flow chart, the agreed price is the lit tile */
+.pg-flowchart{max-width:230px;align-self:center;padding-top:var(--s3)}
+.pg-flowchart text{fill:var(--ink);stroke:none;text-anchor:middle;font:400 18px var(--font-display)}
+.pg-flowchart text.sub{fill:var(--ink-2,var(--accent-ink));opacity:.65;font-size:15px}
+.pg-flowchart text.chip{font-size:15px}
+.pg-flowchart .wire{stroke:oklch(99% .005 262 / .3);stroke-width:1.5;stroke-dasharray:3 4}
+.pg-flowchart .pill,.pg-flowchart .tile{fill:oklch(99% .005 262 / .06);stroke:oklch(99% .005 262 / .14);stroke-width:1}
+.pg-flowchart .tile.key{fill:oklch(58% .2 260 / .28);stroke:var(--accent-ink);stroke-width:1.5}
+.pg-flowchart .node{fill:var(--ink);stroke:none}
+.pg-flowchart .pill,.pg-flowchart .tile,.pg-flowchart .tile.key{stroke:none}
+.menu-page.menu-page .pg:has(.arc)+.pg .pg-grid .card-t{text-align:center}
+/* the three columns: our light blue, as on the fourth step card; white on top */
+.menu-page.menu-page .pg:has(.arc)+.pg .pg-grid>li{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E"),linear-gradient(160deg,oklch(48% .18 262) 30%,var(--accent) 65%,oklch(72% .15 250));background-blend-mode:overlay,normal}
+.pg-grid .pg-art,.pg-grid .pg-art .soft{stroke:#fff}
+.pg-grid .pg-art .fill{fill:oklch(99% .005 262 / .14)}
+.pg-grid .pg-flowchart text,.pg-grid .pg-flowchart text.sub,.pg-grid .pg-flowchart .node{fill:#fff;stroke:none}
+.pg-grid .pg-flowchart text.sub{opacity:.8}
+.pg-grid .pg-flowchart .wire{stroke:oklch(99% .005 262 / .5)}
+.pg-grid .pg-flowchart .pill,.pg-grid .pg-flowchart .tile{fill:oklch(99% .005 262 / .18)}
+.pg-grid .pg-flowchart .tile.key{fill:oklch(99% .005 262 / .38)}
+/* columns keep their former height; the last step of the flow is dressed up */
+@media (min-width:861px){.menu-page.menu-page .pg:has(.arc)+.pg .pg-grid>li{min-height:570px}}
+.pg-grid .pg-flowchart{margin-block:auto}
+.pg-grid .pg-flowchart .halo{fill:none;stroke:oklch(99% .005 262 / .55);stroke-width:1.5}
+.pg-grid .pg-flowchart .tile.seal{fill:#fff}
+.pg-grid .pg-flowchart .seal-icon path{stroke:oklch(48% .18 262)}
+.menu-page.menu-page .pg:has(.arc)+.pg .pg-grid>li>p{margin-top:16px}
+/* locked server */
+.pg-grid .pg-shield{max-width:200px;align-self:center}
+.pg-grid .pg-shield .unit{fill:oklch(99% .005 262 / .2)}
+.pg-grid .pg-shield .led,.pg-grid .pg-shield .seal{fill:#fff;stroke:none}
+.pg-grid .pg-shield .lock{stroke:oklch(48% .18 262)}
+.pg-grid .pg-art.pg-shield{margin:auto}
+.pg-grid .pg-art.pg-shield{max-width:100%;overflow:visible}
+.pg-grid .pg-shield .membrane{stroke:oklch(99% .005 262 / .6);stroke-width:1.5}
+/* handshake */
+.pg-grid .pg-art .shake path{stroke:oklch(24% .09 262);stroke-width:3}
+.pg-grid .pg-art .shake .suit{fill:oklch(32% .1 262)}
+.pg-grid .pg-art .shake .cuff,.pg-grid .pg-art .shake .mine{fill:#fff}
+.pg-grid .pg-art .shake .other{fill:oklch(86% .06 255)}
+/* pricing: our light blue columns, white on top, buttons underneath */
+.menu-page .offers .offer-card{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E"),linear-gradient(160deg,oklch(48% .18 262) 30%,var(--accent) 65%,oklch(72% .15 250));background-blend-mode:overlay,normal}
+.menu-page.menu-page .offer-card :is(.plan-n,.plan-p,.plan-badge,.offer-g,.offer-list li,.yes){color:#fff}
+.menu-page .offer-card .plan-badge::before{background:oklch(99% .005 262 / .2);color:#fff}
+.menu-page.menu-page .offer>.plan-n{color:#fff}
+.menu-page.menu-page .offer>.plan-n{font-size:26px;line-height:1.2;-webkit-text-stroke:.25px currentColor;text-align:center}
+.menu-page.menu-page .offer>.plan-n{align-self:stretch;text-align:left;padding-left:var(--s5)}
+.menu-page.menu-page .offer>.plan-n{margin-bottom:calc(var(--s2) - var(--s5))}
+.menu-page.menu-page .offer-card{padding-top:var(--s4)}.menu-page.menu-page .offer-card>.plan-p{margin-top:0}
+/* three columns share their rows, so each small heading sits level with its neighbours */
+@media (min-width:961px){
+  .menu-page .offers{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:0}
+  .menu-page.menu-page .offer{display:grid;grid-row:span 6;grid-template-rows:subgrid;row-gap:0}
+  .menu-page.menu-page .offer>.plan-n{margin-bottom:var(--s2)}
+  .menu-page.menu-page .offer>.nav-cta{margin-top:var(--s5);justify-self:center}
+  .menu-page.menu-page .offer-card{display:grid;grid-row:span 4;grid-template-rows:subgrid;row-gap:0;align-items:start;align-content:start}
+  .menu-page .offer-groups{display:contents}
+  .menu-page .offer-group{margin-top:var(--s5)}
+}
+/* wider columns and tighter lines: less wrapping, shorter cards */
+@media (min-width:961px){
+  .menu-page .offers{max-width:1096px}
+  .menu-page.menu-page .offer-list li{padding:3px 0;line-height:1.4}
+  .menu-page .offer-group{margin-top:var(--s4)}
+  .menu-page.menu-page .offer-card{padding-bottom:var(--s4)}
+}
+@media (min-width:961px){.menu-page .offer-groups>.offer-group:first-child{margin-top:var(--s7)}}
+@media (min-width:961px){.menu-page.menu-page .offer-card>.plan-p:has(.plan-badge){align-self:center}}
+/* how we price a project: 2x2 grid split by hairlines, a diagram under each factor */
+.pf{list-style:none;margin:var(--s6) 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.pf>li{display:flex;flex-direction:column;padding:var(--s7);border-top:1px solid oklch(99% .005 262 / .12)}
+.pf>li:nth-child(even){border-left:1px solid oklch(99% .005 262 / .12)}
+.pf h3{margin:0;font:400 1.625rem/1.2 var(--font-display);color:#fff}
+.menu-page .pf p{margin:var(--s4) 0 var(--s6);font-size:17px;line-height:1.5;color:var(--ink-2)}
+.pf-art{display:block;width:100%;max-width:420px;margin:auto auto 0;font:500 13px var(--font-body);text-anchor:middle}
+.pf-wire{fill:none;stroke:oklch(70% .09 258 / .55);stroke-width:1.5}
+.pf-chip rect,.pf-row rect{fill:oklch(24% .05 262);stroke:oklch(70% .09 258 / .3)}
+.pf-chip text,.pf-row text{fill:#fff}
+.pf-chip.on rect,.pf-hub rect{fill:oklch(62% .17 258);stroke:none}
+.pf-hub text{fill:#fff;font-weight:700}
+.pf-node{fill:oklch(18% .04 262);stroke:oklch(72% .13 255);stroke-width:2.5}
+.pf-node.on{fill:oklch(72% .13 255)}
+.pf-row text{text-anchor:start}
+.pf-row circle{fill:oklch(62% .17 258)}
+.pf-row path{fill:none;stroke:#fff;stroke-width:2}
+@media (max-width:760px){.pf{grid-template-columns:minmax(0,1fr)}.pf>li{padding:var(--s6) 0}.pf>li:nth-child(even){border-left:0}}
+.menu-page .wrap>.h2:has(~.pf){text-align:center;margin-inline:auto}
+.menu-page .wrap>.pf{margin-top:5rem}
+.menu-page .sec.pg:has(.pf){padding-top:5rem}
+@media (min-width:761px){.pf>li:nth-child(odd){padding-inline:var(--s5) 4.25rem}.pf>li:nth-child(even){padding-inline:4.25rem var(--s5)}}
+.pf-tick{stroke:oklch(70% .09 258 / .7);stroke-width:1.5;stroke-linecap:round}
+.pf-tick.on{stroke:#fff;stroke-width:3}
+.pf-unit{transition:transform .5s cubic-bezier(.4,0,.2,1),opacity .5s}
+.pf-unit text{fill:#fff;font:400 22px var(--font-display);transition:font-size .5s}
+.pf-unit.on text{font-size:32px}
+/* care checklist: each tick pops and draws in turn once the diagram is in view */
+.pf-row circle{transform-box:fill-box;transform-origin:center}
+.pf-row path{stroke-dasharray:14}
+@media (prefers-reduced-motion:no-preference){
+  .pf-row circle{transform:scale(0);transition:transform .35s cubic-bezier(.34,1.56,.64,1) var(--d)}
+  .pf-row path{stroke-dashoffset:14;transition:stroke-dashoffset .3s ease-out calc(var(--d) + .25s)}
+  .pf-art.seen .pf-row circle{transform:scale(1)}
+  .pf-art.seen .pf-row path{stroke-dashoffset:0}
+}
+/* each row starts as an empty casing; its bar slides in, then its tick */
+.pf-row .casing{fill:none}
+.pf-row .bar{stroke:none;transform-box:fill-box;transform-origin:left}
+@media (prefers-reduced-motion:no-preference){
+  .pf-row .bar{transform:scaleX(0);transition:transform .45s cubic-bezier(.4,0,.2,1) var(--d)}
+  .pf-row text{opacity:0;transition:opacity .25s ease-out calc(var(--d) + .25s)}
+  .pf-row circle{transition-delay:calc(var(--d) + .45s)}
+  .pf-row path{transition-delay:calc(var(--d) + .7s)}
+  .pf-art.seen .pf-row .bar{transform:scaleX(1)}
+  .pf-art.seen .pf-row text{opacity:1}
+}
+.pf-pin{fill:oklch(72% .13 255)}
+/* scope: choices come out of the dark, pass by and fade */
+.pf-speck{transform:translate(calc(180px + var(--x) * .7),calc(120px + var(--y) * .7));opacity:.8}
+.pf-speck text{fill:#fff;font:400 14px var(--font-display)}
+@media (prefers-reduced-motion:no-preference){.pf-speck{animation:speck 18s cubic-bezier(.5,0,.85,.6) var(--d) infinite}}
+@keyframes speck{0%{transform:translate(180px,120px) scale(.2);opacity:0}30%{opacity:.7}80%{opacity:1}100%{transform:translate(calc(180px + var(--x) * 1.25),calc(120px + var(--y) * 1.25)) scale(1.7);opacity:0}}
+.pf-product .pf-chip.on rect{fill:var(--accent)}
+.pf-wire.cable{stroke:#fff}.pf-pin.cable{fill:#fff}
+.pf-wire.cable{stroke-width:.6}
+.menu-page.menu-page .pf p{color:#fff}
+.pf-pin.cable{r:1.4px}
+.pf-legend circle{fill:#fff}
+.pf-legend text{fill:#fff;text-anchor:start;font-size:10px}
+/* See pricing, to the right of the after-launch heading; the row has no height, so nothing moves */
+.pg-price-row{position:relative;height:0}
+.menu-page .pg-price{position:absolute;z-index:1;right:6%;top:28px}
+.menu-page .pg-price{display:flex;gap:var(--s3)}
+/* stacked screens: terminal first; the after-launch buttons take their own row */
+@media (max-width:860px){
+  .pg-split>.term{order:-1}
+  .menu-page .pg-price-row{height:auto}
+  .menu-page .pg-price{position:static;flex-wrap:wrap;margin-bottom:var(--s5)}
+}
+@media (max-width:860px){.menu-page.menu-page .sec.pg:has(.pg-split){padding-top:var(--s5)}}
+/* phones: the four step cards sit two per row, same build, smaller type */
+@media (max-width:640px){
+  .menu-page.menu-page .pg-grid.pg-flow.pg-tags{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s3)}
+  .menu-page.menu-page .pg-grid.pg-tags li{padding:14px;min-height:300px}
+  .menu-page.menu-page .pg-grid.pg-tags .card-t{font-size:20px;margin-top:var(--s5)}
+  .menu-page.menu-page .pg-grid.pg-tags p{font-size:14px;line-height:1.45}
+  .menu-page.menu-page .pg-grid.pg-tags .tag{font-size:12px}
+}
+@media (max-width:640px){.menu-page.menu-page .pg-grid.pg-tags .tag{white-space:nowrap;font-size:11px;padding-inline:8px;gap:6px}}
+@media (max-width:860px){.menu-page .pg-price{justify-content:center}}
+@media (max-width:860px){.menu-page.menu-page .sec.pg:has(.pg-price-row){padding-top:3rem}.menu-page .pg-price{margin-bottom:3rem}}
+/* vertical after-launch chart on narrow screens: equal rows, one service each */
+.arc>svg.arc-v{display:none}
+@media (max-width:860px){
+  .arc.arc{padding-top:48px}
+  .arc.arc>svg{display:none}
+  .arc.arc>svg.arc-v{display:block;top:48px;bottom:auto;width:96px;height:calc(100% - 48px);overflow:visible}
+  .arc-v .arc-line{stroke:var(--accent)}
+  .arc.arc .arc-zero{top:41px;bottom:auto}
+  .arc.arc .arc-label{top:0;left:0}
+  .arc ol{display:grid;grid-auto-rows:1fr;gap:0;margin-left:112px}
+  .arc.arc li,.arc.arc li:first-child{margin:0;padding:var(--s2) 0;display:flex;align-items:center}
+  .arc.arc li::before{left:calc(var(--v) * 96px - 116px);right:auto;top:calc(50% - 4px);bottom:auto}
+  .arc.arc .arc-card{width:100%}
+  .arc.arc li p{font-size:15px}
+}
+.arc-v .arc-thread{stroke:var(--accent);stroke-width:1;opacity:.45}
+/* phones: only the name until tapped; rows keep one height so the dots never move */
+@media (max-width:860px){
+  .arc ol{grid-auto-rows:150px}
+  .arc.arc li{justify-content:flex-start}
+  .arc.arc .arc-card{cursor:pointer;padding:var(--s2) var(--s3)}
+  .arc.arc .arc-card p{max-height:0;margin:0;overflow:hidden;opacity:0;line-height:1.4;font-size:14px;transition:max-height .35s ease,opacity .35s ease,margin .35s ease}
+  .arc.arc .arc-card.open p{max-height:120px;margin-top:var(--s2);opacity:1}
+}
+/* phones: chart across the whole width; cards sit right of the curve, the last one under it */
+@media (max-width:860px){
+  .arc.arc>svg.arc-v{width:100%}
+  .arc.arc ol{margin-left:0}
+  .arc.arc li{justify-content:flex-start;padding-left:calc(var(--v) * 100% + var(--s4))}
+  .arc.arc li:last-child{justify-content:flex-end;padding-left:0;padding-right:calc((1 - var(--v)) * 100% + var(--s4))}
+  .arc.arc li::before{left:calc(var(--v) * 100% - 4px)}
+  .arc.arc .arc-card{width:auto;max-width:100%;background:oklch(16% .03 262 / .92)}
+}
+@media (max-width:860px){.arc.arc .arc-card p{width:0}.arc.arc .arc-card.open p{width:200px;max-width:100%}}
+@media (max-width:860px){.arc.arc li:first-child{padding-left:calc(var(--v) * 100% + var(--s4))}}
+@media (max-width:860px){.arc.arc .arc-label{display:none}.arc.arc{padding-top:8px}.arc.arc>svg.arc-v{top:8px;height:calc(100% - 8px)}.arc.arc .arc-zero{top:1px}}

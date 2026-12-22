@@ -354,18 +354,241 @@ function Contact({t}) {
   );
 }
 
+// "elx install": a 2.4s progress bar with file names flicking past, then the ELX mark drawn in characters.
+const FILES = ['core/router.ts', 'ui/theme.css', 'auth/session.ts', 'api/bookings.ts', 'ui/Calendar.tsx', 'db/schema.sql', 'pay/checkout.ts', 'jobs/reminders.ts', 'ui/Dashboard.tsx', 'config/venue.json', 'lib/i18n.ts', 'api/webhooks.ts', 'ui/icons.svg'];
+// ASCII ELX picked by the owner; keep it character for character
+const LOGO = " _____ __    __ __\n|   __|  |  |  |  |\n|   __|  |__|-   -|\n|_____|_____|__|__|";
+const STEPS = 60;
+
+function Install() {
+  const [i, setI] = useState(0);
+  useEffect(() => {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return setI(STEPS);
+    let tick;
+    const start = setTimeout(() => { tick = setInterval(() => setI((v) => Math.min(STEPS, v + 1)), 40); }, 700);
+    return () => { clearTimeout(start); clearInterval(tick); };
+  }, []);
+  const full = Math.round((i / STEPS) * 20);
+  return (<>
+    <span className="cmd" style={{'--d': '0s'}}><em className="t-ok">$</em> elx install</span>
+    <span className="bar" style={{'--d': '.6s'}}>[{'#'.repeat(full)}{'.'.repeat(20 - full)}] {Math.round((i / STEPS) * 100)}% {i < STEPS ? FILES[i % FILES.length] : 'done'}</span>
+    <span className="art" style={{'--d': '3.2s'}} role="img" aria-label="ELX">{LOGO}</span>
+  </>);
+}
+
+// The work told as a terminal session; lines starting with $ are the commands.
+// one drawing per promise: a handshake, owning data (database, shield, key)
+const ART = [
+  <g className="shake">
+    {/* two arms, two hands clasped: the tinted one reaches over, the white one's fingers close underneath */}
+    <path className="suit" d="M0 46 62 60 48 146 0 152z" />
+    <path className="cuff" d="M60 56 80 60 66 152 44 148z" />
+    <path className="suit" d="M300 46 238 60 252 146 300 152z" />
+    <path className="cuff" d="M240 56 220 60 234 152 256 148z" />
+    <path className="other" d="M223 72C204 72 190 58 169 60c-16 1-25 9-36 19l-19 19c-10 11 3 25 16 17l25-18 24 19 36 29 20-11z" />
+    <path className="mine" d="M77 72c17 0 28-12 47-10l22 6-32 31c-10 11 3 26 16 18l25-18 52 42c10 9-3 24-14 15l-19-15c10 9-2 24-13 16l-15-12c10 9-3 23-13 15l-13-10c6 11-9 20-18 11l-36-29z" />
+    <path d="m155 141-14-11M141 156l-12-10" />
+  </g>,
+  null, // Clear costs shows the billing steps instead
+];
+
+// billing as a top-down flow: what we are told feeds the price, then the work, then the invoice
+const BILL_ICONS = [
+  <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 13h6M9 17h6" />,
+  <path d="m8 8-4 4 4 4M16 8l4 4-4 4M14 5l-4 14" />,
+  <path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6" />,
+];
+// data ownership: a server with a lock under it
+const SERVER = (
+  <svg className="pg-art pg-shield" viewBox="30 93 240 188" aria-hidden="true">
+    {[108, 138, 168, 198].map((y) => (
+      <g key={y}>
+        <rect className="unit" x="96" y={y} width="108" height="24" rx="6" />
+        <circle className="led" cx="112" cy={y + 12} r="3.500" /><circle className="led" cx="124" cy={y + 12} r="3.500" />
+        <path d={`M150 ${y + 12}h40`} />
+      </g>
+    ))}
+    <rect className="membrane" x="89" y="101" width="122" height="172" rx="16" />
+    <circle className="seal" cx="150" cy="248" r="18" />
+    <path className="lock" d="M142 247h16v11h-16zM145 247v-4a5 5 0 0 1 10 0v4" />
+  </svg>
+);
+
+function BillFlow({inputs, steps}) {
+  return (
+    <svg className="pg-art pg-flowchart" viewBox="0 0 300 408" role="img" aria-label={[inputs.join(', '), ...steps.map((s) => s.join(', '))].join('. ')}>
+      <path className="wire" d="M50 32v8q0 6 6 6h188q6 0 6-6v-8M150 32v24M150 154v28M150 280v28" />
+      {inputs.map((t, i) => <g key={t}><rect className="pill" x={4 + i * 100} y="4" width="92" height="28" rx="14" /><text className="chip" x={50 + i * 100} y="23">{t}</text></g>)}
+      {steps.map(([t, d], i) => {
+        const y = 56 + i * 126;
+        return (
+          <g key={t}>
+            {/* the invoice closes the flow: a white tile with one thin ring */}
+            {i === 2 && <rect className="halo" x="118" y={y - 6} width="64" height="64" rx="17" />}
+            <rect className={i === 2 ? 'tile seal' : i ? 'tile' : 'tile key'} x="124" y={y} width="52" height="52" rx="12" />
+            <g className={i === 2 ? 'seal-icon' : undefined} transform={`translate(138 ${y + 14})`}>{BILL_ICONS[i]}</g>
+            <text x="150" y={y + (i === 2 ? 80 : 74)}>{t}</text>
+            <text className="sub" x="150" y={y + (i === 2 ? 97 : 91)}>{d}</text>
+            {i < 2 && <circle className="node" cx="150" cy={y + 112} r="4" />}
+          </g>
+        );
+      })}
+    </svg>
+  );
+}
+
+function Launch({items, label}) {
+  return (
+    <div className="arc r">
+      <svg viewBox="0 0 1000 480" preserveAspectRatio="none" aria-hidden="true">
+        {/* userSpaceOnUse: a box-relative gradient would not paint the flat bottom thread */}
+        <defs><linearGradient id="arc-fade" gradientUnits="userSpaceOnUse" x1="0" y1="120" x2="0" y2="360"><stop offset="0" stopColor="var(--accent)" stopOpacity="0" /><stop offset="1" stopColor="var(--accent)" /></linearGradient><linearGradient id="arc-end" gradientUnits="userSpaceOnUse" x1="900" y1="0" x2="1000" y2="0"><stop offset="0" stopColor="var(--accent)" /><stop offset="1" stopColor="var(--accent)" stopOpacity=".35" /></linearGradient></defs>
+        {Array.from({length: 25}, (_, i) => <line key={`c${i}`} className="arc-thread" x1={1000 * i / 24} y1="480" x2="1000" y2={480 - 360 * i / 24} />)}
+        <path className="arc-line" d="M0 480Q475 180.75 950 125.2" />
+        <path className="arc-line arc-tail" d="M950 125.2Q975 122.25 1000 120" />
+      </svg>
+      {/* phones: the same curve stood on end, time running down; x = 1-sqrt(1-t), so the dots sit exactly on it */}
+      <svg className="arc-v" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        {Array.from({length: 25}, (_, i) => <line key={i} className="arc-thread" x1="0" y1={i * 100 / 24} x2={i * 100 / 24} y2="100" />)}
+        <path className="arc-line" d="M0 0Q50 100 100 100" />
+      </svg>
+      <span className="arc-zero" aria-hidden="true" />
+      <span className="arc-label">{label}</span>
+      <ol>
+        {items.map(([h, d], n) => {
+          const t = [.175, .357, .547, .745][n]; // equal lengths along the curve from Launch to the dashes
+          return <li key={h} style={{'--v': 1 - Math.sqrt(1 - (n + .5) / items.length), '--x': `${t * 100}%`, '--y': `${100 * (1 - t) ** 2 + 68.75 * t * (1 - t) + 25 * t * t}%`}}><div className="arc-card glass" tabIndex={0} onClick={(e) => e.currentTarget.classList.toggle('open')}><h3 className="card-t">{n === 2 && <svg className="arc-chat arc-before" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.500-4.500L4 8M4 3v5h5M4 13a8 8 0 0 0 14.500 4.500L20 16M20 21v-5h-5" /></svg>}{h.endsWith('...') ? <>{h.slice(0, -3)}<span className="arc-dots">...</span></> : h}{n === 1 && <svg className="arc-chat" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 12l-8.500 8.500a2.120 2.120 0 0 1-3-3L12 9M18 15l4-4M21.500 11.500l-1.900-1.900A2 2 0 0 1 19 8.200V7l-2.300-2.300a6 6 0 0 0-4.200-1.700H9l.900.900A6 6 0 0 1 12 8.400V10l2 2h1.200a2 2 0 0 1 1.400.600l1.900 1.900" /></svg>}{n === items.length - 1 && <svg className="arc-chat" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.500 3h11A2.500 2.500 0 0 1 20 5.500v8a2.500 2.500 0 0 1-2.500 2.500H10l-4.500 4v-4A2.500 2.500 0 0 1 4 13.500z" /><path d="M8 8h8M8 11.500h5" /></svg>}</h3><p><span>{d}</span></p></div></li>;
+        })}
+      </ol>
+    </div>
+  );
+}
+
+function Terminal({lines}) {
+  const now = new Date(); // when this page was loaded or refreshed, written like macOS Terminal does
+  return (
+    <div className="term r">
+      <div className="term-bar" aria-hidden="true"><i /><i /><i /></div>
+      <pre onAnimationStart={(e) => {
+        const box = e.currentTarget, line = e.target;
+        box.scrollTop = Math.max(box.scrollTop, line.offsetTop + line.offsetHeight + 16 - box.clientHeight);
+      }}>
+        <span className="login">Last login: {now.toDateString().slice(0, 10)} {now.toTimeString().slice(0, 8)} on ttys002</span>
+        <Install />
+        {lines.map((l, n) => (
+          // split keeps the marker, "quoted text", --flags and a "Label:" as their own pieces so each gets a terminal colour
+          <span key={l} className={l[0] === '$' ? 'cmd' : ''} style={{'--d': `${3.8 + n * .7}s`}}>{l.split(/(^[$✓]|"[^"]*"|--\S+| [^ :]+:)/).map((x, i) => i % 2 ? <em key={i} className={x === '$' || x === '✓' ? 't-ok' : x[0] === '"' ? 't-str' : x[0] === '-' ? 't-opt' : 't-key'}>{x}</em> : x)}</span>
+        ))}
+        <span aria-hidden="true" style={{'--d': `${3.8 + lines.length * .7}s`}}><em className="t-ok">$</em> <b /></span>
+      </pre>
+    </div>
+  );
+}
+
+// Feature grid for "How we price a project": one small wiring diagram per factor.
+const chip = (x, y, w, label, on) => <g key={label} className={on ? 'pf-chip on' : 'pf-chip'}><rect x={x} y={y - 16} width={w} height="32" rx="9" /><text x={x + w / 2} y={y + 5}>{label}</text></g>;
+// Time units sliding under the bezel: once it scrolls into view it steps through them and stops at the last.
+function Units({list}) {
+  const [n, setN] = useState(0);
+  const ref = useRef(null);
+  useEffect(() => {
+    let id;
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const seen = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return;
+      seen.disconnect();
+      if (still) return setN(list.length - 1);
+      id = setInterval(() => setN((x) => { if (x >= list.length - 2) clearInterval(id); return Math.min(x + 1, list.length - 1); }), 1400);
+    }, {threshold: .6});
+    seen.observe(ref.current.ownerSVGElement); // observers ignore elements inside an svg
+    return () => { seen.disconnect(); clearInterval(id); };
+  }, [list]);
+  return <g ref={ref}><rect x="0" y="132" width="360" height="40" fill="none" />{list.map((label, k) => {
+    const off = k - n;
+    return <g key={label} className={'pf-unit' + (off ? '' : ' on')} style={{transform: `translateX(${180 + off * 110}px)`, opacity: off ? (Math.abs(off) === 1 ? .4 : 0) : 1}}><text y="160">{label}</text></g>;
+  })}</g>;
+}
+// "Scope": a void of choices streaming past, each on its own golden-angle heading so they never bunch up.
+function ScopeView({c}) {
+  return (
+    <svg className="pf-art pf-void" viewBox="0 0 360 240" aria-hidden="true">
+      {c.map((label, k) => {
+        const turn = k * 2.39996, far = 150 + (k % 3) * 40;
+        return <g key={label} className="pf-speck" style={{'--x': `${Math.cos(turn) * far}px`, '--y': `${Math.sin(turn) * far * .66}px`, '--d': `${-18 * ((k * 7) % c.length) / c.length}s`}}>
+          <text y="4">{label}</text>
+        </g>;
+      })}
+    </svg>
+  );
+}
+
+function PriceArt({i, c}) {
+  const ref = useRef(null);
+  const [seen, setSeen] = useState(false);
+  useEffect(() => {
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setSeen(true); io.disconnect(); } }, {threshold: .8});
+    io.observe(ref.current);
+    return () => io.disconnect();
+  }, []);
+  return (
+    <svg ref={ref} className={seen ? 'pf-art seen' : 'pf-art'} viewBox={i === 1 ? '0 -20 360 220' : '0 0 360 200'} aria-hidden="true">
+      {i === 1 && <>
+        {/* the product in the middle; each cable runs in from a side and turns once into its top or bottom, so none cross */}
+        {[-1, 1].map((flip) => [-1, 1].map((side) => Array.from({length: 5}, (_, k) => {
+          const x = 180 + flip * 166, y = 100 + side * (88 - k * 12);
+          return <g key={`${flip} ${side} ${k}`}><path className="pf-wire cable" d={`M${x} ${y}H${180 + flip * (28 + k * 9)}Q${180 + flip * (22 + k * 9)} ${y} ${180 + flip * (22 + k * 9)} ${y - side * 6}V${100 + side * 16}`} /><circle className="pf-pin cable" cx={x} cy={y} r="2.5" /></g>;
+        })))}
+        {/* and a few straight ones down the middle */}
+        {[-1, 1].map((side) => [-10, 0, 10].map((dx) => <g key={`${side} ${dx}`}><path className="pf-wire cable" d={`M${180 + dx} ${100 + side * 88}V${100 + side * 16}`} /><circle className="pf-pin cable" cx={180 + dx} cy={100 + side * 88} r="2.5" /></g>))}
+        <g className="pf-legend"><circle cx="148" cy="-9" r="2" /><text x="155" y="-6">{c[5]}</text></g>
+        <g className="pf-product">{chip(110, 100, 140, c[4], true)}</g>
+      </>}
+      {i === 2 && <>
+        {/* bezel scale: a tick every step, longer every fifth, the three milestones tallest and lit; time units slide under it */}
+        {Array.from({length: 41}, (_, k) => {
+          const x = 14 + k * 8.3, main = k === 5 || k === 20 || k === 35, h = main ? 30 : k % 5 ? 8 : 16;
+          return <line key={k} className={main ? 'pf-tick on' : 'pf-tick'} x1={x} x2={x} y1={90 - h / 2} y2={90 + h / 2} />;
+        })}
+        <Units list={c} />
+      </>}
+      {i === 3 && c.map((label, k) => <g key={label} className="pf-row" style={{'--d': `${k * .8}s`}}>
+        <rect className="casing" x="50" y={6 + k * 48} width="260" height="38" rx="10" />
+        <rect className="bar" x="50" y={6 + k * 48} width="260" height="38" rx="10" />
+        <text x="68" y={30 + k * 48}>{label}</text>
+        <circle cx="284" cy={25 + k * 48} r="9" /><path d={`M280 ${25 + k * 48}l3 3 6-6`} />
+      </g>)}
+    </svg>
+  );
+}
+
 // One block of a menu page: heading and text, then optional cards, pricing plans or founders.
 function PageBlock({b, t}) {
   return (
     <section className={'sec pg' + (b.logos ? ' pg-center' : '')}>
       <div className="wrap">
         {b.cols && <div className="pg-cols">{b.cols.map(([h, p]) => <div key={h}><Heading level={2} className="h2 r">{h}</Heading><Text color="secondary" as="p" display="block" className="pg-p r">{p}</Text></div>)}</div>}
+        {b.terminal ? (
+          <div className="pg-split">
+            <div>
+            {b.h && <Heading level={2} className="h2 r">{b.h}</Heading>}
+            {b.p && <Text color="secondary" as="p" display="block" className="pg-p r">{b.p}</Text>}
+            {b.soon && <p className="pg-soon r">{b.soon}</p>}
+            </div>
+            <Terminal lines={b.terminal} />
+          </div>
+        ) : (<>
+        {b.arc && <div className="pg-price-row"><span className="pg-price"><Button label={IT ? 'Vedi i prezzi' : 'See pricing'} href={pre + '/pricing'} variant="primary" size="lg" className="btn-blue" /><Button label={IT ? 'Richiedi un preventivo' : 'Request a quote'} href={t.contact} variant="ghost" size="lg" /></span></div>}
         {b.h && <Heading level={2} className="h2 r">{b.h}</Heading>}
         {b.p && <Text color="secondary" as="p" display="block" className="pg-p r">{b.p}</Text>}
+        </>)}
         {b.logos && <ul className="pg-logos r">{b.logos.map(([n, src]) => <li key={n}><img src={src} alt="" width="60" height="60" />{n}</li>)}</ul>}
-        {b.items && (
-          <ul className="pg-grid r">
-            {b.items.map(([h, d]) => <li key={h} className="glass"><h3 className="card-t">{h}</h3><p>{d}</p></li>)}
+        {b.chips && <ul className="pf r">{b.items.map(([h, d], i) => <li key={h}><h3>{h}</h3><p>{d}</p>{i ? <PriceArt i={i} c={b.chips[i]} /> : <ScopeView c={b.chips[0]} />}</li>)}</ul>}
+        {b.arc ? <Launch items={b.items} label={b.arc} /> : !b.chips && b.items && (
+          <ul className={'pg-grid r' + (b.flow ? ' pg-flow' : '') + (b.items[0][2] ? ' pg-tags' : '')}>
+            {b.items.map(([h, d, head], i) => head
+              ? <li key={h}><span className="tag">{h}</span><h3 className="card-t">{head}</h3><p>{d}</p></li>
+              : <li key={h} className="glass"><h3 className="card-t">{h}</h3><p>{d}</p>{b.art && (i === 1 ? <BillFlow inputs={b.inputs} steps={b.bill} /> : i === 2 ? SERVER
+                  : <svg className="pg-art" viewBox="0 0 300 210" aria-hidden="true">{ART[i]}</svg>)}</li>)}
           </ul>
         )}
         {b.plans && (
@@ -373,6 +596,7 @@ function PageBlock({b, t}) {
             {b.plans.map((x) => (
               <li key={x.name} className={'offer' + (x.featured ? ' hi' : '')}>
                 <h2 className="plan-n">{x.name}</h2>
+                <div className="offer-card">
                 <p className="plan-p">{x.price}{x.badge && <span className="plan-badge">{x.badge}</span>}</p>
                 <div className="offer-groups">
                   {x.points.map(([g, list]) => (
@@ -381,6 +605,7 @@ function PageBlock({b, t}) {
                       <ul className="offer-list">{list.map((p) => <li key={p}><span className="yes" aria-hidden="true">✓</span>{p}</li>)}</ul>
                     </div>
                   ))}
+                </div>
                 </div>
                 <a className="nav-cta" href={x.href || t.contact}>{x.cta}<span aria-hidden="true">→</span></a>
               </li>
@@ -483,17 +708,17 @@ export default function App() {
         <Sectors t={t} />
         <How t={t} />
         <About t={t} />
-        </>) : (<>
+        </>) : (<div className="menu-page">
           <header className="page-top" id="top">
             <div className="beam" aria-hidden="true" />
             <Glyphs />
             <div className="page-head wrap">
               <Heading level={1} className="h2 page-h r">{t.nav[page][1]}</Heading>
-              <Text type="large" color="secondary" as="p" display="block" className="page-lead r">{pages[lang][page].lead}</Text>
+              {pages[lang][page].lead && <Text type="large" color="secondary" as="p" display="block" className="page-lead r">{pages[lang][page].lead}</Text>}
             </div>
           </header>
           {pages[lang][page].blocks.map((b, i) => <PageBlock key={i} b={b} t={t} />)}
-        </>)}
+        </div>)}
         {!paid && <Contact t={t} />}
       </main>
 

@@ -22,23 +22,24 @@ export const pages = {
       ],
     },
     {
-      lead: 'We build custom products, then we keep them running. Every project is designed around your business, and after launch we stay to update, maintain and improve it.',
+      lead: '',
       blocks: [
-        {h: 'Custom, from the first line', p: 'We don\'t resell templates or force your work into someone else\'s software. We start from how you operate and build what fits it.', items: [
-          ['Discovery', 'We meet you and the people who will use the product. We map the process and find where time and money get lost.'],
-          ['Proposal', 'A written plan with scope, timeline and cost. You know what you get before anything starts.'],
-          ['Design and build', 'Short cycles and frequent check-ins. You test real screens, not slides.'],
-          ['Launch', 'We put it live, train your team and stay close during the first weeks.'],
+        {h: 'Custom,\nfrom the first line', soon: 'MCP coming soon', flow: true, terminal: ["$ elx init your-business", "Project created", "$ elx new --custom \"your business\"", "✓ Workflows mapped to how you operate", "✓ Screens designed for your brand", "$ elx build", "✓ build succeeded", "$ elx test", "✓ all tests passed", "$ elx deploy", "✓ deployed: your product is live"], p: 'Starting from how you operate, we build custom products, then we keep them running. Every project is designed around your business, and after launch we stay to update, maintain and improve it.', items: [
+          ['Discovery', 'We meet you and the people who will use the product. We map the process and find where time and money get lost.', 'We learn how you work'],
+          ['Proposal', 'A written plan with scope, timeline and cost. You know what you get before anything starts.', 'Everything in writing'],
+          ['Design and build', 'Short cycles and frequent check-ins. You test real screens, not slides.', 'Test real screens'],
+          ['Launch', 'We put it live, train your team and stay close during the first weeks.', 'Go live together'],
         ]},
-        {h: 'After launch: updates and maintenance', p: 'A product is never finished on launch day. We keep it secure, fast and in step with your business.', items: [
-          ['Maintenance', 'Monitoring, backups, security updates and fixes, so everything keeps working.'],
-          ['Updates', 'New features and changes as your needs grow, planned together.'],
+        {h: 'After launch services:', arc: 'Launch', p: 'A product is never finished on launch day. We keep it secure, fast and in step with your business.', items: [
+          ['Monitoring', 'We watch uptime, errors and speed, and step in before you notice a problem.'],
+          ['Maintenance', 'Backups, security updates and fixes, so everything keeps working.'],
+          ['Updating...', 'New features and changes as your needs grow, planned together.'],
           ['Support', 'A direct line to the people who built it. No ticket queues, no call centres.'],
         ]},
-        {h: 'What you can expect from us', items: [
-          ['Founders involved', 'The founders follow your project, from the first call to the latest update.'],
-          ['Clear costs', 'Every piece of work is estimated before it starts.'],
-          ['Your data stays yours', 'Products are built so the data belongs to your business.'],
+        {h: 'What you can expect from us', art: true, inputs: ['Your needs', 'Scope', 'Timeline'], bill: [['Cost defined', 'Before we start'], ['Work delivered', 'As agreed'], ['Invoice', 'Sent later']], items: [
+          ['Founders involved', 'The founders follow your project, from the first call to the latest update. You talk directly with the people who build your product, so decisions are quick and nothing gets lost on the way.'],
+          ['Clear costs', 'Every piece of work is estimated before it starts. You get the scope, timeline and cost in writing, and any change is estimated before we make it.'],
+          ['Your data stays yours', 'Products are built so the data belongs to your business. Your customers, bookings and sales stay under your control, today and as you grow.'],
         ]},
         {h: 'Security Audits', logos: [['Cloudflare', '/cloudflare.svg'], ['Aikido', '/aikido-mark.png']]},
       ],
@@ -72,17 +73,34 @@ export const pages = {
             ]],
             ['Deliverables', [
               'Written summary with next steps and indicative costs',
-              'A map of where time and money get lost',
+              'A map of where time and money get\u00a0lost',
               'Clear priorities: what to build first, and what can wait',
               'An honest opinion, even if we are not the right fit',
             ]],
           ]},
+          {name: 'Private management', price: 'Price on request', cta: 'Request a quote', points: [
+            ['Taking over', [
+              'Free first call',
+              'A review of the product you already have',
+              'Written proposal with scope, timeline and cost',
+            ]],
+            ['Every day', [
+              'Ongoing maintenance and support',
+              'Monitoring of uptime, errors and speed',
+              'Backups, security updates and fixes',
+              'A direct support line',
+            ]],
+            ['Over time', [
+              'New features as your business grows',
+              'Your data stays yours',
+            ]],
+          ]},
         ]},
-        {h: 'How we price a project', items: [
-          ['Scope', 'What the product has to do, and for whom.'],
-          ['Integrations', 'The tools and systems it has to work with.'],
-          ['Timing', 'How soon you need it live.'],
-          ['Care after launch', 'Whether maintenance and updates are included.'],
+        {h: 'How we price a project', chips: [['Bookings', 'Check-in', 'Sales', 'Reports', 'Loyalty', 'Tickets', 'Tables', 'Menus', 'Orders', 'Payments', 'Shifts', 'Guest list', 'Events', 'Memberships', 'Gift cards', 'Stock', 'Reminders', 'Reviews', 'Waitlist', 'Invoices', 'Deposits', 'Access', 'Newsletter', 'Dashboard', 'Lockers', 'Seating', 'Vouchers', 'Analytics'], ['Bookings', 'Payments', 'Entry', 'Orders', 'Product', 'Connections'], ['Sec', 'Min', 'Hour', 'Day', 'Week', 'Month', 'Year'], ['Monitoring', 'Updates', 'Backups', 'Support']], items: [
+          ['Scope', 'What the product has to do, and for whom. We start from the way your venue works today: who books, who checks in, who sells and who reads the numbers. Together we set what belongs in the first release and what can come later.'],
+          ['Integrations', 'The tools and systems it has to work with. Bookings, payments, entry, orders and the software your team already uses each have their own connections. We list them at the start, so your data moves between them on its own.'],
+          ['Timing', 'How soon you need it live. An opening night, a new season or a date already announced shapes the way we plan the work. We agree the milestones with you and show you progress in short cycles, so you know where the project stands.'],
+          ['Care after launch', 'Whether maintenance and updates are included. After the launch we can keep watching over the product, fix what needs fixing, apply security updates and add features as your business grows. You choose how much support you want.'],
         ]},
         {h: 'No surprises', p: 'The price we agree is the price you pay. If the scope changes along the way, we estimate the change before doing the work.'},
       ],
@@ -121,23 +139,24 @@ export const pages = {
       ],
     },
     {
-      lead: "Costruiamo prodotti su misura e poi li teniamo in funzione. Ogni progetto nasce intorno alla tua attività e, dopo il lancio, restiamo per aggiornarlo, mantenerlo e migliorarlo.",
+      lead: '',
       blocks: [
-        {h: 'Su misura, dalla prima riga', p: 'Non rivendiamo modelli e non adattiamo il tuo lavoro al software di qualcun altro. Partiamo da come operi e costruiamo ciò che ti serve.', items: [
-          ['Analisi', 'Incontriamo te e chi userà il prodotto. Mappiamo il processo e troviamo dove si perdono tempo e soldi.'],
-          ['Proposta', 'Un piano scritto con perimetro, tempi e costi. Sai cosa ottieni prima di iniziare.'],
-          ['Progettazione e sviluppo', 'Cicli brevi e confronti frequenti. Provi schermate vere, non presentazioni.'],
-          ['Lancio', 'Mettiamo tutto online, formiamo il tuo team e restiamo vicini nelle prime settimane.'],
+        {h: 'Su misura,\ndalla prima riga', soon: 'MCP in arrivo', flow: true, terminal: ["$ elx init la-tua-attivita", "Progetto creato", "$ elx new --custom \"la tua attività\"", "✓ Flussi modellati su come lavori", "✓ Schermate disegnate sul tuo brand", "$ elx build", "✓ build riuscita", "$ elx test", "✓ tutti i test superati", "$ elx deploy", "✓ pubblicato: il tuo prodotto è online"], p: 'Partendo da come operi, costruiamo prodotti su misura e poi li teniamo in funzione. Ogni progetto nasce intorno alla tua attività e, dopo il lancio, restiamo per aggiornarlo, mantenerlo e migliorarlo.', items: [
+          ['Analisi', 'Incontriamo te e chi userà il prodotto. Mappiamo il processo e troviamo dove si perdono tempo e soldi.', 'Capiamo come lavori'],
+          ['Proposta', 'Un piano scritto con perimetro, tempi e costi. Sai cosa ottieni prima di iniziare.', 'Tutto per iscritto'],
+          ['Progettazione e sviluppo', 'Cicli brevi e confronti frequenti. Provi schermate vere, non presentazioni.', 'Provi schermate vere'],
+          ['Lancio', 'Mettiamo tutto online, formiamo il tuo team e restiamo vicini nelle prime settimane.', 'Online insieme'],
         ]},
-        {h: 'Dopo il lancio: aggiornamenti e manutenzione', p: 'Un prodotto non è mai finito il giorno del lancio. Lo teniamo sicuro, veloce e al passo con la tua attività.', items: [
-          ['Manutenzione', 'Monitoraggio, backup, aggiornamenti di sicurezza e correzioni, perché tutto continui a funzionare.'],
-          ['Aggiornamenti', 'Nuove funzioni e modifiche man mano che le esigenze crescono, pianificate insieme.'],
+        {h: 'Servizi dopo il lancio:', arc: 'Lancio', p: 'Un prodotto non è mai finito il giorno del lancio. Lo teniamo sicuro, veloce e al passo con la tua attività.', items: [
+          ['Monitoraggio', 'Controlliamo disponibilità, errori e velocità, e interveniamo prima che tu te ne accorga.'],
+          ['Manutenzione', 'Backup, aggiornamenti di sicurezza e correzioni, perché tutto continui a funzionare.'],
+          ['In aggiornamento...', 'Nuove funzioni e modifiche man mano che le esigenze crescono, pianificate insieme.'],
           ['Assistenza', 'Un contatto diretto con chi lo ha costruito. Niente ticket in coda, niente call center.'],
         ]},
-        {h: 'Cosa puoi aspettarti da noi', items: [
-          ['Fondatori coinvolti', 'I fondatori seguono il tuo progetto, dalla prima chiamata all\'ultimo aggiornamento.'],
-          ['Costi chiari', 'Ogni lavoro viene stimato prima di iniziare.'],
-          ['I dati restano tuoi', 'I prodotti sono costruiti perché i dati appartengano alla tua attività.'],
+        {h: 'Cosa puoi aspettarti da noi', art: true, inputs: ['Esigenze', 'Ambito', 'Tempi'], bill: [['Costo definito', 'Prima di iniziare'], ['Lavoro consegnato', 'Come concordato'], ['Fattura', 'Emessa dopo']], items: [
+          ['Fondatori coinvolti', 'I fondatori seguono il tuo progetto, dalla prima chiamata all\'ultimo aggiornamento. Parli direttamente con chi costruisce il tuo prodotto, così le decisioni sono rapide e nulla si perde per strada.'],
+          ['Costi chiari', 'Ogni lavoro viene stimato prima di iniziare. Ricevi per iscritto ambito, tempi e costo, e ogni modifica viene stimata prima di essere realizzata.'],
+          ['I dati restano tuoi', 'I prodotti sono costruiti perché i dati appartengano alla tua attività. Clienti, prenotazioni e vendite restano sotto il tuo controllo, oggi e mentre cresci.'],
         ]},
         {h: 'Audit di sicurezza', logos: [['Cloudflare', '/cloudflare.svg'], ['Aikido', '/aikido-mark.png']]},
       ],
@@ -176,12 +195,29 @@ export const pages = {
               'Un parere onesto, anche se non siamo la scelta giusta',
             ]],
           ]},
+          {name: 'Gestione privata', price: 'Prezzo su richiesta', cta: 'Richiedi un preventivo', points: [
+            ['Presa in carico', [
+              'Prima chiamata gratuita',
+              'Analisi del prodotto che hai già',
+              'Proposta scritta con perimetro, tempi e costi',
+            ]],
+            ['Ogni giorno', [
+              'Manutenzione e assistenza continue',
+              'Controllo di disponibilità, errori e velocità',
+              'Backup, aggiornamenti di sicurezza e correzioni',
+              'Una linea di assistenza diretta',
+            ]],
+            ['Nel tempo', [
+              'Nuove funzioni man mano che la tua attività cresce',
+              'I tuoi dati restano tuoi',
+            ]],
+          ]},
         ]},
-        {h: 'Come valutiamo un progetto', items: [
-          ['Perimetro', 'Cosa deve fare il prodotto, e per chi.'],
-          ['Integrazioni', 'Gli strumenti e i sistemi con cui deve lavorare.'],
-          ['Tempi', 'Quando ti serve online.'],
-          ['Cura dopo il lancio', 'Se manutenzione e aggiornamenti sono inclusi.'],
+        {h: 'Come valutiamo un progetto', chips: [['Prenotazioni', 'Check-in', 'Vendite', 'Report', 'Fedeltà', 'Biglietti', 'Tavoli', 'Menu', 'Ordini', 'Pagamenti', 'Turni', 'Lista ospiti', 'Eventi', 'Abbonamenti', 'Buoni regalo', 'Magazzino', 'Promemoria', 'Recensioni', 'Lista d’attesa', 'Fatture', 'Caparre', 'Accessi', 'Newsletter', 'Cruscotto', 'Armadietti', 'Posti', 'Voucher', 'Analisi'], ['Prenotazioni', 'Pagamenti', 'Ingressi', 'Ordini', 'Prodotto', 'Collegamenti'], ['Sec', 'Min', 'Ora', 'Giorno', 'Settimana', 'Mese', 'Anno'], ['Controllo', 'Aggiornamenti', 'Backup', 'Assistenza']], items: [
+          ['Perimetro', 'Cosa deve fare il prodotto, e per chi. Partiamo da come lavora oggi il tuo locale: chi prenota, chi fa il check-in, chi vende e chi legge i numeri. Insieme stabiliamo cosa entra nella prima versione e cosa può arrivare dopo.'],
+          ['Integrazioni', 'Gli strumenti e i sistemi con cui deve funzionare. Prenotazioni, pagamenti, ingressi, ordini e i software che il tuo team usa già hanno ognuno i propri collegamenti. Li elenchiamo all’inizio, così i dati passano da uno all’altro da soli.'],
+          ['Tempi', 'Entro quando ti serve online. Una serata di apertura, una nuova stagione o una data già annunciata decidono come pianifichiamo il lavoro. Concordiamo con te le tappe e ti mostriamo i progressi in cicli brevi, così sai a che punto siamo.'],
+          ['Cura dopo il lancio', 'Se manutenzione e aggiornamenti sono inclusi. Dopo il lancio possiamo continuare a seguire il prodotto, correggere ciò che serve, applicare gli aggiornamenti di sicurezza e aggiungere funzioni mentre la tua attività cresce. Scegli tu quanta assistenza avere.'],
         ]},
         {h: 'Niente sorprese', p: 'Il prezzo concordato è il prezzo che paghi. Se il perimetro cambia strada facendo, stimiamo la modifica prima di fare il lavoro.'},
       ],
