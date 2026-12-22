@@ -357,11 +357,12 @@ function Contact({t}) {
 // One block of a menu page: heading and text, then optional cards, pricing plans or founders.
 function PageBlock({b, t}) {
   return (
-    <section className="sec pg">
+    <section className={'sec pg' + (b.logos ? ' pg-center' : '')}>
       <div className="wrap">
         {b.cols && <div className="pg-cols">{b.cols.map(([h, p]) => <div key={h}><Heading level={2} className="h2 r">{h}</Heading><Text color="secondary" as="p" display="block" className="pg-p r">{p}</Text></div>)}</div>}
         {b.h && <Heading level={2} className="h2 r">{b.h}</Heading>}
         {b.p && <Text color="secondary" as="p" display="block" className="pg-p r">{b.p}</Text>}
+        {b.logos && <ul className="pg-logos r">{b.logos.map(([n, src]) => <li key={n}><img src={src} alt="" width="60" height="60" />{n}</li>)}</ul>}
         {b.items && (
           <ul className="pg-grid r">
             {b.items.map(([h, d]) => <li key={h} className="glass"><h3 className="card-t">{h}</h3><p>{d}</p></li>)}

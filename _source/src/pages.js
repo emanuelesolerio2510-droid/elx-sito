@@ -40,6 +40,7 @@ export const pages = {
           ['Clear costs', 'Every piece of work is estimated before it starts.'],
           ['Your data stays yours', 'Products are built so the data belongs to your business.'],
         ]},
+        {h: 'Security Audits', logos: [['Cloudflare', '/cloudflare.svg'], ['Aikido', '/aikido-mark.png']]},
       ],
     },
     {
@@ -138,6 +139,7 @@ export const pages = {
           ['Costi chiari', 'Ogni lavoro viene stimato prima di iniziare.'],
           ['I dati restano tuoi', 'I prodotti sono costruiti perché i dati appartengano alla tua attività.'],
         ]},
+        {h: 'Audit di sicurezza', logos: [['Cloudflare', '/cloudflare.svg'], ['Aikido', '/aikido-mark.png']]},
       ],
     },
     {
