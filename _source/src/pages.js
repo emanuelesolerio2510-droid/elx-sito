@@ -156,7 +156,7 @@ export const pages = {
         {h: 'Servizi dopo il lancio:', arc: 'Lancio', p: 'Un prodotto non è mai finito il giorno del lancio. Lo teniamo sicuro, veloce e al passo con la tua attività.', items: [
           ['Monitoraggio', 'Controlliamo disponibilità, errori e velocità, e interveniamo prima che tu te ne accorga.'],
           ['Manutenzione', 'Backup, aggiornamenti di sicurezza e correzioni, perché tutto continui a funzionare.'],
-          ['In aggiornamento...', 'Nuove funzioni e modifiche man mano che le esigenze crescono, pianificate insieme.'],
+          ['Aggiornamento...', 'Nuove funzioni e modifiche man mano che le esigenze crescono, pianificate insieme.'],
           ['Assistenza', 'Un contatto diretto con chi lo ha costruito. Niente ticket in coda, niente call center.'],
         ]},
         {h: 'Cosa puoi aspettarti da noi', art: true, inputs: ['Esigenze', 'Ambito', 'Tempi'], bill: [['Costo definito', 'Prima di iniziare'], ['Lavoro consegnato', 'Come concordato'], ['Fattura', 'Emessa dopo']], items: [

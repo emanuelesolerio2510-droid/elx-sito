@@ -928,3 +928,18 @@ html[lang="it"] .demo-ticks{column-gap:16px}html[lang="it"] .demo-fields .demo-t
 @media (max-width:640px){.menu-page.menu-page.menu-page .demo{padding-inline:14px}.menu-page.menu-page.menu-page .demo .demo-points li{font-size:10px}html[lang="it"] .menu-page.menu-page.menu-page .demo .demo-points li{font-size:9.5px}}@media (max-width:370px){.menu-page.menu-page.menu-page .demo{padding-inline:10px}.menu-page.menu-page.menu-page .demo .demo-points li{font-size:9.5px}html[lang="it"] .menu-page.menu-page.menu-page .demo .demo-points li{font-size:9px}}
 /* the result message sits out of the flow, so it cannot stretch the row and move the left column's buttons */
 .demo-page.demo-page .demo-form{position:relative}.demo-page.demo-page .demo-form>p{position:absolute;top:100%;inset-inline:0;margin-top:var(--s2)}
+/* phones: a tapped chart card opens downward. 53.5px is where the closed card sat when centred in its 150px row */
+.arc .arc-x{display:none}
+@media (max-width:860px){
+  .arc.arc li,.arc.arc li:first-child{align-items:flex-start}
+  .arc.arc li:has(.open){z-index:3}
+  .arc.arc .arc-card{position:relative;margin-top:45.5px}
+  .arc.arc .arc-card.open .arc-x{display:block;position:absolute;top:2px;right:2px;width:28px;height:28px;padding:0;border:0;background:none;color:var(--ink);font:400 20px/1 var(--font-body);cursor:pointer}
+}
+/* the Italian third title takes two lines on narrow phones, so it sits 12px higher */
+@media (max-width:380px){html[lang="it"] .arc.arc li:nth-child(3) .arc-card{margin-top:33.5px}}
+/* phones: iOS drops lines of a repeating gradient, so the box tiles 40px squares instead */
+@media (max-width:860px){
+  .arc.arc>svg.arc-v{background:none}
+  .arc.arc::before{content:'';position:absolute;inset:8px 0 0;background:linear-gradient(to right,var(--rule) 1px,transparent 1px) left bottom/40px 40px,linear-gradient(to top,var(--rule) 1px,transparent 1px) left bottom/40px 40px}
+}
