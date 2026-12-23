@@ -3,6 +3,26 @@
 const SITE = 'https://elxentertainment.com';
 const FROM = {email: 'demo@elxentertainment.com', name: 'ELX website'};
 const LIMITS = {name: 50, email: 50, phone: 25, company: 100, message: 200};
+const GAP_MS = 10_000; // one send every 10 seconds per IP
+const PER_DAY = 10; // sends per IP per day (UTC)
+
+// One per IP: counts its sends, and erases itself after the day so no address is kept.
+export class Gate {
+  constructor(ctx) { this.storage = ctx.storage; }
+
+  async fetch() {
+    const now = Date.now();
+    const day = new Date(now).toISOString().slice(0, 10);
+    const s = await this.storage.get('s');
+    const count = s?.day === day ? s.count : 0;
+    if (now - (s?.last ?? 0) < GAP_MS || count >= PER_DAY) return new Response(null, {status: 429});
+    await this.storage.put('s', {day, count: count + 1, last: now});
+    await this.storage.setAlarm(Date.parse(day) + 86_400_000 + GAP_MS);
+    return new Response(null);
+  }
+
+  async alarm() { await this.storage.deleteAll(); }
+}
 
 export default {
   async fetch(request, env) {
@@ -14,9 +34,6 @@ export default {
       'Access-Control-Allow-Origin': SITE, 'Access-Control-Allow-Methods': 'POST', 'Access-Control-Allow-Headers': 'Content-Type',
     }});
     if (request.method !== 'POST' || request.headers.get('Origin') !== SITE) return reply(403, false);
-    // Origin can be forged outside a browser, so the rate limit is what protects the inbox.
-    if (!(await env.LIMIT.limit({key: request.headers.get('CF-Connecting-IP') || 'unknown'})).success) return reply(429, false);
-
     const raw = await request.text();
     if (raw.length > 4000) return reply(413, false);
     let data;
@@ -32,14 +49,19 @@ export default {
     if (!/^[^\s@<>,;]+@[^\s@<>,;]+\.[^\s@<>,;]+$/.test(v.email)) return reply(400, false);
     if (data.terms !== 'on' || data.contact_consent !== 'yes') return reply(400, false);
 
+    // Origin can be forged outside a browser, so these limits are what protect the inbox.
+    const gate = env.GATE.get(env.GATE.idFromName(request.headers.get('CF-Connecting-IP') || 'unknown'));
+    if (!(await gate.fetch('https://gate/')).ok) return reply(429, false);
+
+    const to = String(env.TO ?? '').trim();
     try {
       await env.EMAIL.send({
-        from: FROM, to: env.TO, replyTo: v.email, subject: 'Demo Request',
+        from: FROM, to, replyTo: v.email, subject: 'Demo Request',
         text: [...Object.keys(LIMITS).map((k) => `${k}: ${v[k]}`), 'terms accepted: yes', 'contact consent: yes',
           `updates consent: ${data.updates_consent === 'yes' ? 'yes' : 'no'}`, `received: ${new Date().toISOString()}`].join('\n'),
       });
     } catch (e) {
-      console.error('send failed', e.code, e.message);
+      console.error('send failed', e.code, e.message, 'TO:', !to ? 'missing' : /^[^\s@<>"']+@[^\s@<>"']+\.[^\s@<>"']+$/.test(to) ? 'well formed' : 'not an email address');
       return reply(502, false);
     }
     return reply(200, true);
