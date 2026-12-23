@@ -81,7 +81,7 @@ function DemoForm({t}) {
         {k === 'phone' && <select name="code" aria-label={t.code} autoComplete="tel-country-code" defaultValue={IT ? '+39' : '+1'}>{CODES.map(([c, n]) => <option key={c} value={'+' + n}>{c} +{n}</option>)}</select>}
         <label><span>{t[k]} <b aria-hidden="true">*</b></span><input name={k} type={type} autoComplete={auto} required={required} placeholder=" "
           {...(k === 'phone' && {inputMode: 'numeric', autoComplete: 'tel-national', onInput: (e) => { e.target.value = e.target.value.replace(/\D/g, '').slice(0, 15); }})}
-          {...(k === 'email' && {maxLength: 50, onInput: (e) => { if (e.target.value.includes('/')) e.target.value = e.target.value.replace(/\//g, ''); }})}
+          {...(k === 'email' && {pattern: '[^\\s@<>,;]+@[^\\s@<>,;]+\\.[^\\s@<>,;]+', maxLength: 50, onInput: (e) => { if (e.target.value.includes('/')) e.target.value = e.target.value.replace(/\//g, ''); }})}
           {...(k === 'company' && {maxLength: 100})}
           {...(k === 'name' && {maxLength: 50, onInput: (e) => { e.target.value = e.target.value.replace(/[\/_,.]/g, ''); }})} /></label>
         </div>
