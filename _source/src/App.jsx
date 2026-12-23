@@ -66,7 +66,7 @@ function DemoForm({t}) {
       const data = {...Object.fromEntries(new FormData(form)), _subject: 'Demo Request', _template: 'table'};
       data.phone = `${data.code} ${data.phone}`; delete data.code;
       data.updates_consent ??= 'no';
-      const r = await fetch('https://formsubmit.co/ajax/info@elxentertainment.com', {method: 'POST', headers: {'Content-Type': 'application/json', Accept: 'application/json'}, body: JSON.stringify(data)});
+      const r = await fetch('https://formsubmit.co/ajax/info@elxentertainment.com', {method: 'POST', headers: {'Content-Type': 'application/json', Accept: 'application/json'}, body: JSON.stringify(data), signal: AbortSignal.timeout(20000)}); // a stalled service ends in the failed message
       const out = await r.json();
       if (!r.ok || String(out.success) !== 'true') throw new Error(out.message);
       form.reset(); setState('sent');
