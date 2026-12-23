@@ -9,7 +9,7 @@ The site is available in English (default) and Italian (under `/it/`, for exampl
 - [Home](https://elxentertainment.com/): What ELX builds (products, web platforms, software, integrations, analytics, automations), the sectors it serves and how a project runs.
 - [Sectors](https://elxentertainment.com/sectors): Mostly entertainment venues (clubs and nightlife, bars and restaurants, theatres, live events, hospitality and leisure, event organisers); also retail and services, associations and clubs, and new ventures.
 - [How we work](https://elxentertainment.com/how-we-work): Custom products built from scratch (discovery, proposal, design and build, launch), then maintenance, updates and direct support from the people who built them.
-- [Pricing](https://elxentertainment.com/pricing): Custom projects are priced on request after a free first call. ELX Consulting is a fixed-price private session ($340 / €290), amortized if it becomes a project.
+- [Pricing](https://elxentertainment.com/pricing): Custom projects are priced on request after a free first call. ELX Consulting is a fixed-price private session ($310 / €290), amortized if it becomes a project.
 - [About](https://elxentertainment.com/about): Mission, vision and values (useful and impressive, built to last, straight talk), and the two founders.
 
 ## Optional

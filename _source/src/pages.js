@@ -37,7 +37,7 @@ export const pages = {
           ['Support', 'A direct line to the people who built it. No ticket queues, no call centres.'],
         ]},
         {h: 'What you can expect from us', art: true, inputs: ['Your needs', 'Scope', 'Timeline'], bill: [['Cost defined', 'Before we start'], ['Work delivered', 'As agreed'], ['Invoice', 'Sent later']], items: [
-          ['Founders involved', 'The founders follow your project, from the first call to the latest update. You talk directly with the people who build your product, so decisions are quick and nothing gets lost on the way.'],
+          ['Founders involved', 'The founders follow your project until launch. They learn how your business works before anything is built, and review progress with you at each check-in. You confront with the people who build your product, so decisions are quick and nothing gets lost on the way.'],
           ['Clear costs', 'Every piece of work is estimated before it starts. You get the scope, timeline and cost in writing, and any change is estimated before we make it.'],
           ['Your data stays yours', 'Products are built so the data belongs to your business. Your customers, bookings and sales stay under your control, today and as you grow.'],
         ]},
@@ -45,10 +45,11 @@ export const pages = {
       ],
     },
     {
-      lead: 'Every project is different, so we price it on request. If you first need to understand what to build, ELX Consulting gives you a clear answer at a fixed price.',
+      lead: '',
       blocks: [
-        {plans: [
-          {name: 'Custom project', price: 'Price on request', cta: 'Request a quote', points: [
+        {demo: {h: "Free demo", note: "No credit card required", listH: "Included features", points: ["A real product we have built", "Explore it at your own pace", "Online access, with support"], price: "$0", p: "Get access to something we have built.", cta: "Get a free demo", href: "/free-demo/"},
+         plans: [
+          {name: 'Custom project', desc: 'A product designed and built around how your business works, from the first idea to launch.', price: 'Price\non request', cta: 'Request a quote', points: [
             ['Before we start', [
               'Free first call',
               'Written proposal with scope, timeline and cost',
@@ -65,7 +66,7 @@ export const pages = {
               'Your data stays yours',
             ]],
           ]},
-          {name: 'ELX Consulting', price: '$340', badge: 'Amortized if it becomes a project', featured: true, href: '/consulting', cta: 'Book a consultation', points: [
+          {name: 'ELX Consulting', price: '$310', desc: 'A private session that gives you a clear answer on what to build, at a fixed price.', badge: 'Amortized if it becomes a project', featured: true, href: '/consulting', cta: 'Book a consultation', points: [
             ['The session', [
               'Private session about your business and goals',
               'A review of the tools and processes you use today',
@@ -77,8 +78,13 @@ export const pages = {
               'Clear priorities: what to build first, and what can wait',
               'An honest opinion, even if we are not the right fit',
             ]],
+            ['Future prospect', [
+              'A clear project overview that you decide whether to start building',
+              'Scope, price and timeline in writing before work starts',
+              'The fee is amortized into the project cost',
+            ]],
           ]},
-          {name: 'Private management', price: 'Price on request', cta: 'Request a quote', points: [
+          {name: 'Private management', desc: 'We take over your existing product and keep it running, secure and improving.', price: 'Price\non request', cta: 'Request a quote', points: [
             ['Taking over', [
               'Free first call',
               'A review of the product you already have',
@@ -154,7 +160,7 @@ export const pages = {
           ['Assistenza', 'Un contatto diretto con chi lo ha costruito. Niente ticket in coda, niente call center.'],
         ]},
         {h: 'Cosa puoi aspettarti da noi', art: true, inputs: ['Esigenze', 'Ambito', 'Tempi'], bill: [['Costo definito', 'Prima di iniziare'], ['Lavoro consegnato', 'Come concordato'], ['Fattura', 'Emessa dopo']], items: [
-          ['Fondatori coinvolti', 'I fondatori seguono il tuo progetto, dalla prima chiamata all\'ultimo aggiornamento. Parli direttamente con chi costruisce il tuo prodotto, così le decisioni sono rapide e nulla si perde per strada.'],
+          ['Fondatori coinvolti', 'I fondatori seguono il tuo progetto fino al lancio. Imparano come lavora la tua attività prima di costruire qualsiasi cosa e rivedono con te i progressi a ogni incontro. Ti confronti con chi costruisce il tuo prodotto, così le decisioni sono rapide e nulla si perde per strada.'],
           ['Costi chiari', 'Ogni lavoro viene stimato prima di iniziare. Ricevi per iscritto ambito, tempi e costo, e ogni modifica viene stimata prima di essere realizzata.'],
           ['I dati restano tuoi', 'I prodotti sono costruiti perché i dati appartengano alla tua attività. Clienti, prenotazioni e vendite restano sotto il tuo controllo, oggi e mentre cresci.'],
         ]},
@@ -162,10 +168,11 @@ export const pages = {
       ],
     },
     {
-      lead: 'Ogni progetto è diverso, per questo il prezzo si valuta su richiesta. Se prima ti serve capire cosa costruire, ELX Consulting ti dà una risposta chiara a prezzo fisso.',
+      lead: '',
       blocks: [
-        {plans: [
-          {name: 'Progetto su misura', price: 'Prezzo su richiesta', cta: 'Richiedi un preventivo', points: [
+        {demo: {h: "Demo gratuita", note: "Senza carta di credito", listH: "Funzionalità incluse", points: ["Un vero prodotto fatto da noi", "Esploralo con i tuoi tempi", "Accesso online, con supporto"], price: "€0", p: "Accedi a un nostro prodotto.", cta: "Ottieni la demo", href: "/it/free-demo/"},
+         plans: [
+          {name: 'Progetto su misura', desc: 'Un prodotto progettato e costruito intorno a come lavora la tua attività, dalla prima idea al lancio.', price: 'Prezzo\nsu richiesta', cta: 'Richiedi un preventivo', points: [
             ['Prima di iniziare', [
               'Prima chiamata gratuita',
               'Proposta scritta con perimetro, tempi e costi',
@@ -182,7 +189,7 @@ export const pages = {
               'I tuoi dati restano tuoi',
             ]],
           ]},
-          {name: 'ELX Consulting', price: '€290', badge: 'Ammortizzato se diventa un progetto', featured: true, href: '/consulting', cta: 'Prenota una consulenza', points: [
+          {name: 'ELX Consulting', price: '€290', desc: 'Una sessione privata che ti dà una risposta chiara su cosa costruire, a prezzo fisso.', badge: 'Ammortizzato se diventa un progetto', featured: true, href: '/consulting', cta: 'Prenota una consulenza', points: [
             ['La sessione', [
               'Sessione privata sulla tua attività e sui tuoi obiettivi',
               'Un\'analisi degli strumenti e dei processi che usi oggi',
@@ -194,8 +201,13 @@ export const pages = {
               'Priorità chiare: cosa costruire prima e cosa può aspettare',
               'Un parere onesto, anche se non siamo la scelta giusta',
             ]],
+            ['Prospettiva futura', [
+              'Una panoramica chiara del progetto: decidi tu se iniziare a realizzarlo',
+              'Ambito, prezzo e tempi per iscritto prima di iniziare',
+              'Il costo della consulenza è ammortizzato nel costo del progetto',
+            ]],
           ]},
-          {name: 'Gestione privata', price: 'Prezzo su richiesta', cta: 'Richiedi un preventivo', points: [
+          {name: 'Gestione privata', desc: 'Prendiamo in carico il tuo prodotto esistente e lo teniamo attivo, sicuro e in miglioramento.', price: 'Prezzo\nsu richiesta', cta: 'Richiedi un preventivo', points: [
             ['Presa in carico', [
               'Prima chiamata gratuita',
               'Analisi del prodotto che hai già',

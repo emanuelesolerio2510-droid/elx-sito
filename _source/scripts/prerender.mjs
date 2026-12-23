@@ -27,7 +27,8 @@ function block(b) {
   if (b.h) h += `<h2>${esc(b.h)}</h2>`;
   if (b.p) h += `<p>${esc(b.p)}</p>`;
   if (b.items) h += list(b.items);
-  if (b.plans) h += b.plans.map((x) => `<h2>${esc(x.name)}</h2><p>${esc(x.price)}${x.badge ? ' · ' + esc(x.badge) : ''}</p>` +
+  if (b.demo) h += `<h2>${esc(b.demo.h)}</h2><p>${esc(b.demo.price)}</p><p>${esc(b.demo.p)}</p><h3>${esc(b.demo.listH)}</h3><ul>${b.demo.points.map((x) => `<li>${esc(x)}</li>`).join('')}</ul><p><a href="${esc(b.demo.href)}">${esc(b.demo.cta)}</a></p><p>${esc(b.demo.note)}</p>`;
+  if (b.plans) h += b.plans.map((x) => `<h2>${esc(x.name)}</h2><p>${esc(x.price)}${x.badge ? ' · ' + esc(x.badge) : ''}</p><p>${esc(x.desc)}</p>` +
     x.points.map(([g, l]) => `<h3>${esc(g)}</h3><ul>${l.map((p) => `<li>${esc(p)}</li>`).join('')}</ul>`).join('')).join('');
   if (b.people) h += '<ul><li>Ludovico Fallace</li><li>Emanuele Solerio</li></ul>';
   return h;
@@ -62,6 +63,8 @@ function routesFor(lang) {
       body: `<h1>${esc(t.nav[i][1])}</h1><p>${esc(P[i].lead)}</p>${P[i].blocks.map(block).join('')}`})),
     {path: 'policies', name: t.policies.h, nav, desc: custom[lang].policies,
       body: `<h1>${esc(t.policies.h)}</h1>${t.policies.blocks.map(([h, p]) => `<h2>${esc(h)}</h2><p>${esc(p)}</p>`).join('')}`},
+    {path: 'free-demo', name: t.demo.h, nav, desc: t.demo.lead, noindex: true,
+      body: `<h1>${esc(t.demo.title)}</h1><p>${esc(t.demo.lead)}</p>`},
     {path: 'payment-complete', name: t.paid.h, nav, desc: t.paid.lead, noindex: true,
       body: `<h1>${esc(t.paid.h)}</h1><p>${esc(t.paid.lead)}</p>${list(t.paid.items)}`},
   ];

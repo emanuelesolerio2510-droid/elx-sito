@@ -46,11 +46,67 @@ function Glyphs() {
   return <div className="glyphs" aria-hidden="true">{rows.map((r, i) => <div key={i}>{r}</div>)}</div>;
 }
 
+// shortcut: the main countries only; add a full list if requests come from elsewhere
+const CODES = [['IT', '39'], ['US', '1'], ['CA', '1'], ['GB', '44'], ['IE', '353'], ['FR', '33'], ['DE', '49'], ['ES', '34'], ['PT', '351'], ['CH', '41'], ['AT', '43'], ['NL', '31'], ['BE', '32'], ['LU', '352'], ['DK', '45'], ['SE', '46'], ['NO', '47'], ['FI', '358'], ['PL', '48'], ['CZ', '420'], ['RO', '40'], ['GR', '30'], ['HR', '385'], ['SI', '386'], ['SM', '378'], ['MT', '356'], ['AL', '355'], ['TR', '90'], ['AE', '971'], ['SA', '966'], ['IL', '972'], ['IN', '91'], ['CN', '86'], ['HK', '852'], ['JP', '81'], ['KR', '82'], ['SG', '65'], ['AU', '61'], ['NZ', '64'], ['BR', '55'], ['AR', '54'], ['MX', '52'], ['ZA', '27'], ['EG', '20'], ['MA', '212']];
+
+// Static site: FormSubmit emails the request to us. The first request ever sent must be activated from that inbox.
+function DemoForm({t}) {
+  const [count, setCount] = useState(0);
+  const [state, setState] = useState('idle');
+  useEffect(() => {
+    if (state !== 'sent') return;
+    const id = setTimeout(() => setState('idle'), 4000);
+    return () => clearTimeout(id);
+  }, [state]);
+  const send = async (e) => {
+    e.preventDefault();
+    const form = e.currentTarget;
+    setState('sending');
+    try {
+      const data = {...Object.fromEntries(new FormData(form)), _subject: 'Demo Request', _template: 'table'};
+      data.phone = `${data.code} ${data.phone}`; delete data.code;
+      data.updates_consent ??= 'no';
+      const r = await fetch('https://formsubmit.co/ajax/info@elxentertainment.com', {method: 'POST', headers: {'Content-Type': 'application/json', Accept: 'application/json'}, body: JSON.stringify(data)});
+      const out = await r.json();
+      if (!r.ok || String(out.success) !== 'true') throw new Error(out.message);
+      form.reset(); setState('sent');
+    } catch { setState('failed'); }
+  };
+  return (
+    <form className="demo-form r" onReset={() => setCount(0)} onSubmit={send}>
+      <div className="demo-card">
+      <div className="demo-fields">
+      {[['name', 'text', 'name', true], ['email', 'email', 'email', true], ['phone', 'tel', 'tel', true], ['company', 'text', 'organization', true]].map(([k, type, auto, required]) => (
+        <div key={k} className={k === 'phone' ? 'demo-phone' : 'demo-row'}>
+        {k === 'phone' && <select name="code" aria-label={t.code} autoComplete="tel-country-code" defaultValue={IT ? '+39' : '+1'}>{CODES.map(([c, n]) => <option key={c} value={'+' + n}>{c} +{n}</option>)}</select>}
+        <label><span>{t[k]} <b aria-hidden="true">*</b></span><input name={k} type={type} autoComplete={auto} required={required} placeholder=" "
+          {...(k === 'phone' && {inputMode: 'numeric', autoComplete: 'tel-national', onInput: (e) => { e.target.value = e.target.value.replace(/\D/g, '').slice(0, 15); }})}
+          {...(k === 'email' && {maxLength: 50, onInput: (e) => { if (e.target.value.includes('/')) e.target.value = e.target.value.replace(/\//g, ''); }})}
+          {...(k === 'name' && {maxLength: 50, onInput: (e) => { e.target.value = e.target.value.replace(/[\/_,.]/g, ''); }})} /></label>
+        </div>
+      ))}
+      <label><span>{t.message} <b aria-hidden="true">*</b><small>{count}/200</small></span><textarea name="message" rows="4" maxLength={200} onInput={(e) => { e.target.value = e.target.value.replace(/[\/\[\]<>=+]/g, ''); setCount(e.target.value.length); }} required placeholder=" " /></label>
+        <div className="demo-ticks">
+        <label className="demo-terms"><input type="checkbox" name="terms" required onInvalid={(e) => { e.preventDefault(); e.target.focus(); }} /><span>{t.accept} <a href={pre + '/policies/'} target="_blank" rel="noopener">{t.terms}</a></span></label>
+        {/* required: covers replying to this request only; marketing stays in the optional box below (GDPR art. 7) */}
+        <label className="demo-terms"><input type="checkbox" name="contact_consent" value="yes" required onInvalid={(e) => { e.preventDefault(); e.target.focus(); }} /><span>{t.consent}</span></label>
+        <label className="demo-terms"><input type="checkbox" name="updates_consent" value="yes" /><span>{t.updates}</span></label>
+        </div>
+      </div>
+      </div>
+      {/* bots fill every field: FormSubmit drops requests where this hidden one has a value */}
+      <input type="text" name="_honey" tabIndex="-1" autoComplete="off" aria-hidden="true" style={{display: 'none'}} />
+      <button type="submit" className="nav-cta" disabled={state === 'sending' || state === 'sent'}>{state === 'sending' ? t.sending : state === 'sent' ? t.done : <>{t.send}<span aria-hidden="true">→</span></>}</button>
+      <p role="status">{state === 'sent' ? t.sent : state === 'failed' ? t.failed : ''}</p>
+    </form>
+  );
+}
+
 function useReveal(lang) {
   useEffect(() => {
     const els = [...document.querySelectorAll('.r:not(.v)')];
     if (!('IntersectionObserver' in window)) { els.forEach((e) => e.classList.add('v')); return; }
-    const o = new IntersectionObserver((v) => v.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('v'); o.unobserve(e.target); } }), {threshold: .1});
+    const o = new IntersectionObserver((v) => v.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('v'); o.unobserve(e.target); } }), {rootMargin: '0px 0px -40px'}); // any part in view, not a share: tall blocks would stay hidden
     els.forEach((e) => o.observe(e));
     return () => o.disconnect();
   }, [lang]);
@@ -300,6 +356,7 @@ const path = location.pathname.replace(/^\/it(?=\/|$)/, '').replace(/\/$/, '');
 const page = PAGES[path];
 const paid = path === '/payment-complete'; // where Stripe sends the customer after paying
 const policies = path === '/policies';
+const demoPage = path === '/free-demo';
 
 function How({t}) {
   return (
@@ -365,14 +422,14 @@ function Install() {
   useEffect(() => {
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return setI(STEPS);
     let tick;
-    const start = setTimeout(() => { tick = setInterval(() => setI((v) => Math.min(STEPS, v + 1)), 40); }, 700);
+    const start = setTimeout(() => { tick = setInterval(() => setI((v) => Math.min(STEPS, v + 1)), 15); }, 600);
     return () => { clearTimeout(start); clearInterval(tick); };
   }, []);
   const full = Math.round((i / STEPS) * 20);
   return (<>
     <span className="cmd" style={{'--d': '0s'}}><em className="t-ok">$</em> elx install</span>
     <span className="bar" style={{'--d': '.6s'}}>[{'#'.repeat(full)}{'.'.repeat(20 - full)}] {Math.round((i / STEPS) * 100)}% {i < STEPS ? FILES[i % FILES.length] : 'done'}</span>
-    <span className="art" style={{'--d': '3.2s'}} role="img" aria-label="ELX">{LOGO}</span>
+    <span className="art" style={{'--d': '1.7s'}} role="img" aria-label="ELX">{LOGO}</span>
   </>);
 }
 
@@ -477,9 +534,9 @@ function Terminal({lines}) {
         <Install />
         {lines.map((l, n) => (
           // split keeps the marker, "quoted text", --flags and a "Label:" as their own pieces so each gets a terminal colour
-          <span key={l} className={l[0] === '$' ? 'cmd' : ''} style={{'--d': `${3.8 + n * .7}s`}}>{l.split(/(^[$✓]|"[^"]*"|--\S+| [^ :]+:)/).map((x, i) => i % 2 ? <em key={i} className={x === '$' || x === '✓' ? 't-ok' : x[0] === '"' ? 't-str' : x[0] === '-' ? 't-opt' : 't-key'}>{x}</em> : x)}</span>
+          <span key={l} className={l[0] === '$' ? 'cmd' : ''} style={{'--d': `${2.3 + n * .7}s`}}>{l.split(/(^[$✓]|"[^"]*"|--\S+| [^ :]+:)/).map((x, i) => i % 2 ? <em key={i} className={x === '$' || x === '✓' ? 't-ok' : x[0] === '"' ? 't-str' : x[0] === '-' ? 't-opt' : 't-key'}>{x}</em> : x)}</span>
         ))}
-        <span aria-hidden="true" style={{'--d': `${3.8 + lines.length * .7}s`}}><em className="t-ok">$</em> <b /></span>
+        <span aria-hidden="true" style={{'--d': `${2.3 + lines.length * .7}s`}}><em className="t-ok">$</em> <b /></span>
       </pre>
     </div>
   );
@@ -489,24 +546,7 @@ function Terminal({lines}) {
 const chip = (x, y, w, label, on) => <g key={label} className={on ? 'pf-chip on' : 'pf-chip'}><rect x={x} y={y - 16} width={w} height="32" rx="9" /><text x={x + w / 2} y={y + 5}>{label}</text></g>;
 // Time units sliding under the bezel: once it scrolls into view it steps through them and stops at the last.
 function Units({list}) {
-  const [n, setN] = useState(0);
-  const ref = useRef(null);
-  useEffect(() => {
-    let id;
-    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const seen = new IntersectionObserver(([e]) => {
-      if (!e.isIntersecting) return;
-      seen.disconnect();
-      if (still) return setN(list.length - 1);
-      id = setInterval(() => setN((x) => { if (x >= list.length - 2) clearInterval(id); return Math.min(x + 1, list.length - 1); }), 1400);
-    }, {threshold: .6});
-    seen.observe(ref.current.ownerSVGElement); // observers ignore elements inside an svg
-    return () => { seen.disconnect(); clearInterval(id); };
-  }, [list]);
-  return <g ref={ref}><rect x="0" y="132" width="360" height="40" fill="none" />{list.map((label, k) => {
-    const off = k - n;
-    return <g key={label} className={'pf-unit' + (off ? '' : ' on')} style={{transform: `translateX(${180 + off * 110}px)`, opacity: off ? (Math.abs(off) === 1 ? .4 : 0) : 1}}><text y="160">{label}</text></g>;
-  })}</g>;
+  return <g>{list.slice(-3).map((label, k) => <g key={label} className={k === 1 ? 'pf-unit on' : 'pf-unit'} style={{transform: `translateX(${70 + k * 110}px)`, opacity: k === 1 ? 1 : .4}}><text y="160">{label}</text></g>)}</g>;
 }
 // "Scope": a void of choices streaming past, each on its own golden-angle heading so they never bunch up.
 function ScopeView({c}) {
@@ -546,7 +586,7 @@ function PriceArt({i, c}) {
       {i === 2 && <>
         {/* bezel scale: a tick every step, longer every fifth, the three milestones tallest and lit; time units slide under it */}
         {Array.from({length: 41}, (_, k) => {
-          const x = 14 + k * 8.3, main = k === 5 || k === 20 || k === 35, h = main ? 30 : k % 5 ? 8 : 16;
+          const x = 180 + (k - 20) * 110 / 15, main = k === 5 || k === 20 || k === 35, h = main ? (k === 20 ? 30 : 21) : k % 5 ? 8 : 16;
           return <line key={k} className={main ? 'pf-tick on' : 'pf-tick'} x1={x} x2={x} y1={90 - h / 2} y2={90 + h / 2} />;
         })}
         <Units list={c} />
@@ -591,6 +631,17 @@ function PageBlock({b, t}) {
                   : <svg className="pg-art" viewBox="0 0 300 210" aria-hidden="true">{ART[i]}</svg>)}</li>)}
           </ul>
         )}
+        {b.demo && (
+          <div className="demo r">
+            <div><h2>{b.demo.h}</h2><p>{b.demo.p}</p></div>
+            <div className="demo-list"><h3>{b.demo.listH}</h3><ul className="demo-points">{b.demo.points.map((x) => <li key={x}>{x}</li>)}</ul></div>
+            <div className="demo-buy">
+              <p className="demo-price">{b.demo.price}</p>
+              <a className="nav-cta" href={b.demo.href}>{b.demo.cta}<span aria-hidden="true">→</span></a>
+              <p className="demo-note">{b.demo.note}</p>
+            </div>
+          </div>
+        )}
         {b.plans && (
           <ul className="offers r">
             {b.plans.map((x) => (
@@ -598,6 +649,9 @@ function PageBlock({b, t}) {
                 <h2 className="plan-n">{x.name}</h2>
                 <div className="offer-card">
                 <p className="plan-p">{x.price}{x.badge && <span className="plan-badge">{x.badge}</span>}</p>
+                <p className="plan-d">{x.desc}</p>
+                </div>
+                <a className="nav-cta" href={x.href || t.contact}>{x.cta}<span aria-hidden="true">→</span></a>
                 <div className="offer-groups">
                   {x.points.map(([g, list]) => (
                     <div key={g} className="offer-group">
@@ -606,8 +660,6 @@ function PageBlock({b, t}) {
                     </div>
                   ))}
                 </div>
-                </div>
-                <a className="nav-cta" href={x.href || t.contact}>{x.cta}<span aria-hidden="true">→</span></a>
               </li>
             ))}
           </ul>
@@ -626,11 +678,13 @@ function PageBlock({b, t}) {
 export default function App() {
   const lang = IT ? 'it' : 'en';
   const t = copy[lang];
+  const offer = pages[lang][2].blocks.find((b) => b.demo).demo;
   useReveal(lang);
   useEffect(() => {
     document.documentElement.lang = lang;
     document.title = t.title;
     if (paid) document.title = `${t.paid.h} \u00b7 ELX Entertainment`;
+    else if (demoPage) document.title = `${t.demo.h} \u00b7 ELX Entertainment`;
     else if (policies) document.title = `${t.policies.h} \u00b7 ELX Entertainment`;
     else if (page !== undefined) document.title = `${t.nav[page][1]} \u00b7 ELX Entertainment`;
     if (paid) { const m = document.createElement('meta'); m.name = 'robots'; m.content = 'noindex'; document.head.append(m); }
@@ -640,7 +694,27 @@ export default function App() {
       <a className="skip" href="#main">{t.skip}</a>
       <Nav lang={lang} t={t} />
       <main id="main">
-        {paid ? (<>
+        {demoPage ? (<>
+          <header className="page-top demo-page" id="top">
+            <div className="beam" aria-hidden="true" />
+            <Glyphs />
+            <div className="wrap demo-split">
+              <div className="demo-text r">
+                <Heading level={1} className="h2 page-h">{t.demo.title}</Heading>
+                <p>{t.demo.lead}</p>
+                <div className="demo-left">
+                <div className="demo-feat">
+                  <span className="tag">{t.demo.h}</span>
+                  <h2>{offer.listH}</h2>
+                  <ul>{offer.points.map((x) => <li key={x}>{x}</li>)}</ul>
+                </div>
+                <div className="demo-back"><Button label={t.demo.back} href={pre + '/pricing/'} variant="primary" size="lg" className="btn-blue" /><Button label={t.demo.how} href={pre + '/how-we-work/'} variant="ghost" size="lg" /></div>
+                </div>
+              </div>
+              <DemoForm t={t.demo} />
+            </div>
+          </header>
+        </>) : paid ? (<>
           <header className="page-top paid-top" id="top">
             <div className="beam" aria-hidden="true" />
             <Glyphs />
@@ -649,9 +723,9 @@ export default function App() {
               <Text type="large" color="secondary" as="p" display="block" className="page-lead r">{t.paid.lead}</Text>
             </div>
           </header>
-          <section className="sec pg paid">
+          <section className="menu-page sec pg paid">
             <div className="wrap">
-              <ul className="pg-grid r">{t.paid.items.map(([h, d]) => <li key={h} className="glass"><h3 className="card-t">{h}</h3><p>{d}</p></li>)}</ul>
+              <ul className="pg-grid pg-tags r">{t.paid.items.map(([h, d, title], i) => <li key={h}><span className="tag">{h}</span><h3 className="card-t">{title}</h3><p>{d}{i === 2 && <> <a className="paid-link" href={pre + '/policies/'}>{t.paid.refund}</a>.</>}</p></li>)}</ul>
               <div className="cta r"><Button label={t.paid.back} href={pre + '/'} variant="primary" size="lg" className="btn-blue" /></div>
             </div>
           </section>
@@ -679,14 +753,6 @@ export default function App() {
           </div>
         </section>
 
-        <div className="ticker" aria-label={t.tickerLabel}>
-          {[0, 1].map((k) => (
-            <ul className="giro" key={k} aria-hidden={k === 1 || undefined}>
-              {t.ticker.map((x) => <li key={x}>{x}</li>)}
-            </ul>
-          ))}
-        </div>
-
         <div className="wrap bento-wrap" id="what-we-do"><Bento b={t.bento} cta={t.ctaMain} href={t.contact} /></div>
 
         <section className="sec why">
@@ -708,7 +774,7 @@ export default function App() {
         <Sectors t={t} />
         <How t={t} />
         <About t={t} />
-        </>) : (<div className="menu-page">
+        </>) : (<div className={'menu-page page-' + page}>
           <header className="page-top" id="top">
             <div className="beam" aria-hidden="true" />
             <Glyphs />
@@ -719,7 +785,7 @@ export default function App() {
           </header>
           {pages[lang][page].blocks.map((b, i) => <PageBlock key={i} b={b} t={t} />)}
         </div>)}
-        {!paid && <Contact t={t} />}
+        {!paid && !demoPage && <Contact t={t} />}
       </main>
 
       <footer className="foot">
