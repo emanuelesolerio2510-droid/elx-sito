@@ -622,12 +622,15 @@ function PageBlock({b, t}) {
         {b.h && <Heading level={2} className="h2 r">{b.h}</Heading>}
         {b.p && <Text color="secondary" as="p" display="block" className="pg-p r">{b.p}</Text>}
         </>)}
+        {b.mail && <div className="pg-mail r"><Button label={b.mail} href={`mailto:${MAIL}?subject=${encodeURIComponent(b.h)}`} variant="primary" size="lg" className="btn-blue" /></div>}
         {b.logos && <ul className="pg-logos r">{b.logos.map(([n, src]) => <li key={n}><img src={src} alt="" width="60" height="60" />{n}</li>)}</ul>}
         {b.chips && <ul className="pf r">{b.items.map(([h, d], i) => <li key={h}><h3>{h}</h3><p>{d}</p>{i ? <PriceArt i={i} c={b.chips[i]} /> : <ScopeView c={b.chips[0]} />}</li>)}</ul>}
         {b.arc ? <Launch items={b.items} label={b.arc} /> : !b.chips && b.items && (
-          <ul className={'pg-grid r' + (b.flow ? ' pg-flow' : '') + (b.items[0][2] ? ' pg-tags' : '')}>
-            {b.items.map(([h, d, head], i) => head
+          <ul className={'pg-grid r' + (b.flow ? ' pg-flow' : '') + (b.cards || b.items[0][2] ? ' pg-tags' : '') + (b.cards ? ' pg-cards' : '')}>
+            {b.items.map(([h, d, head], i) => head && !b.cards
               ? <li key={h}><span className="tag">{h}</span><h3 className="card-t">{head}</h3><p>{d}</p></li>
+              // What we believe: [title, text, label]
+              : b.cards ? <li key={h}><span className="tag">{head}</span><h3 className="card-t">{h}</h3><p>{i ? d : <>{d.slice(0, d.lastIndexOf(','))}<span className="wide-only">{d.slice(d.lastIndexOf(','), -1)}</span>.</>}</p></li>
               : <li key={h} className="glass"><h3 className="card-t">{h}</h3><p>{d}</p>{b.art && (i === 1 ? <BillFlow inputs={b.inputs} steps={b.bill} /> : i === 2 ? SERVER
                   : <svg className="pg-art" viewBox="0 0 300 210" aria-hidden="true">{ART[i]}</svg>)}</li>)}
           </ul>
@@ -667,8 +670,8 @@ function PageBlock({b, t}) {
         )}
         {b.people && (
           <ul className="people pg-people r">
-            <li className="glass"><span className="pname">Ludovico Fallace</span><span className="prole">{t.role}</span></li>
-            <li className="glass"><span className="pname">Emanuele Solerio</span><span className="prole">{t.role}</span></li>
+            <li className="glass"><span className="pname">Ludovico Fallace</span><span className="prole">{t.role}</span><span className="prole ploc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z" /><circle cx="12" cy="9.5" r="2.5" /></svg>{IT ? 'Europa' : 'Europe'}</span></li>
+            <li className="glass"><span className="pname">Emanuele Solerio</span><span className="prole">{t.role}</span><span className="prole ploc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z" /><circle cx="12" cy="9.5" r="2.5" /></svg>{IT ? 'Europa' : 'Europe'}</span></li>
           </ul>
         )}
       </div>
@@ -781,9 +784,21 @@ export default function App() {
             <Glyphs />
             <div className="page-head wrap">
               <Heading level={1} className="h2 page-h r">{t.nav[page][1]}</Heading>
-              {pages[lang][page].lead && <Text type="large" color="secondary" as="p" display="block" className="page-lead r">{pages[lang][page].lead}</Text>}
+              {page !== PAGES['/about'] && pages[lang][page].lead && <Text type="large" color="secondary" as="p" display="block" className="page-lead r">{pages[lang][page].lead}</Text>}
             </div>
           </header>
+          {/* About: the title stands alone and the description opens the first section */}
+          {page === PAGES['/about'] && <section className="sec pg about-intro"><div className="wrap">
+            <div className="about-say r">
+              <p className="say-main">{pages[lang][page].lead.split(/(?<=\.) /)[0].replace(/\.$/, '')}</p>
+              <ul className="say-pts">
+                {(IT ? [['Origine', "Due fondatori con un'idea chiara."], ['Supervisione', 'Gli stessi fondatori supervisionano ogni progetto.'], ['Focus', "I locali dell'intrattenimento e le attività intorno."]]
+                  : [['Inception', 'Two founders started it.'], ['Oversight', 'The same two founders oversee every project.'], ['Focus', 'Entertainment venues and the businesses around them.']]
+                ).map(([k, v]) => <li key={k}><b>{k}</b><span>{v}</span></li>)}
+              </ul>
+            </div>
+            <img className="globe r" src="/globe.jpg" alt="" width="1344" height="756" />
+          </div></section>}
           {pages[lang][page].blocks.map((b, i) => <PageBlock key={i} b={b} t={t} />)}
         </div>)}
         {!paid && !demoPage && <Contact t={t} />}

@@ -943,3 +943,126 @@ html[lang="it"] .demo-ticks{column-gap:16px}html[lang="it"] .demo-fields .demo-t
   .arc.arc>svg.arc-v{background:none}
   .arc.arc::before{content:'';position:absolute;inset:8px 0 0;background:linear-gradient(to right,var(--rule) 1px,transparent 1px) left bottom/40px 40px,linear-gradient(to top,var(--rule) 1px,transparent 1px) left bottom/40px 40px}
 }
+/* tag-less cards (What we believe): no tag above, so the title starts at the top */
+.menu-page.menu-page .pg-grid.pg-tags li>.card-t:first-child{margin-top:0}
+@media (max-width:640px){.menu-page.menu-page.menu-page .pg-grid.pg-tags li:has(>.card-t:first-child){min-height:0}}
+/* What we believe: the first card is the blue one */
+.menu-page.menu-page.menu-page .pg-grid.pg-cards li:last-child{background:var(--card)}
+.menu-page.menu-page.menu-page .pg-grid.pg-cards li:last-child p{color:var(--ink-2)}
+.menu-page.menu-page.menu-page .pg-grid.pg-cards li:first-child,.menu-page.menu-page.menu-page .pg-grid.pg-cards li:nth-child(5),.menu-page.menu-page.menu-page .pg-grid.pg-cards li:nth-child(6){background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E"),linear-gradient(160deg,oklch(48% .18 262) 30%,var(--accent) 65%,oklch(72% .15 250));background-blend-mode:overlay,normal}
+.menu-page.menu-page.menu-page .pg-grid.pg-cards li:first-child p,.menu-page.menu-page.menu-page .pg-grid.pg-cards li:nth-child(5) p,.menu-page.menu-page.menu-page .pg-grid.pg-cards li:nth-child(6) p{color:#fff}
+/* Mission and Vision: one beam of light behind two smoked-glass cards. It is painted once, so what shows through the glass always lines up */
+.menu-page .pg-cols{--tilt:-9deg;--lift:58px;position:relative;isolation:isolate;gap:var(--s4)}
+.menu-page .pg-cols>div{position:relative;padding:var(--s7) var(--s5) var(--s6);border-radius:18px;
+  background:linear-gradient(180deg,oklch(14% .04 262 / .3),oklch(14% .04 262 / .66) 42%,oklch(14.5% .04 262 / .92) 82%)}
+/* every layer shares one hotspot at 76% 50%: white core, blue body, wide falloff */
+.menu-page .pg-cols::before{content:'';position:absolute;z-index:-1;pointer-events:none;left:-8%;right:-8%;height:560px;top:calc(-280px - var(--lift));
+  transform:rotate(var(--tilt));transform-origin:76% 50%;
+  background:
+    radial-gradient(34% 5px at 76% 50%,oklch(99% .01 250),oklch(93% .06 252 / .75) 35%,oklch(80% .13 255 / .28) 70%,oklch(72% .16 257 / 0)),
+    radial-gradient(48% 20px at 76% 50.2%,oklch(94% .05 250 / .85),oklch(82% .11 252 / .5) 32%,oklch(72% .15 255 / .16) 68%,oklch(66% .17 257 / 0)),
+    radial-gradient(74% 62px at 76% 51.5%,oklch(72% .15 255 / .7),oklch(64% .18 258 / .44) 34%,oklch(56% .2 261 / .15) 68%,oklch(52% .2 262 / 0)),
+    radial-gradient(88% 150px at 76% 56%,oklch(60% .19 259 / .62),oklch(53% .2 261 / .32) 38%,oklch(47% .18 263 / .09) 72%,oklch(44% .17 264 / 0)),
+    radial-gradient(76% 270px at 74% 56%,oklch(50% .19 263 / .28),oklch(44% .17 264 / .1) 48%,oklch(40% .15 264 / 0));
+  -webkit-mask:linear-gradient(90deg,transparent,rgb(0 0 0/.35) 18%,#000 42%,#000 72%,rgb(0 0 0/.8) 81%,rgb(0 0 0/.3) 91%,transparent);mask:linear-gradient(90deg,transparent,rgb(0 0 0/.35) 18%,#000 42%,#000 72%,rgb(0 0 0/.8) 81%,rgb(0 0 0/.3) 91%,transparent)}
+/* lit hairline: brightest where the beam crosses the top edge */
+.menu-page .pg-cols>div::before{content:'';position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;
+  background:radial-gradient(60% 90% at 84% 0,oklch(95% .04 250 / .95),oklch(74% .13 255 / .45) 40%,transparent),oklch(80% .06 262 / .12);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.menu-page .pg-cols>div:last-child::before{background:radial-gradient(75% 80% at 52% 0,oklch(93% .05 250 / .85),oklch(74% .13 255 / .4) 45%,transparent),oklch(80% .06 262 / .12)}
+@media (max-width:640px){.menu-page .pg-cols{--tilt:-15deg;--lift:30px}
+  .menu-page .pg-cols>div:last-child::before{background:oklch(80% .06 262 / .14)}}
+@media (min-width:1024px){.menu-page.menu-page .pg-grid.pg-cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* the cut: the beam is sliced along its own axis (crisp underside, soft above) and runs down through the cards */
+.menu-page.menu-page .pg-cols{--tilt:-12deg;--lift:10px}
+.menu-page.menu-page .pg-cols::before{clip-path:inset(0 0 50% 0)}
+@media (max-width:640px){.menu-page.menu-page .pg-cols{--tilt:-22deg}}
+.menu-page.menu-page.menu-page .pg-grid.pg-cards li:last-child .tag{background:oklch(99% .005 262 / .07)}
+.menu-page.menu-page.menu-page .pg-grid.pg-cards li:last-child .tag::before{background:var(--accent-ink)}
+.menu-page.menu-page.menu-page .pg-grid.pg-cards li:first-child .tag,.menu-page.menu-page.menu-page .pg-grid.pg-cards li:nth-child(5) .tag,.menu-page.menu-page.menu-page .pg-grid.pg-cards li:nth-child(6) .tag{background:oklch(99% .005 262 / .18)}
+.menu-page.menu-page.menu-page .pg-grid.pg-cards li:first-child .tag::before,.menu-page.menu-page.menu-page .pg-grid.pg-cards li:nth-child(5) .tag::before,.menu-page.menu-page.menu-page .pg-grid.pg-cards li:nth-child(6) .tag::before{background:#fff}
+/* the globe runs off the right edge; its dark surround is faded into the page */
+.menu-page .about-intro{position:relative}
+.menu-page .about-intro .wrap{min-height:clamp(300px,36vw,520px);display:flex;align-items:center}
+.about-say{max-width:min(560px,46%);position:relative;z-index:1}
+.about-say p{margin:0;text-wrap:balance}
+.say-main{font-family:var(--font-display,'Urbanist'),sans-serif;font-size:clamp(28px,3vw,42px);line-height:1.18;letter-spacing:-.01em;color:oklch(98% .005 262)}
+.about-say .say-sub{margin-top:var(--s5);padding-top:var(--s4);font-size:17px;line-height:1.6;color:oklch(78% .03 258);
+  background:linear-gradient(90deg,var(--accent-ink),transparent) left top/96px 1px no-repeat}
+.globe{position:absolute;right:0;top:-40px;width:min(68vw,980px);height:auto;mix-blend-mode:lighten;pointer-events:none;
+  -webkit-mask:linear-gradient(transparent,#000 22%,#000 72%,transparent),linear-gradient(90deg,transparent 22%,#000 42%);-webkit-mask-composite:source-in;mask:linear-gradient(transparent,#000 22%,#000 72%,transparent),linear-gradient(90deg,transparent 22%,#000 42%);mask-composite:intersect}
+@media (max-width:860px){.menu-page .about-intro .wrap{min-height:0;display:block}.about-say{max-width:none}
+  .globe{position:static;display:block;width:140%;max-width:none;margin-left:-40%}}
+/* level with the middle of the visible globe, not of the section */
+@media (min-width:861px){.about-say{top:-92px}}
+/* room for the beam: the whole Mission/Vision section sits lower, its light moving with it */
+.menu-page .about-intro+.sec{margin-top:clamp(20px,4vw,60px)}
+.say-pts{list-style:none;margin:var(--s6) 0 0;padding:0;display:grid;gap:var(--s5)}
+.say-pts b{display:inline-block;padding:6px 16px;border-radius:10px;background:oklch(58% .2 260);box-shadow:inset 0 1px 0 oklch(100% 0 0 / .2);font:500 14px var(--font-body);color:oklch(99% .005 262)}
+/* elbow from the label down to its line */
+.say-pts span{display:block;position:relative;margin-left:18px;padding:8px 0 0 52px;font-size:16px;line-height:1.5;color:oklch(78% .03 258)}
+.say-pts span::before{content:'';position:absolute;left:0;top:0;width:40px;height:20px;border:solid rgb(255 255 255 / .45);border-width:0 0 2px 2px;border-bottom-left-radius:3px}
+.say-pts span::after{content:"";position:absolute;box-sizing:border-box;left:31px;top:15px;width:8px;height:8px;border:solid rgb(255 255 255 / .45);border-width:2px 2px 0 0;transform:rotate(45deg)}
+.about-say .say-pts{margin-top:calc(var(--s7) + 32px)}
+/* About founders: two cards in the style of What we believe, role on top and the name large */
+.menu-page.menu-page .pg-people{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s4);max-width:none}
+.menu-page.menu-page .pg-people li{display:flex;flex-direction:column-reverse;justify-content:space-between;align-items:flex-start;gap:var(--s7);min-height:220px;padding:var(--s5);border:0;border-radius:14px;background:#0a101f;box-shadow:none}
+.menu-page.menu-page .pg-people li{background:linear-gradient(160deg,#2f5bbd,#3f7ce6 55%,#5a9bf0)}
+.menu-page.menu-page .pg-people .pname{font-size:clamp(28px,3vw,40px);font-weight:300}
+.menu-page.menu-page .pg-people .prole{padding:6px 16px;border-radius:10px;font-size:14px;background:oklch(99% .005 262 / .1);color:oklch(96% .01 255)}
+@media (max-width:640px){.menu-page.menu-page .pg-people{grid-template-columns:1fr}.menu-page.menu-page .pg-people li{min-height:160px;gap:var(--s5)}}
+/* What we believe: the top row is an upside-down V, the bottom row a V, and the title sits in the hole between them */
+@media (min-width:1024px){
+  .menu-page.menu-page .wrap:has(>.pg-cards){display:grid}
+  .menu-page.menu-page .wrap:has(>.pg-cards)>*{grid-area:1/1}
+  .menu-page.menu-page .wrap:has(>.pg-cards)>h2{place-self:center;z-index:1;margin:0;white-space:nowrap;pointer-events:none}
+  .menu-page.menu-page .pg-grid.pg-cards{margin-block:80px;grid-auto-rows:1fr;column-gap:var(--s4);grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) minmax(0,1fr)}
+  .menu-page.menu-page .pg-grid.pg-cards li:nth-child(2){position:relative;top:-80px}
+  .menu-page.menu-page .pg-grid.pg-cards li:nth-child(5){position:relative;top:80px}}
+@media (max-width:860px){.menu-page.menu-page .about-intro{padding-top:0;margin-top:calc(-1 * var(--s4))}}
+/* What we believe below desktop: small cards, two, then one wide, the title, then the mirror of it */
+@media (max-width:1023px){
+  .menu-page.menu-page .wrap:has(>.pg-cards){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s3)}
+  .menu-page.menu-page .wrap:has(>.pg-cards)>ul{display:contents}
+  .menu-page.menu-page .wrap:has(>.pg-cards)>h2{order:2;grid-column:1/-1;justify-self:center;text-align:center;margin:var(--s5) 0}
+  .menu-page.menu-page.menu-page .pg-grid.pg-cards li{order:1;min-height:0;padding:14px}
+  .menu-page.menu-page.menu-page .pg-grid.pg-cards li:nth-child(n+4){order:3}
+  .menu-page.menu-page.menu-page .pg-grid.pg-cards li:nth-child(3),.menu-page.menu-page.menu-page .pg-grid.pg-cards li:nth-child(4){grid-column:1/-1}
+  .menu-page.menu-page.menu-page .pg-grid.pg-cards .card-t{margin-top:14px;font-size:18px}
+  .menu-page.menu-page.menu-page .pg-grid.pg-cards p{font-size:13px;line-height:1.45}
+  .menu-page.menu-page.menu-page .pg-grid.pg-cards .tag{font-size:11px;padding:4px 10px;white-space:nowrap}}
+/* phones only: Connected by design and Designed together trade places */
+@media (max-width:1023px){
+  .menu-page.menu-page.menu-page .pg-grid.pg-cards li:nth-child(5){order:3;grid-column:1/-1}
+  .menu-page.menu-page.menu-page .pg-grid.pg-cards li:nth-child(4){order:4;grid-column:auto}
+  .menu-page.menu-page.menu-page .pg-grid.pg-cards li:nth-child(6){order:5}}
+@media (max-width:1023px){.wide-only{display:none}}
+.menu-page.menu-page .pg-people li{position:relative}
+.menu-page.menu-page .pg-people .ploc{position:absolute;top:var(--s5);right:var(--s5)}
+.menu-page.menu-page .pg-people .ploc{display:inline-flex;align-items:center;gap:6px}
+.ploc svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
+.menu-page.menu-page .pg-people li .ploc{background:none;border:0}
+.pg-mail{margin-top:var(--s5)}
+/* Work with us: a banner made of squares that thin out downward, text and button right */
+.menu-page.menu-page .wrap:has(>.pg-mail){display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:var(--s7);padding:var(--s7);width:calc(100% - 2 * var(--pad));max-width:calc(1240px - 2 * var(--pad));background:url('/pixels.svg') top left repeat-x}
+.menu-page.menu-page .wrap:has(>.pg-mail)>*{grid-column:1}
+.menu-page.menu-page .wrap:has(>.pg-mail)>h2{margin-top:0}
+.menu-page.menu-page .wrap:has(>.pg-mail)>p{color:#fff;margin-bottom:0}
+.menu-page.menu-page .wrap:has(>.pg-mail)>.pg-mail{grid-column:2;grid-row:1/span 2;margin:0}
+@media (max-width:640px){.menu-page.menu-page .wrap:has(>.pg-mail){grid-template-columns:minmax(0,1fr);padding:var(--s5)}
+  .menu-page.menu-page .wrap:has(>.pg-mail)>.pg-mail{grid-column:1;grid-row:auto;margin-top:var(--s5)}}
+.menu-page.menu-page .wrap:has(>.pg-mail)>h2{grid-column:1/-1;justify-self:center;text-align:center}
+.menu-page.menu-page .wrap:has(>.pg-mail)>*{grid-column:1/-1;justify-self:center;text-align:center}
+.menu-page.menu-page .wrap:has(>.pg-mail)>.pg-mail{grid-column:1/-1;grid-row:auto;margin-top:var(--s5)}
+/* room above the text so the squares do not run through it */
+.menu-page.menu-page.menu-page .wrap:has(>.pg-mail){padding-top:310px}
+@media (min-width:641px){.menu-page.menu-page .wrap:has(>.pg-mail)>p{white-space:pre-line;max-width:none}}
+.menu-page.menu-page .wrap:has(>.pg-mail)>.pg-mail.pg-mail{margin-top:16px}
+/* founder cards: a glass rim, bright where the light catches it; the mask keeps only the 2px edge */
+.menu-page.menu-page .pg-people li::after{content:'';position:absolute;inset:0;pointer-events:none;border-radius:inherit;padding:2px;background:linear-gradient(135deg,rgb(255 255 255 / .4),rgb(255 255 255 / .12) 28%,rgb(255 255 255 / .05) 55%,rgb(255 255 255 / .1) 75%,rgb(255 255 255 / .3));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);box-shadow:inset 0 0 0 1px rgb(255 255 255 / .16)}
+/* whole squares only: the banner is as wide as n squares (10px each, no gap after the last) */
+.menu-page.menu-page.menu-page .wrap:has(>.pg-mail){width:calc(round(down,100% - 2 * var(--pad) + 2px,10px) - 2px)}
+/* phones: the squares skip the first two rows and stop at 250px, without the loose ones at the tail */
+@media (max-width:640px){.menu-page.menu-page.menu-page .wrap:has(>.pg-mail){position:relative;background:none}
+  .menu-page.menu-page .wrap:has(>.pg-mail)::before{content:'';position:absolute;top:0;left:0;right:0;height:230px;background:url('/pixels.svg') left -20px repeat-x}}
+@media (max-width:640px){.menu-page.menu-page.menu-page .wrap:has(>.pg-mail){padding-top:270px}}

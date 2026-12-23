@@ -112,15 +112,19 @@ export const pages = {
       ],
     },
     {
-      lead: 'ELX Entertainment builds digital products for entertainment venues and the businesses around them. Two founders started it, and the same two founders take part in and oversee every project.',
+      lead: 'ELX Entertainment builds digital products for entertainment venues and the businesses around them. Two founders started it, and the same two founders oversee every project.',
       blocks: [
         {cols: [['Mission', 'Give venues, and the people who run them, tools that truly help: products that are needed, that hold up in day-to-day operations and that work together.'], ['Vision', 'An entertainment industry where bookings, entry, orders, staff and numbers share one data layer, so the people in charge spend their time on guests, not on software.']]},
-        {h: 'What we believe', items: [
-          ['Useful and impressive', 'We build what solves a real problem, and we make it look good.'],
-          ['Built to last', 'We stay after launch, because a product has to keep working.'],
-          ['Straight talk', 'Clear costs, honest advice and a no when something isn\'t worth building.'],
+        {h: 'What we believe', cards: true, items: [
+          ['Useful and impressive', 'We build what solves a real problem, and we make it look good. Every screen is designed around the people who use it, so the product is clear from the first day.', 'Value'],
+          ['Built to last', 'We stay after launch, because a product has to keep working. We handle support and updates, and add features as your business grows.', 'Commitment'],
+          ['Straight talk', 'Clear costs, honest advice and a no when something isn\'t worth building. You know what we will build, how long it takes and what it costs before we start.', 'Honesty'],
+          ['Designed together', 'We work in short stages and show you every step. You try the product while it takes shape, and we adjust it together.', 'Collaboration'],
+          ['Connected by design', 'Bookings, entry, orders, staff and numbers share one data layer, so your tools work together and you see the whole picture.', 'Integration'],
+          ['Founder led', 'The two founders oversee every project. You talk directly with the people who make the decisions and follow the work. You can contact them and discuss your project at every stage.', 'Accountability'],
         ]},
-        {h: 'Two founders, one vision', p: 'You work directly with the people who created the vision.', people: true},
+        {h: 'Two founders, our leadership', p: 'You work directly with the people who created the vision.', people: true},
+        {h: 'Work with us', p: 'Developers, designers and partners who care\nabout the entertainment world: write to us and tell us what you do.', mail: 'Get in touch'},
       ],
     },
   ],
@@ -235,15 +239,19 @@ export const pages = {
       ],
     },
     {
-      lead: "ELX Entertainment costruisce prodotti digitali per i locali dell'intrattenimento e le attività che ci girano intorno. L'hanno fondata due persone, e le stesse due persone partecipano a ogni progetto e lo supervisionano.",
+      lead: "ELX Entertainment costruisce prodotti digitali per il mondo dell'intrattenimento e le attività che ci girano intorno. L'hanno fondata due persone, e le stesse due persone supervisionano ogni progetto.",
       blocks: [
         {cols: [['Missione', 'Dare ai locali, e a chi li gestisce, strumenti che aiutano davvero: prodotti che servono, che reggono nelle operazioni quotidiane e che lavorano insieme.'], ['Visione', "Un settore dell'intrattenimento in cui prenotazioni, ingressi, ordini, staff e numeri condividono un unico livello di dati, così chi gestisce dedica il tempo agli ospiti e non al software."]]},
-        {h: 'In cosa crediamo', items: [
-          ['Utile e d\'impatto', 'Costruiamo ciò che risolve un problema reale, e lo rendiamo bello.'],
-          ['Fatto per durare', 'Restiamo dopo il lancio, perché un prodotto deve continuare a funzionare.'],
-          ['Parlare chiaro', 'Costi chiari, consigli onesti e un no quando qualcosa non vale la pena.'],
+        {h: 'In cosa crediamo', cards: true, items: [
+          ['Utile e d\'impatto', 'Costruiamo ciò che risolve un problema reale, e lo rendiamo bello. Ogni schermata è pensata per chi la usa, così il prodotto è chiaro dal primo giorno.', 'Valore'],
+          ['Fatto per durare', 'Restiamo dopo il lancio, perché un prodotto deve continuare a funzionare. Ci occupiamo di assistenza e aggiornamenti, e aggiungiamo funzioni quando l\'attività cresce.', 'Impegno'],
+          ['Parlare chiaro', 'Costi chiari, consigli onesti e un no quando qualcosa non vale la pena. Sai cosa costruiamo, in quanto tempo e a quale costo prima di iniziare.', 'Onestà'],
+          ['Progettato insieme', 'Lavoriamo per tappe brevi e ti mostriamo ogni passo. Provi il prodotto mentre prende forma e lo sistemiamo insieme.', 'Collaborazione'],
+          ['Connesso per scelta', 'Prenotazioni, ingressi, ordini, personale e numeri condividono un unico livello di dati, così i tuoi strumenti lavorano insieme e vedi il quadro completo.', 'Integrazione'],
+          ['Guidato dai fondatori', 'I due fondatori supervisionano ogni progetto. Parli direttamente con chi prende le decisioni e segue il lavoro. Puoi contattarli e discutere del tuo progetto in ogni fase.', 'Responsabilità'],
         ]},
-        {h: 'Due fondatori, una visione', p: 'Lavori direttamente con chi ha creato la visione.', people: true},
+        {h: 'Due fondatori, la nostra guida', p: 'Lavori direttamente con chi ha creato la visione.', people: true},
+        {h: 'Lavora con noi', p: 'Sviluppatori, designer e partner che hanno a cuore\nil mondo dell\'intrattenimento: scrivici e raccontaci cosa fai.', mail: 'Scrivici'},
       ],
     },
   ],

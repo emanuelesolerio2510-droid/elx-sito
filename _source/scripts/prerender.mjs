@@ -26,6 +26,7 @@ function block(b) {
   if (b.cols) h += b.cols.map(([x, y]) => `<h2>${esc(x)}</h2><p>${esc(y)}</p>`).join('');
   if (b.h) h += `<h2>${esc(b.h)}</h2>`;
   if (b.p) h += `<p>${esc(b.p)}</p>`;
+  if (b.mail) h += `<p><a href="mailto:info@elxentertainment.com">${esc(b.mail)}</a></p>`;
   if (b.items) h += list(b.items);
   if (b.demo) h += `<h2>${esc(b.demo.h)}</h2><p>${esc(b.demo.price)}</p><p>${esc(b.demo.p)}</p><h3>${esc(b.demo.listH)}</h3><ul>${b.demo.points.map((x) => `<li>${esc(x)}</li>`).join('')}</ul><p><a href="${esc(b.demo.href)}">${esc(b.demo.cta)}</a></p><p>${esc(b.demo.note)}</p>`;
   if (b.plans) h += b.plans.map((x) => `<h2>${esc(x.name)}</h2><p>${esc(x.price)}${x.badge ? ' · ' + esc(x.badge) : ''}</p><p>${esc(x.desc)}</p>` +
