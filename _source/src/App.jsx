@@ -49,7 +49,7 @@ function Glyphs() {
 // shortcut: the main countries only; add a full list if requests come from elsewhere
 const CODES = [['IT', '39'], ['US', '1'], ['CA', '1'], ['GB', '44'], ['IE', '353'], ['FR', '33'], ['DE', '49'], ['ES', '34'], ['PT', '351'], ['CH', '41'], ['AT', '43'], ['NL', '31'], ['BE', '32'], ['LU', '352'], ['DK', '45'], ['SE', '46'], ['NO', '47'], ['FI', '358'], ['PL', '48'], ['CZ', '420'], ['RO', '40'], ['GR', '30'], ['HR', '385'], ['SI', '386'], ['SM', '378'], ['MT', '356'], ['AL', '355'], ['TR', '90'], ['AE', '971'], ['SA', '966'], ['IL', '972'], ['IN', '91'], ['CN', '86'], ['HK', '852'], ['JP', '81'], ['KR', '82'], ['SG', '65'], ['AU', '61'], ['NZ', '64'], ['BR', '55'], ['AR', '54'], ['MX', '52'], ['ZA', '27'], ['EG', '20'], ['MA', '212']];
 
-// Static site: FormSubmit emails the request to us. The first request ever sent must be activated from that inbox.
+// Static site: the Worker in worker/ emails the request to us.
 function DemoForm({t}) {
   const [count, setCount] = useState(0);
   const [state, setState] = useState('idle');
@@ -63,10 +63,10 @@ function DemoForm({t}) {
     const form = e.currentTarget;
     setState('sending');
     try {
-      const data = {...Object.fromEntries(new FormData(form)), _subject: 'Demo Request', _template: 'table'};
+      const data = {...Object.fromEntries(new FormData(form))};
       data.phone = `${data.code} ${data.phone}`; delete data.code;
       data.updates_consent ??= 'no';
-      const r = await fetch('https://formsubmit.co/ajax/info@elxentertainment.com', {method: 'POST', headers: {'Content-Type': 'application/json', Accept: 'application/json'}, body: JSON.stringify(data), signal: AbortSignal.timeout(20000)}); // a stalled service ends in the failed message
+      const r = await fetch('https://api.elxentertainment.com/demo', {method: 'POST', headers: {'Content-Type': 'application/json', Accept: 'application/json'}, body: JSON.stringify(data), signal: AbortSignal.timeout(20000)}); // a stalled service ends in the failed message
       const out = await r.json();
       if (!r.ok || String(out.success) !== 'true') throw new Error(out.message);
       form.reset(); setState('sent');
@@ -82,6 +82,7 @@ function DemoForm({t}) {
         <label><span>{t[k]} <b aria-hidden="true">*</b></span><input name={k} type={type} autoComplete={auto} required={required} placeholder=" "
           {...(k === 'phone' && {inputMode: 'numeric', autoComplete: 'tel-national', onInput: (e) => { e.target.value = e.target.value.replace(/\D/g, '').slice(0, 15); }})}
           {...(k === 'email' && {maxLength: 50, onInput: (e) => { if (e.target.value.includes('/')) e.target.value = e.target.value.replace(/\//g, ''); }})}
+          {...(k === 'company' && {maxLength: 100})}
           {...(k === 'name' && {maxLength: 50, onInput: (e) => { e.target.value = e.target.value.replace(/[\/_,.]/g, ''); }})} /></label>
         </div>
       ))}
@@ -94,7 +95,7 @@ function DemoForm({t}) {
         </div>
       </div>
       </div>
-      {/* bots fill every field: FormSubmit drops requests where this hidden one has a value */}
+      {/* bots fill every field: the Worker drops requests where this hidden one has a value */}
       <input type="text" name="_honey" tabIndex="-1" autoComplete="off" aria-hidden="true" style={{display: 'none'}} />
       <button type="submit" className="nav-cta" disabled={state === 'sending' || state === 'sent'}>{state === 'sending' ? t.sending : state === 'sent' ? t.done : <>{t.send}<span aria-hidden="true">→</span></>}</button>
       <p role="status">{state === 'sent' ? t.sent : state === 'failed' ? t.failed : ''}</p>
