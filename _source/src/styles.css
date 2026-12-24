@@ -349,7 +349,7 @@ p{margin:0;max-width:60ch}
 .menu-page .pg-tags .tag{display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:6px;background:oklch(99% .005 262 / .07);color:var(--ink);font-size:15px;line-height:1.2}
 .menu-page .pg-tags .tag::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--accent-ink)}
 /* fourth card: fine grain over a diagonal sheen, like aikido.dev's last tile */
-.menu-page .pg-grid.pg-tags li:last-child{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E"),linear-gradient(160deg,oklch(48% .18 262) 30%,var(--accent) 65%,oklch(72% .15 250));background-blend-mode:overlay,normal}
+.menu-page.menu-page .pg-drop details[open],.menu-page .pg-grid.pg-tags li:last-child{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E"),linear-gradient(160deg,oklch(48% .18 262) 30%,var(--accent) 65%,oklch(72% .15 250));background-blend-mode:overlay,normal}
 .menu-page.menu-page .pg-grid.pg-tags li:last-child p{color:#fff}
 .menu-page .pg-grid.pg-tags li:last-child .tag{background:oklch(99% .005 262 / .18)}
 .menu-page .pg-grid.pg-tags li:last-child .tag::before{background:#fff}
@@ -1019,7 +1019,7 @@ html[lang="it"] .demo-ticks{column-gap:16px}html[lang="it"] .demo-fields .demo-t
   .menu-page.menu-page .pg-grid.pg-cards{margin-block:80px;grid-auto-rows:1fr;column-gap:var(--s4);grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) minmax(0,1fr)}
   .menu-page.menu-page .pg-grid.pg-cards li:nth-child(2){position:relative;top:-80px}
   .menu-page.menu-page .pg-grid.pg-cards li:nth-child(5){position:relative;top:80px}}
-@media (max-width:860px){.menu-page.menu-page .about-intro{padding-top:0;margin-top:calc(-1 * var(--s4))}}
+@media (max-width:860px){.menu-page.menu-page :is(.about-intro,.sectors-intro){padding-top:0;margin-top:calc(-1 * var(--s4))}}
 /* What we believe below desktop: small cards, two, then one wide, the title, then the mirror of it */
 @media (max-width:1023px){
   .menu-page.menu-page .wrap:has(>.pg-cards){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s3)}
@@ -1066,3 +1066,166 @@ html[lang="it"] .demo-ticks{column-gap:16px}html[lang="it"] .demo-fields .demo-t
 @media (max-width:640px){.menu-page.menu-page.menu-page .wrap:has(>.pg-mail){position:relative;background:none}
   .menu-page.menu-page .wrap:has(>.pg-mail)::before{content:'';position:absolute;top:0;left:0;right:0;height:230px;background:url('/pixels.svg') left -20px repeat-x}}
 @media (max-width:640px){.menu-page.menu-page.menu-page .wrap:has(>.pg-mail){padding-top:270px}}
+/* Sectors: the page description opens the first section, set like the About headline */
+.menu-page.menu-page .sectors-intro .wrap>p{max-width:760px;margin:0;text-wrap:balance}
+.menu-page.menu-page .sectors-intro .wrap>.say-next{margin-top:var(--s5);font-size:17px;line-height:1.6;color:oklch(78% .03 258)}
+/* Sectors first section: text left, a four-pointed star in rings on the right */
+.menu-page.menu-page .sectors-intro .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);column-gap:var(--s7);align-content:center}
+.menu-page.menu-page .sectors-intro .wrap>p{grid-column:1;align-self:end}
+.menu-page.menu-page .sectors-intro .wrap>.say-next{align-self:start}
+.star{grid-column:2;grid-row:1/span 2;align-self:center;width:100%;height:auto;fill:none;stroke:oklch(74% .12 255 / .25);stroke-width:.6}
+.star path{fill:oklch(58% .2 260);stroke:oklch(85% .08 255 / .7)}
+@media (max-width:860px){.menu-page.menu-page .sectors-intro .wrap{display:block}.star{display:block;width:min(100%,300px);margin:var(--s6) auto 0}}
+/* Where we work most: one row per sector, each opening to its description */
+.pg-drop{margin-top:var(--s6);border-top:1px solid var(--rule)}
+.pg-drop details{border-bottom:1px solid var(--rule)}
+.pg-drop summary{display:flex;justify-content:space-between;align-items:center;gap:var(--s4);padding:var(--s4) 0;cursor:pointer;list-style:none;font:400 clamp(20px,2vw,26px)/1.3 var(--font-display)}
+.pg-drop summary::-webkit-details-marker{display:none}
+.pg-drop summary::after{content:'';flex:none;width:9px;height:9px;margin-right:6px;border:solid var(--accent-ink);border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .2s ease}
+.pg-drop details[open] summary::after{transform:rotate(225deg)}
+.menu-page .pg-drop p{margin:0 0 var(--s4);max-width:62ch;font-size:17px;line-height:1.5;color:oklch(78% .03 258)}
+/* the dropdown list is one big card; the heading and its text stand above it, the heading centred */
+.menu-page.menu-page .wrap:has(>.pg-drop)>h2{text-align:center;margin-inline:auto}
+.menu-page.menu-page .wrap>.pg-drop{padding:0 var(--s5);border:0;border-radius:0;background:var(--card)}
+.menu-page.menu-page .wrap>.pg-drop details:last-child{border-bottom:0}
+@media (max-width:640px){.menu-page.menu-page .wrap>.pg-drop{padding:0 var(--s3)}}
+/* inside a sector: a fuller description, then three parts to pick from; CSS only, the radios hold the state */
+.menu-page.menu-page .pg-drop .pg-lead{font-size:clamp(18px,1.6vw,22px);line-height:1.55;max-width:66ch;color:oklch(92% .01 255)}
+.pg-pick{display:flex;flex-wrap:wrap;gap:var(--s3);margin:var(--s5) 0 var(--s5)}
+.pg-pick label{order:0;position:relative;cursor:pointer;padding:10px 18px;border-radius:10px;border:1px solid var(--rule);font-size:15px;transition:background-color .2s ease,border-color .2s ease,transform .2s ease}
+.pg-pick label:hover{border-color:var(--accent-ink);transform:translateY(-1px)}
+.pg-pick label:has(input:checked){background:oklch(58% .2 260);border-color:transparent;color:#fff}
+.pg-pick label:has(input:focus-visible){outline:2px solid var(--accent-ink);outline-offset:2px}
+.pg-pick input{position:absolute;opacity:0;pointer-events:none}
+.menu-page.menu-page .pg-pick>p{order:1;display:none;flex:1 0 100%;max-width:none;margin:0;padding:var(--s5);border-radius:14px;font-size:17px;line-height:1.55;color:oklch(92% .01 255);background:linear-gradient(135deg,oklch(58% .2 260 / .28),oklch(58% .2 260 / .06));border:1px solid oklch(74% .12 255 / .25)}
+.menu-page.menu-page .pg-pick>label:has(input:checked)+p{display:block;animation:pick-in .3s ease}
+@keyframes pick-in{from{opacity:0;transform:translateY(6px)}}
+@media (prefers-reduced-motion:reduce){.pg-pick>p{animation:none!important}}
+/* open sector: five pills laid like bricks (three, then two set half a pill in), the explanation box beside them */
+.pg-open{padding-bottom:var(--s5)}
+.menu-page.menu-page .pg-open>.pg-pick{margin:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--s2);align-content:start}
+.pg-pick label{grid-column:span 2;display:flex;align-items:center;justify-content:center;text-align:center;border-radius:999px;line-height:1.3}
+.pg-pick label:nth-of-type(4){grid-column:2/span 2}
+.menu-page.menu-page .pg-pick>p{grid-column:1/-1}
+@media (min-width:900px){.menu-page.menu-page .pg-open>.pg-pick{grid-template-columns:repeat(6,58px) minmax(0,1fr)}
+  .menu-page.menu-page .pg-pick>p{grid-column:7;grid-row:1/span 2;margin:0 0 0 var(--s6);font-size:clamp(18px,1.6vw,22px)}}
+@media (max-width:640px){.pg-pick label{padding:8px 6px;font-size:13px}}
+/* the pills take the hero button's shape and type; the picked one its blue fill, the others stay quiet */
+.pg-pick label{min-height:40px;padding:8px 12px;border:0;border-radius:10px;font:500 14px/20px var(--font-body);background:oklch(99% .005 262 / .07);color:oklch(96% .01 255)}
+.pg-pick label:hover{background:oklch(99% .005 262 / .13);transform:none}
+.pg-pick label:has(input:checked){background:oklch(58% .2 260);color:oklch(99% .005 262);box-shadow:inset 0 1px 0 oklch(100% 0 0 / .2)}
+@media (max-width:640px){.pg-pick label{padding:8px 6px;font-size:13px;line-height:17px}}
+/* hero height: the grid must not stretch them to the box */
+.pg-pick label{align-self:start;height:40px}
+.pg-pick label{padding-inline:6px}
+/* each pill as wide as its words: two brick rows by flex, the second set in; the box sits to the right */
+.menu-page.menu-page .pg-open>.pg-pick{display:flex;flex-wrap:wrap;align-content:flex-start;gap:var(--s2)}
+.pg-pick label{order:1;padding-inline:14px}
+.pg-pick::before{content:'';order:2;flex-basis:100%}
+.pg-pick label:nth-of-type(n+4){order:3}
+.pg-pick label:nth-of-type(4){margin-left:48px}
+.menu-page.menu-page .pg-pick>p{order:4}
+@media (min-width:900px){.menu-page.menu-page .pg-open>.pg-pick{position:relative;padding-right:52%;min-height:136px}
+  .menu-page.menu-page .pg-pick>p{position:absolute;top:0;right:0;width:48%;min-height:100%;margin:0}}
+@media (max-width:640px){.pg-pick label{padding-inline:10px}.pg-pick label:nth-of-type(4){margin-left:28px}}
+/* phones: small enough for three to share a row */
+@media (max-width:640px){.menu-page.menu-page .pg-open>.pg-pick{gap:6px}.pg-pick label{padding-inline:7px;font-size:11.5px}.pg-pick label:nth-of-type(4){margin-left:24px}}
+/* both rows start at the same left edge */
+.menu-page.menu-page .pg-drop .pg-pick label:nth-of-type(4){margin-left:0}
+/* explanation box: the picked part, in smaller text */
+.menu-page.menu-page .pg-drop .pg-pick>p{font-size:15px;line-height:1.55}
+.pg-pick>p strong{display:block;margin-bottom:6px;font:400 19px/1.3 var(--font-display)}
+.pg-pick>p span{display:block}
+/* the sector description shows only while nothing is picked */
+.menu-page.menu-page .pg-drop .pg-pick>.pg-about{display:block}
+.menu-page.menu-page .pg-drop .pg-pick:has(input:checked)>.pg-about{display:none}
+@media (min-width:900px){.menu-page.menu-page .pg-drop .pg-open>.pg-pick{min-height:116px}}
+.pg-how{display:flex;justify-content:center;margin-top:var(--s6)}
+/* Sectors: the three "other businesses" cards fill the width, and are only as tall as needed on phones */
+@media (min-width:761px){.menu-page:has(.sectors-intro) .pg-grid.pg-tags{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:760px){.menu-page.menu-page.menu-page:has(.sectors-intro) .pg-grid.pg-tags li{min-height:0}}
+/* every row name gets the roomy space the first one had, above and below */
+.menu-page.menu-page .wrap>.pg-drop summary{padding-block:calc(2 * var(--s4))}
+@media (max-width:640px){.menu-page.menu-page .wrap>.pg-drop summary{padding-block:calc(var(--s4) + var(--s2))}}
+/* a little more air between the first section and this title */
+.menu-page.menu-page .sec.pg:has(.pg-drop){padding-top:176px}
+/* title to card: the next spacing step up */
+.menu-page.menu-page .wrap>.pg-drop{margin-top:var(--s7)}
+/* white dropdown arrows */
+.pg-drop summary::after{border-color:#fff}
+/* open and close slide; browsers without ::details-content just switch */
+@media (prefers-reduced-motion:no-preference){
+  .pg-drop details::details-content{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s ease,content-visibility .35s allow-discrete}
+  .pg-drop details[open]::details-content{grid-template-rows:1fr}}
+/* the bottom space sits inside the clipped child, so a closed row is truly flat */
+.pg-open{min-height:0;overflow:hidden;padding-bottom:0}
+.menu-page.menu-page .pg-drop .pg-open>.pg-pick{margin-bottom:var(--s5)}
+/* the dividers run edge to edge: the side space moves from the card into each row */
+.menu-page.menu-page .wrap>.pg-drop{padding-inline:0}
+.menu-page.menu-page .wrap>.pg-drop summary,.menu-page.menu-page .pg-drop .pg-open{padding-inline:var(--s5)}
+@media (max-width:640px){.menu-page.menu-page .wrap>.pg-drop summary,.menu-page.menu-page .pg-drop .pg-open{padding-inline:var(--s3)}}
+/* a divider above the first row and below the last */
+.menu-page.menu-page .wrap>.pg-drop{border-block:1px solid var(--rule)}
+/* the explanation box is only as tall as its text */
+@media (min-width:900px){.menu-page.menu-page .pg-drop .pg-pick>p{min-height:0}}
+/* the sector description is plain text; only a picked button gets the box */
+.menu-page.menu-page .pg-drop .pg-pick>p.pg-about{background:none;border:0;box-shadow:none;padding:0}
+/* the invisible row break sits between two row gaps, so each is half the side gap */
+.menu-page.menu-page .pg-drop .pg-open>.pg-pick{row-gap:calc(var(--s2) / 2)}
+@media (max-width:640px){.menu-page.menu-page .pg-drop .pg-open>.pg-pick{row-gap:3px}}
+/* button explanations are plain text too */
+.menu-page.menu-page .pg-drop .pg-pick>p{background:none;border:0;box-shadow:none;padding:0}
+/* Italian, Club and Teatri: the first row is the short one, so "Altro" sits there */
+.pg-drop details:is(:nth-child(1),:nth-child(3)) .pg-pick:lang(it) label:nth-of-type(6){order:1}
+/* English, Live events: "Live numbers" and "More" trade places (the explanations stay after every button) */
+.menu-page.menu-page .pg-drop .pg-pick>p{order:5}
+.pg-drop details:nth-child(4) .pg-pick:lang(en) label:nth-of-type(6){order:1}
+.pg-drop details:nth-child(4) .pg-pick:lang(en) label:nth-of-type(3){order:4}
+/* less empty space under an open row */
+.menu-page.menu-page .pg-drop .pg-open>.pg-pick{margin-bottom:var(--s4)}
+@media (max-width:899px){.menu-page.menu-page .pg-drop .pg-pick>p{margin-bottom:0}}
+/* "Send inquiry" is the menu bar button; only its place is set here */
+.pg-pick>p .nav-cta.pg-ask{display:inline-flex;margin-top:var(--s4)}
+@media (max-width:899px){.menu-page.menu-page .pg-drop .pg-pick>p{margin-bottom:0}}
+/* "Send inquiry" sits to the right of its text */
+.menu-page.menu-page .pg-drop .pg-pick label:has(input:checked)+p:has(.pg-ask){display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:var(--s5);align-content:start}
+.menu-page.menu-page .pg-drop .pg-pick>p>:is(strong,span){grid-column:1}
+.menu-page.menu-page .pg-drop .pg-pick>p>.nav-cta.pg-ask{grid-column:2;grid-row:1/span 2;align-self:center;margin:0}
+/* open row: the same space under the content as above it */
+.menu-page.menu-page .pg-drop .pg-open>.pg-pick{margin-bottom:var(--s6);min-height:0}
+@media (min-width:900px) and (max-width:1099px){.menu-page.menu-page .pg-drop .pg-open>.pg-pick{min-height:116px}}
+@media (max-width:640px){.menu-page.menu-page .pg-drop .pg-open>.pg-pick{margin-bottom:calc(var(--s4) + var(--s2))}}
+/* open row on the blue: white text, frosted buttons, the picked one and "Send inquiry" in white */
+.menu-page.menu-page .pg-drop details[open] .pg-pick>p,.menu-page.menu-page .pg-drop details[open] .pg-pick>p *{color:#fff}
+.pg-drop details[open] .pg-pick label{background:oklch(99% .005 262 / .18);color:#fff}
+.pg-drop details[open] .pg-pick label:hover{background:oklch(99% .005 262 / .28)}
+.pg-drop details[open] .pg-pick label:has(input:checked){background:#fff;color:#12306f}
+.menu-page.menu-page .pg-drop details[open] .pg-pick>p>.nav-cta.pg-ask{background:#fff;color:#12306f!important}
+.menu-page.menu-page .pg-drop details[open] .pg-pick>p>.nav-cta.pg-ask>span{color:inherit;display:inline}
+/* no line above or below an open row (the card's own lines when it is first or last) */
+.menu-page.menu-page .wrap>.pg-drop details:is([open],:has(+details[open])){border-bottom-color:transparent}
+.menu-page.menu-page .wrap>.pg-drop:has(>details:first-child[open]){border-top-color:transparent}
+.menu-page.menu-page .wrap>.pg-drop:has(>details:last-child[open]){border-bottom-color:transparent}
+/* Sectors: section paragraphs in white */
+.menu-page.menu-page.menu-page:has(.sectors-intro) .wrap>.pg-p{color:#fff}
+/* a section with a side button: text left, the button centred in the space on the right */
+@media (min-width:861px){.menu-page.menu-page .wrap:has(>.pg-side){display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:var(--s7);align-items:center}
+  .menu-page.menu-page .wrap:has(>.pg-side)>*{grid-column:1}
+  .menu-page.menu-page .wrap:has(>.pg-side)>.pg-side{grid-column:2;grid-row:1/span 2;margin-right:12%}}
+.pg-side{margin-top:var(--s5)}
+@media (min-width:861px){.pg-side{margin-top:0}}
+/* keep the whole label: never let the column squeeze the button */
+.pg-side>*{width:max-content;flex:none}
+@media (min-width:861px){.menu-page.menu-page .wrap:has(>.pg-side)>.pg-side{min-width:max-content}}
+/* the button sits in the middle of the space beside the text */
+@media (min-width:861px){.menu-page.menu-page .wrap:has(>.pg-side){grid-template-columns:auto minmax(max-content,1fr);column-gap:0}
+  .menu-page.menu-page .wrap:has(>.pg-side)>.pg-side{margin:0;justify-self:center}}
+.pg-side{display:flex;flex-wrap:wrap;gap:var(--s3)}
+/* "Our values" lands with Mission and Vision just under the menu bar, the value cards below */
+#values{scroll-margin-top:calc(-28px - var(--s9))}
+/* phones: air between the second button row and the text */
+@media (max-width:899px){.menu-page.menu-page .pg-drop .pg-open>.pg-pick>p{margin-top:var(--s5)}}
+/* phones: "Send inquiry" a little further left */
+@media (max-width:640px){.menu-page.menu-page .pg-drop .pg-pick>p>.nav-cta.pg-ask{position:relative;left:calc(-1 * var(--s4))}}
+/* phones: the two section buttons centred */
+@media (max-width:860px){.pg-side{justify-content:center}}

@@ -1,3 +1,4 @@
+import {Fragment} from 'react';
 import {useEffect, useMemo, useRef, useState} from 'react';
 import {Theme} from '@astryxdesign/core/theme';
 import {neutralTheme} from '@astryxdesign/theme-neutral/built';
@@ -604,8 +605,18 @@ function PriceArt({i, c}) {
 
 // One block of a menu page: heading and text, then optional cards, pricing plans or founders.
 function PageBlock({b, t}) {
+  // once, and again after fonts and late layout have settled, so the jump does not drift
+  useEffect(() => {
+    if (!b.id || location.hash !== '#' + b.id) return;
+    const go = () => document.getElementById(b.id)?.scrollIntoView({behavior: 'instant'});
+    go();
+    document.fonts.ready.then(go);
+    const late = setTimeout(go, 600);
+    return () => clearTimeout(late);
+  }, [b.id]);
   return (
-    <section className={'sec pg' + (b.logos ? ' pg-center' : '')}>
+    // the page renders after load, so a #link to a section has to be followed here
+    <section id={b.id} className={'sec pg' + (b.logos ? ' pg-center' : '')}>
       <div className="wrap">
         {b.cols && <div className="pg-cols">{b.cols.map(([h, p]) => <div key={h}><Heading level={2} className="h2 r">{h}</Heading><Text color="secondary" as="p" display="block" className="pg-p r">{p}</Text></div>)}</div>}
         {b.terminal ? (
@@ -625,7 +636,22 @@ function PageBlock({b, t}) {
         {b.mail && <div className="pg-mail r"><Button label={b.mail} href={`mailto:${MAIL}?subject=${encodeURIComponent(b.h)}`} variant="primary" size="lg" className="btn-blue" /></div>}
         {b.logos && <ul className="pg-logos r">{b.logos.map(([n, src]) => <li key={n}><img src={src} alt="" width="60" height="60" />{n}</li>)}</ul>}
         {b.chips && <ul className="pf r">{b.items.map(([h, d], i) => <li key={h}><h3>{h}</h3><p>{d}</p>{i ? <PriceArt i={i} c={b.chips[i]} /> : <ScopeView c={b.chips[0]} />}</li>)}</ul>}
-        {b.arc ? <Launch items={b.items} label={b.arc} /> : !b.chips && b.items && (
+        {b.drop && <div className="pg-drop r">{b.items.map(([h, d, long, picks]) => (
+          <details key={h}>
+            <summary>{h}</summary>
+            <div className="pg-open">
+            <div className="pg-pick">
+              {picks.map(([k, v]) => <Fragment key={k}><label><input type="checkbox" onChange={(e) => e.target.checked && e.target.closest('.pg-pick').querySelectorAll('input').forEach((x) => { x.checked = x === e.target; })} />{k}</label><p><strong>{k}</strong><span>{v}</span></p></Fragment>)}
+              <label><input type="checkbox" onChange={(e) => e.target.checked && e.target.closest('.pg-pick').querySelectorAll('input').forEach((x) => { x.checked = x === e.target; })} />{IT ? 'Altro' : 'More'}</label>
+              <p><strong>{IT ? 'Inviaci una richiesta' : 'Send us an inquiry'}</strong><span>{IT ? 'Raccontaci il tuo locale e cosa vuoi gestire meglio: ti rispondiamo via email.' : 'Tell us about your venue and what you want to run better, and we reply by email.'}</span><a className="nav-cta pg-ask" href={t.contact}>{IT ? 'Invia richiesta' : 'Send inquiry'} <span aria-hidden="true">→</span></a></p>
+              <p className="pg-about">{d} {long}</p>
+            </div>
+            </div>
+          </details>
+        ))}</div>}
+        {b.links && <div className="pg-side r">{b.links.map(([label, to], i) => <Button key={to} label={label} href={pre + to} variant={i ? 'ghost' : 'primary'} size="lg" className={i ? undefined : 'btn-blue'} />)}</div>}
+        {b.drop && <div className="pg-how r"><Button label={t.demo.how} href={pre + '/how-we-work/'} variant="primary" size="lg" className="btn-blue" /></div>}
+        {b.drop ? null : b.arc ? <Launch items={b.items} label={b.arc} /> : !b.chips && b.items && (
           <ul className={'pg-grid r' + (b.flow ? ' pg-flow' : '') + (b.cards || b.items[0][2] ? ' pg-tags' : '') + (b.cards ? ' pg-cards' : '')}>
             {b.items.map(([h, d, head], i) => head && !b.cards
               ? <li key={h}><span className="tag">{h}</span><h3 className="card-t">{head}</h3><p>{d}</p></li>
@@ -784,10 +810,17 @@ export default function App() {
             <Glyphs />
             <div className="page-head wrap">
               <Heading level={1} className="h2 page-h r">{t.nav[page][1]}</Heading>
-              {page !== PAGES['/about'] && pages[lang][page].lead && <Text type="large" color="secondary" as="p" display="block" className="page-lead r">{pages[lang][page].lead}</Text>}
+              {page !== PAGES['/about'] && page !== PAGES['/sectors'] && pages[lang][page].lead && <Text type="large" color="secondary" as="p" display="block" className="page-lead r">{pages[lang][page].lead}</Text>}
             </div>
           </header>
           {/* About: the title stands alone and the description opens the first section */}
+          {page === PAGES['/sectors'] && <section className="sec pg sectors-intro"><div className="wrap">
+            {pages[lang][page].lead.split(/(?<=\.) /).map((x, i) => <p key={x} className={(i ? 'say-next' : 'say-main') + ' r'}>{i ? x : x.replace(/\.$/, '')}</p>)}
+            <svg className="star r" viewBox="-110 -110 220 220" aria-hidden="true">
+              <circle r="104" /><circle r="66" />
+              <path d="M0-100C7-32 32-7 100 0C32 7 7 32 0 100C-7 32-32 7-100 0C-32-7-7-32 0-100Z" />
+            </svg>
+          </div></section>}
           {page === PAGES['/about'] && <section className="sec pg about-intro"><div className="wrap">
             <div className="about-say r">
               <p className="say-main">{pages[lang][page].lead.split(/(?<=\.) /)[0].replace(/\.$/, '')}</p>
