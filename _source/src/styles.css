@@ -1073,9 +1073,7 @@ html[lang="it"] .demo-ticks{column-gap:16px}html[lang="it"] .demo-fields .demo-t
 .menu-page.menu-page .sectors-intro .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);column-gap:var(--s7);align-content:center}
 .menu-page.menu-page .sectors-intro .wrap>p{grid-column:1;align-self:end}
 .menu-page.menu-page .sectors-intro .wrap>.say-next{align-self:start}
-.star{grid-column:2;grid-row:1/span 2;align-self:center;width:100%;height:auto;fill:none;stroke:oklch(74% .12 255 / .25);stroke-width:.6}
-.star path{fill:oklch(58% .2 260);stroke:oklch(85% .08 255 / .7)}
-@media (max-width:860px){.menu-page.menu-page .sectors-intro .wrap{display:block}.star{display:block;width:min(100%,300px);margin:var(--s6) auto 0}}
+@media (max-width:860px){.menu-page.menu-page .sectors-intro .wrap{display:block}}
 /* Where we work most: one row per sector, each opening to its description */
 .pg-drop{margin-top:var(--s6);border-top:1px solid var(--rule)}
 .pg-drop details{border-bottom:1px solid var(--rule)}
@@ -1229,3 +1227,83 @@ html[lang="it"] .demo-ticks{column-gap:16px}html[lang="it"] .demo-fields .demo-t
 @media (max-width:640px){.menu-page.menu-page .pg-drop .pg-pick>p>.nav-cta.pg-ask{position:relative;left:calc(-1 * var(--s4))}}
 /* phones: the two section buttons centred */
 @media (max-width:860px){.pg-side{justify-content:center}}
+/* Sectors first section: text on the dark; sector names on a grey right half that dissolves into squares */
+.menu-page.menu-page .sector-map{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s6) var(--s4);margin:0;padding:0;list-style:none}
+.sector-map li{display:flex;flex-direction:column;gap:var(--s3);font-size:16px;line-height:1.3;color:#0b1430}
+.sector-map svg{width:30px;height:30px;fill:none;stroke:#1e3abe;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+@media (min-width:861px){
+  .menu-page.menu-page .sectors-intro{padding-block:var(--s8);background:url(/dissolve.svg) right top/160px repeat-y;position:relative}
+  .menu-page.menu-page .sectors-intro::before{content:'';position:absolute;top:0;bottom:0;left:50%;right:160px;background:#e0e2e5;border-radius:24px 0 0 24px}
+  .menu-page.menu-page .sectors-intro>.wrap{position:relative;z-index:1}
+  .menu-page.menu-page .sectors-intro .wrap{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--s5);min-height:260px}
+  .menu-page.menu-page .sector-map{grid-column:2;grid-row:1/span 2;align-self:center;width:min(100%,380px)}}
+@media (max-width:860px){
+  .menu-page.menu-page .sectors-intro{padding-bottom:0}
+  .menu-page.menu-page .sector-map{margin:var(--s6) calc(50% - 50vw) 0 0;padding:var(--s6) 80px var(--s6) var(--s4);border-radius:24px 0 0 24px;background:url(/dissolve.svg) right top/80px repeat-y,linear-gradient(to right,#e0e2e5 calc(100% - 80px),transparent calc(100% - 80px))}}
+/* phones: keep the longest name clear of the squares */
+@media (max-width:860px){.sector-map li{font-size:14px}}
+/* the grey panel starts as far under the title as the globe does on About */
+@media (min-width:861px){.menu-page.menu-page .sectors-intro{margin-top:var(--s8)}}
+/* the dissolve starts earlier: just after the sector names */
+@media (min-width:861px){
+  .menu-page.menu-page .sectors-intro{--fx:clamp(120px,calc(50vw - 420px),360px);background:url(/dissolve-wide.svg) right top/var(--fx) auto repeat-y}
+  .menu-page.menu-page .sectors-intro::before{right:var(--fx)}}
+/* no half squares at the bottom: panel and squares end on a whole row */
+@media (min-width:861px){
+  .menu-page.menu-page .sectors-intro{background:none}
+  .menu-page.menu-page .sectors-intro::before,.menu-page.menu-page .sectors-intro::after{bottom:auto;height:round(down,100%,calc(var(--fx) / 36))}
+  .menu-page.menu-page .sectors-intro::after{content:'';position:absolute;top:0;right:0;width:var(--fx);background:url(/dissolve-wide.svg) left top/var(--fx) auto repeat-y}}
+@media (max-width:860px){.menu-page.menu-page .sector-map{background-size:80px 100%,auto;background-repeat:no-repeat}}
+/* the squares stop at the same side border as the rest of the site */
+@media (min-width:861px){
+  .menu-page.menu-page .sectors-intro{--edge:max(var(--pad),calc((100vw - 1240px) / 2 + var(--pad)));--fx:120px}
+  .menu-page.menu-page .sectors-intro::before{right:calc(var(--edge) + var(--fx))}
+  .menu-page.menu-page .sectors-intro::after{right:var(--edge)}}
+/* wide screens: panel and squares start earlier, the names move left with them */
+@media (min-width:1200px){
+  .menu-page.menu-page .sectors-intro{--fx:calc(50vw - 320px - var(--edge))}
+  .menu-page.menu-page .sectors-intro::before{left:44%}
+  .menu-page.menu-page .sector-map{position:relative;left:calc(-1 * var(--s8))}}
+@media (max-width:860px){.menu-page.menu-page .sector-map{margin-right:0;padding-right:64px;background-size:60px 100%,auto;background-image:url(/dissolve.svg),linear-gradient(to right,#e0e2e5 calc(100% - 60px),transparent calc(100% - 60px))}}
+/* exact page border, and keep the headline clear of the panel */
+@media (min-width:861px){
+  .menu-page.menu-page .sectors-intro::after{right:max(var(--pad),calc((100% - 1240px) / 2 + var(--pad)))}
+  .menu-page.menu-page .sectors-intro::before{right:calc(max(var(--pad),calc((100% - 1240px) / 2 + var(--pad))) + var(--fx))}}
+@media (min-width:1200px){
+  .menu-page.menu-page .sectors-intro{--fx:calc(50vw - 340px - var(--edge))}
+  .menu-page.menu-page .sectors-intro::before{left:47%}
+  .menu-page.menu-page .sectors-intro .wrap>p{padding-right:var(--s7)}
+  .menu-page.menu-page .sector-map{left:calc(-1 * var(--s4));width:min(100%,340px)}}
+/* the sparsest third of the squares is cut away, on a whole column */
+@media (min-width:861px){.menu-page.menu-page .sectors-intro::after{clip-path:inset(0 calc(100% / 3) 0 0)}}
+@media (max-width:860px){.menu-page.menu-page .sector-map{clip-path:inset(0 18.75px 0 0)}}
+/* shift right so the cut squares end exactly on the page border */
+@media (min-width:861px){
+  .menu-page.menu-page .sectors-intro{--border:max(var(--pad),calc((100% - 1240px) / 2 + var(--pad)))}
+  .menu-page.menu-page .sectors-intro::after{right:calc(var(--border) - var(--fx) / 3)}
+  .menu-page.menu-page .sectors-intro::before{right:calc(var(--border) + var(--fx) * 2 / 3)}}
+@media (min-width:1200px){
+  .menu-page.menu-page .sectors-intro::before{left:calc(47% + var(--fx) / 3)}
+  .menu-page.menu-page .sector-map{left:calc(var(--fx) / 3 - var(--s4))}}
+@media (max-width:860px){.menu-page.menu-page .sector-map{margin-right:-18.75px}}
+/* soft seam: the grey bleeds into the squares and they blur slightly */
+@media (min-width:861px){
+  .menu-page.menu-page .sectors-intro::before{right:calc(var(--border) + var(--fx) * 2 / 3 - 140px);background:linear-gradient(to right,#e0e2e5 calc(100% - 100px),rgb(224 226 229 / 0))}}
+@media (max-width:860px){.menu-page.menu-page .sector-map{background-image:url(/dissolve.svg),linear-gradient(to right,#e0e2e5 calc(100% - 45px),rgb(224 226 229 / 0))}}
+/* the same soft inner shade as the pricing cards, on the left edge only: a top or bottom band curves where the squares start */
+.menu-page.menu-page .sectors-intro::before,.menu-page.menu-page .sector-map{box-shadow:inset 22px 0 22px -22px oklch(12% .03 262 / .14)}
+@media (min-width:861px){.menu-page.menu-page .sector-map{box-shadow:none}}
+/* both languages get the same panel size; the English headline keeps its full size on five lines */
+@media (min-width:1200px){.menu-page.menu-page .sectors-intro .wrap{min-height:326px}}
+/* phones: the card comes first, the text under it */
+@media (max-width:860px){.menu-page.menu-page .sectors-intro .wrap{display:flex;flex-direction:column}.menu-page.menu-page .sector-map{order:-1;margin-top:var(--s4);margin-bottom:var(--s6)}}
+/* phones: a smaller card */
+@media (max-width:860px){.menu-page.menu-page .sector-map{padding-block:var(--s4);gap:var(--s4) var(--s3)}.sector-map li{gap:var(--s2);font-size:13px}.sector-map li svg{width:22px;height:22px}}
+/* phones: bigger squares, on whole rows, ending at the page border */
+@media (max-width:860px){.menu-page.menu-page .sector-map{margin-right:0;clip-path:none;padding-right:76px;background-image:url(/dissolve-phone.svg),linear-gradient(to right,#e0e2e5 calc(100% - 72px),rgb(224 226 229 / 0) calc(100% - 24px));background-size:72px 240px,auto;background-position:right top,left top;background-repeat:no-repeat round,no-repeat}}
+/* phones: more room inside the card */
+@media (max-width:860px){.menu-page.menu-page .sector-map{padding-block:var(--s5);padding-left:var(--s5)}}
+/* phones: no soft fade between the card and the squares */
+@media (max-width:860px){.menu-page.menu-page .sector-map{background-image:url(/dissolve-phone.svg),linear-gradient(to right,#e0e2e5 calc(100% - 72px),rgb(224 226 229 / 0) calc(100% - 72px))}}
+/* phones: less air above "Where we work most" */
+@media (max-width:860px){.menu-page.menu-page .sec.pg:has(.pg-drop){padding-top:var(--s7)}}

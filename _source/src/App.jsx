@@ -604,6 +604,16 @@ function PriceArt({i, c}) {
 }
 
 // One block of a menu page: heading and text, then optional cards, pricing plans or founders.
+// one line drawing per sector, in the order of the dropdown: club, bar, theatre, live, hospitality, organisers
+const SECTOR_ICONS = [
+  'M12 3v4M5 14a7 7 0 1 0 14 0a7 7 0 1 0-14 0M5 14h14M12 7c-4 4-4 10 0 14c4-4 4-10 0-14',
+  'M4 5h16l-8 8zM12 13v7M8 20h8',
+  'M4 4h16v8a8 8 0 0 1-16 0zM8 9h2M14 9h2M8.5 13.5q3.5 3 7 0',
+  'M9 6a3 3 0 0 1 6 0v5a3 3 0 0 1-6 0zM5 11a7 7 0 0 0 14 0M12 18v3M8 21h8',
+  'M3 6v13M3 16h18v3M21 16v-4a3 3 0 0 0-3-3h-7v7M5 12a2 2 0 1 0 4 0a2 2 0 1 0-4 0',
+  'M4 5h16v15H4zM4 10h16M9 3v4M15 3v4M8 14h3M13 14h3',
+];
+
 function PageBlock({b, t}) {
   // once, and again after fonts and late layout have settled, so the jump does not drift
   useEffect(() => {
@@ -816,10 +826,8 @@ export default function App() {
           {/* About: the title stands alone and the description opens the first section */}
           {page === PAGES['/sectors'] && <section className="sec pg sectors-intro"><div className="wrap">
             {pages[lang][page].lead.split(/(?<=\.) /).map((x, i) => <p key={x} className={(i ? 'say-next' : 'say-main') + ' r'}>{i ? x : x.replace(/\.$/, '')}</p>)}
-            <svg className="star r" viewBox="-110 -110 220 220" aria-hidden="true">
-              <circle r="104" /><circle r="66" />
-              <path d="M0-100C7-32 32-7 100 0C32 7 7 32 0 100C-7 32-32 7-100 0C-32-7-7-32 0-100Z" />
-            </svg>
+            <ul className="sector-map r">{pages[lang][page].blocks.find((b) => b.drop).items.map(([h], k) => <li key={h}>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d={SECTOR_ICONS[k]} /></svg>{h}</li>)}</ul>
           </div></section>}
           {page === PAGES['/about'] && <section className="sec pg about-intro"><div className="wrap">
             <div className="about-say r">
