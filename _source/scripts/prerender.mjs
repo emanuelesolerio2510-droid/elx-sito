@@ -56,7 +56,7 @@ function routesFor(lang) {
   const nav = `<nav><a href="${pre}/">Home</a> ${t.nav.map(([h, l]) => `<a href="${pre}${h}/">${esc(l)}</a>`).join(' ')} <a href="${pre}/policies/">${esc(t.policies.h)}</a></nav>`;
   return [
     {path: '', title: t.title, desc: t.description, nav, body: `<h1>${esc(t.h1)}</h1><p>${esc(t.lead)}</p>` +
-      `<h2>${esc(t.whyH)}</h2><p>${esc(t.whyP)}</p>${list(t.why)}` +
+      `<h2>${esc(t.whyH)}</h2>${list(t.why)}` +
       `<h2>${esc(t.sectorsH)}</h2>${t.sectors.filter((x) => x.items).map((x) => `<h3>${esc(x.title)}</h3>${list(x.items)}`).join('')}` +
       `<h2>${esc(t.howH)}</h2><ol>${t.stages.map(([, h, d]) => `<li><strong>${esc(h)}</strong> ${esc(d)}</li>`).join('')}</ol>` +
       `<h2>${esc(t.usH)}</h2><p>${esc(t.usP)}</p>`},

@@ -111,14 +111,9 @@ p{margin:0;max-width:60ch}
 .chart svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .chart .grid{stroke:var(--rule);stroke-dasharray:2 4;vector-effect:non-scaling-stroke}
 .chart .bar{fill:oklch(60% 0.12 255 / .16)}.chart .bar.on{fill:oklch(66% 0.16 252 / .45)}
-.chart-dot{position:absolute;left:calc(165 / 210 * 100%);top:calc(20 / 90 * 100%);width:9px;height:9px;margin:-4.5px;border-radius:50%;background:var(--ink);box-shadow:0 0 0 4px oklch(58% 0.2 260 / .35)}
 .chart-kpi{position:absolute;top:var(--s5);right:var(--s5);padding:3px 9px;border-radius:999px;background:oklch(70% 0.14 155 / .14);color:oklch(82% 0.13 155);font:500 .75rem/1.2 var(--font-body)}
 .chart-x{list-style:none;margin:var(--s2) 0 0;padding:0;display:grid;grid-template-columns:repeat(7,1fr);font-size:.6875rem;color:var(--ink-3);text-align:center}
 .chart-x .on{color:var(--ink)}
-.shield{position:relative;display:grid;place-items:center;width:84px;height:84px;margin-bottom:var(--s3)}
-.shield svg{position:relative;width:46px;height:52px;filter:drop-shadow(0 8px 18px oklch(50% 0.2 260 / .55))}
-.shield .ring{position:absolute;inset:0;border-radius:50%;border:1px solid oklch(70% 0.14 252 / .25)}
-.shield .r2{inset:-14px;border-style:dashed;border-color:oklch(70% 0.14 252 / .14)}
 .secure .card-t{font-size:.875rem}
 .cx{display:grid;gap:var(--s2);font-size:.75rem}
 .cx p{margin:0}
@@ -178,7 +173,6 @@ p{margin:0;max-width:60ch}
 #contatti{padding-bottom:var(--s10)}
 .sec-head{margin-bottom:var(--s7)}
 .why-in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:var(--s8);align-items:center}
-.why-p{margin-top:var(--s5)!important;max-width:44ch}
 .pillars{list-style:none;margin:var(--s7) 0 0;padding:0;display:grid;gap:var(--s5)}
 .pillars h3{margin:0 0 4px;font:400 1.25rem/1.25 var(--font-display);color:var(--ink)}
 .pillars p{font-size:.9375rem;color:var(--ink-3);max-width:40ch}
@@ -949,7 +943,7 @@ html[lang="it"] .demo-ticks{column-gap:16px}html[lang="it"] .demo-fields .demo-t
 /* What we believe: the first card is the blue one */
 .menu-page.menu-page.menu-page .pg-grid.pg-cards li:last-child{background:var(--card)}
 .menu-page.menu-page.menu-page .pg-grid.pg-cards li:last-child p{color:var(--ink-2)}
-.menu-page.menu-page.menu-page .pg-grid.pg-cards li:first-child,.menu-page.menu-page.menu-page .pg-grid.pg-cards li:nth-child(5),.menu-page.menu-page.menu-page .pg-grid.pg-cards li:nth-child(6){background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E"),linear-gradient(160deg,oklch(48% .18 262) 30%,var(--accent) 65%,oklch(72% .15 250));background-blend-mode:overlay,normal}
+.menu-page.menu-page.menu-page .pg-grid.pg-cards li:first-child,.menu-page.menu-page.menu-page .pg-grid.pg-cards li:nth-child(5),.menu-page.menu-page.menu-page .pg-grid.pg-cards li:nth-child(6),.why.why .pillars li:nth-child(3),.stages .stage.stage::before{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E"),linear-gradient(160deg,oklch(48% .18 262) 30%,var(--accent) 65%,oklch(72% .15 250));background-blend-mode:overlay,normal}
 .menu-page.menu-page.menu-page .pg-grid.pg-cards li:first-child p,.menu-page.menu-page.menu-page .pg-grid.pg-cards li:nth-child(5) p,.menu-page.menu-page.menu-page .pg-grid.pg-cards li:nth-child(6) p{color:#fff}
 /* Mission and Vision: one beam of light behind two smoked-glass cards. It is painted once, so what shows through the glass always lines up */
 .menu-page .pg-cols{--tilt:-9deg;--lift:58px;position:relative;isolation:isolate;gap:var(--s4)}
@@ -1318,3 +1312,104 @@ html[lang="it"] .demo-ticks{column-gap:16px}html[lang="it"] .demo-fields .demo-t
 @media (max-width:860px){.pg-drop details:not([open])::details-content{transition:none}}
 /* the arrow turns back on the tap, not when the slide ends */
 .pg-drop details.closing summary::after{transform:rotate(45deg)}
+/* home founders: the About cards' look at their small size */
+.people:not(.pg-people) li{position:relative;align-items:center;border:0;border-radius:14px;background:linear-gradient(160deg,#2f5bbd,#3f7ce6 55%,#5a9bf0);box-shadow:none}
+.people:not(.pg-people) .pname{font-weight:300;color:#fff}
+.people:not(.pg-people) .prole{padding:6px 16px;border-radius:10px;font-size:14px;background:oklch(99% .005 262 / .1);color:oklch(96% .01 255)}
+.people:not(.pg-people) li::after{content:'';position:absolute;inset:0;pointer-events:none;border-radius:inherit;padding:2px;background:linear-gradient(135deg,rgb(255 255 255 / .4),rgb(255 255 255 / .12) 28%,rgb(255 255 255 / .05) 55%,rgb(255 255 255 / .1) 75%,rgb(255 255 255 / .3));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);box-shadow:inset 0 0 0 1px rgb(255 255 255 / .16)}
+/* home founders: the text under the title in white */
+.us-p.us-p{color:#fff!important}
+.us-more{grid-column:1/-1;justify-self:center}
+/* home bento: the Mission and Vision cards' smoked glass and lit hairline */
+.bento .card.card{border:0;border-radius:18px;box-shadow:none;background:linear-gradient(180deg,oklch(14% .04 262 / .3),oklch(14% .04 262 / .66) 42%,oklch(14.5% .04 262 / .92) 82%)}
+.bento .card.card::after{content:'';position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;background:radial-gradient(60% 90% at 84% 0,oklch(95% .04 250 / .95),oklch(74% .13 255 / .45) 40%,transparent),oklch(80% .06 262 / .12);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+/* home bento: the Custom software text in white */
+.bento .card.core p{color:#fff}
+/* home bento: the Custom project text in white */
+.bento .card.custom p{color:#fff}
+/* home bento: the Automations text in white */
+.bento .card.auto p{color:#fff}
+/* home bento: the lock alone, at the old shield's size */
+.bento .secure .pg-lock{width:54.6px;height:68.25px;margin:10px 0 calc(11.75px + var(--s3))}
+.bento .secure .plate{fill:url(#sh);stroke:url(#sh-rim);stroke-width:2}
+.bento .secure .lock{stroke:#fff}
+/* home bento: the Secure infrastructure label in white */
+.bento .card.secure .card-t{color:#fff}
+/* home bento: a small card of glass round the shield */
+.bento .secure .lock-card{position:relative;padding:18px 24px;margin-bottom:var(--s3);border-radius:18px;background:rgb(255 255 255 / .03)}
+.bento .secure .lock-card::after{content:'';position:absolute;inset:0;pointer-events:none;border-radius:inherit;padding:2px;background:linear-gradient(135deg,rgb(255 255 255 / .4),rgb(255 255 255 / .12) 28%,rgb(255 255 255 / .05) 55%,rgb(255 255 255 / .1) 75%,rgb(255 255 255 / .3));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);box-shadow:inset 0 0 0 1px rgb(255 255 255 / .16)}
+.bento .secure .lock-card .pg-lock{display:block;margin:0}
+/* home bento: cogs under Operations tools */
+.bento .ops .cogs{position:absolute;left:20px;right:20px;bottom:20px;width:calc(100% - 40px);height:22px;fill:#5a9bf0;fill-rule:evenodd}
+.bento .ops .cogs path:nth-child(2){fill:#3f7ce6}
+/* home bento: the cogs end in rounded corners, following the card's curve */
+.bento .ops .cogs{border-radius:0 0 6px 6px;overflow:hidden}
+/* home bento: the sample code coloured as tech product sites do: blue calls, green text, violet arrow, quiet punctuation */
+.bento .snip,.bento .snip code{color:#8b9ab8}
+.bento .snip b{color:#e6edf7;font-weight:inherit}
+.bento .snip i{color:#82aaff;font-style:normal}
+.bento .snip s{color:#7ee2a8;text-decoration:none}
+.bento .snip u{color:#c792ea;text-decoration:none}
+/* home bento: sales chart with total, scale, this week against last */
+.bento .data .chart{min-height:0;flex:1 1 0}
+.chart .now,.chart .prev{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.chart .prev{stroke-dasharray:0 5;opacity:.55}
+/* home bento: finer chart lines, today marked on the peak */
+.bento .data .chart{color:#5a9bf0;margin-top:var(--s2)}
+.bento .data .chart .grid{stroke:oklch(99% .005 262 / .08);stroke-dasharray:none}
+.bento .data .chart .now{stroke-width:2}
+/* home "Products you need": all its text white */
+.why .h2,.why .pillars,.why .pillars h3,.why .pillars p,.why .pillars li::before{color:#fff!important}
+/* home: Needed / Reliable / Connected sized like the Sectors dropdown titles */
+.why .pillars h3{font:400 clamp(20px,2vw,26px)/1.3 var(--font-display)}
+/* home: the caption under the data diagram in white */
+.why .fig figcaption{color:#fff}
+/* home sectors: link to the full page, centred over the right column; out of flow so the heading keeps its layout */
+.sx-head{position:relative}
+.sx-all{position:absolute;top:0;bottom:0;right:0;width:calc(50% - var(--s9) / 2);display:flex;align-items:center;justify-content:center}
+@media (max-width:860px){.sx-all{position:static;width:auto;justify-content:flex-start;margin-top:var(--s5)}}
+/* desktop: "nightlife" sits under "Clubs and", as restaurants does */
+@media (min-width:861px){.sector-map li:first-child{max-width:11ch}}
+/* offsets of the bento cards are measured from the grid itself */
+.bento{position:relative}
+/* home: the three points as thin stacked cards, in the founders' blue gradient */
+.why .pillars{gap:var(--s3)}
+.why .pillars li{position:relative;padding:14px 20px;border:0;border-radius:14px;background:linear-gradient(160deg,#2f5bbd,#3f7ce6 55%,#5a9bf0)}
+/* home: Needed and Reliable side by side, Connected across the full width below */
+.why .pillars{grid-template-columns:repeat(2,minmax(0,1fr))}
+.why .pillars li:nth-child(3){grid-column:1/-1}
+/* home: the small label above each of the three points, as on the other cards */
+.why .pillars .tag{display:inline-flex;align-items:center;gap:8px;margin-bottom:var(--s3);padding:6px 12px;border-radius:6px;background:oklch(99% .005 262 / .18);color:#fff;font-size:13px;line-height:1.2}
+.why .pillars .tag::before{content:'';width:8px;height:8px;border-radius:50%;background:#fff}
+/* home timeline: each card turns into the blue gradient card as the slider reaches it; unlit, all stay dark */
+.stages .stage{position:relative;isolation:isolate}
+.stages .stage::before{content:'';position:absolute;inset:-1px;z-index:-1;border-radius:inherit;background:linear-gradient(160deg,#2f5bbd,#3f7ce6 55%,#5a9bf0);opacity:var(--lit);transition:opacity .25s}
+.stages .stage .stage-n{color:color-mix(in srgb,#fff calc(var(--lit) * 100%),var(--accent-ink))}
+.stages .stage p{color:color-mix(in srgb,#fff calc(var(--lit) * 100%),rgb(158 158 158))!important}
+/* home timeline: title and text sized like the Needed / Reliable / Connected cards (phones keep their compact size) */
+@media (min-width:861px){.stages .stage .h3{font:400 clamp(20px,2vw,26px)/1.3 var(--font-display)!important}.stages .stage p{font-size:.9375rem!important;line-height:1.5}}
+/* home: Needed and Reliable in the flat dark blue of the About cards; Connected stays light blue */
+.why .pillars li:nth-child(-n+2){background:var(--card)}
+.why .pillars li:nth-child(-n+2) .tag{background:oklch(99% .005 262 / .07)}
+.why .pillars li:nth-child(-n+2) .tag::before{background:var(--accent-ink)}
+/* home: the same gap between label and title as on the About cards */
+.why .pillars .tag{margin-bottom:0;align-self:start}
+.why .pillars .tag + h3{margin-top:var(--s5)}
+.why .pillars li{display:flex;flex-direction:column}
+@media (max-width:860px){.why .pillars .tag + h3{margin-top:var(--s5)}}
+/* home: the three cards hug their text, no spare space on the right */
+@media (min-width:861px){.why .pillars{width:fit-content;grid-template-columns:repeat(2,auto)}.why .pillars li:nth-child(-n+2) p{max-width:200px}}
+/* home: the three cards take the About "Value" card's exact spacing and type, desktop and phone */
+.why.why .pillars li{padding:24px;border-radius:14px}
+.why.why .pillars .tag{margin:0;gap:8px;padding:8px 14px;border-radius:6px;font-size:15px;line-height:1.2}
+.why.why .pillars .tag + h3{margin:64px 0 0;font:400 26px/1.1 var(--font-display);-webkit-text-stroke:.25px currentColor}
+.why.why .pillars p{margin:16px 0 0;font-size:17px;line-height:1.5}
+@media (min-width:861px){.why.why .pillars li:nth-child(-n+2) p{max-width:227px}}
+@media (max-width:640px){.why.why .pillars li{padding:14px}.why.why .pillars .tag{gap:6px;padding:4px 10px;font-size:11px}.why.why .pillars .tag + h3{margin-top:14px;font-size:18px}.why.why .pillars p{font-size:13px;line-height:1.45}}
+/* home timeline: the same label, spacing and type as the three cards above; the step number is the label */
+.stages .stage.stage{padding:24px;gap:0;border-radius:14px}
+.stages .stage.stage .stage-n{display:flex;align-items:center;gap:8px;align-self:flex-start;margin:0;padding:8px 14px;border-radius:6px;background:color-mix(in srgb,rgb(255 255 255 / .18) calc(var(--lit) * 100%),rgb(255 255 255 / .07));color:#fff;font:400 15px/1.2 var(--font-body)}
+.stages .stage.stage .stage-n::before{content:'';width:8px;height:8px;border-radius:50%;background:color-mix(in srgb,#fff calc(var(--lit) * 100%),var(--accent-ink))}
+.stages .stage.stage .h3{margin:64px 0 0;font:400 26px/1.1 var(--font-display)!important;-webkit-text-stroke:.25px currentColor}
+.stages .stage.stage p{margin:16px 0 0;font-size:17px!important;line-height:1.5}
+@media (max-width:640px){.stages .stage.stage{padding:14px}.stages .stage.stage .stage-n{gap:6px;padding:4px 10px;font-size:11px}.stages .stage.stage .h3{margin-top:14px;font-size:18px!important}.stages .stage.stage p{font-size:13px!important;line-height:1.45}}

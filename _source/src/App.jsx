@@ -150,6 +150,58 @@ function Bento({b, cta, href}) {
     fit(); addEventListener('resize', fit);
     return () => removeEventListener('resize', fit);
   }, []);
+  // soap bubbles: the hovered card swells, the others are nudged away; each value rides its own spring
+  useEffect(() => {
+    const el = ref.current, cards = [...el.children];
+    const on = matchMedia('(hover:hover) and (min-width:861px) and (prefers-reduced-motion:no-preference)');
+    // [value, speed, target] for width growth, height growth, x, y (px); the two sizes differ in stiffness, which gives the wobble
+    const st = cards.map(() => [0, 1, 2, 3].map(() => [0, 0, 0])), K = [190, 150, 170, 170];
+    let hot = -1, raf = 0, last = 0;
+    const step = (now) => {
+      const dt = Math.min((now - last) / 1000, 1 / 30); last = now;
+      let moving = false;
+      st.forEach((card, i) => {
+        card.forEach((v, j) => {
+          v[1] += ((v[2] - v[0]) * K[j] - v[1] * 14) * dt; v[0] += v[1] * dt;
+          if (Math.abs(v[2] - v[0]) > .05 || Math.abs(v[1]) > .5) moving = true; else { v[0] = v[2]; v[1] = 0; }
+        });
+        const c = cards[i], [w, h, x, y] = card.map((v) => v[0]);
+        // the full-width bar swells evenly: growing 14px in height would stretch its text
+        const tall = c.offsetWidth > 3 * c.offsetHeight ? c.offsetWidth : c.offsetHeight;
+        c.style.scale = w || h ? `${1 + w / c.offsetWidth} ${1 + h / tall}` : '';
+        c.style.translate = x || y ? `${x}px ${y}px` : '';
+      });
+      raf = moving ? requestAnimationFrame(step) : 0;
+    };
+    const aim = (next) => {
+      if (next === hot) return;
+      hot = next;
+      const a = cards[hot], grow = 14;
+      cards.forEach((c, i) => {
+        let t = [0, 0, 0, 0];
+        c.style.zIndex = i === hot ? 1 : '';
+        if (i === hot) t = [grow, grow, 0, 0];
+        else if (a) {
+          const gx = Math.max(c.offsetLeft - a.offsetLeft - a.offsetWidth, a.offsetLeft - c.offsetLeft - c.offsetWidth);
+          const gy = Math.max(c.offsetTop - a.offsetTop - a.offsetHeight, a.offsetTop - c.offsetTop - c.offsetHeight);
+          const push = grow / 2 / (1 + (Math.max(gx, 0) + Math.max(gy, 0)) / 250);
+          if (gx >= 0) t[2] = c.offsetLeft > a.offsetLeft ? push : -push;
+          if (gy >= 0) t[3] = c.offsetTop > a.offsetTop ? push : -push;
+        }
+        t.forEach((v, j) => { st[i][j][2] = v; });
+      });
+      if (!raf) { last = performance.now(); raf = requestAnimationFrame(step); }
+    };
+    // hit test on the resting layout, so a card sliding under the pointer cannot make it flicker
+    const move = (e) => {
+      if (!on.matches) return aim(-1);
+      const r = el.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+      aim(cards.findIndex((c) => x >= c.offsetLeft && x <= c.offsetLeft + c.offsetWidth && y >= c.offsetTop && y <= c.offsetTop + c.offsetHeight));
+    };
+    const leave = () => aim(-1);
+    el.addEventListener('pointermove', move); el.addEventListener('pointerleave', leave);
+    return () => { el.removeEventListener('pointermove', move); el.removeEventListener('pointerleave', leave); cancelAnimationFrame(raf); };
+  }, []);
   return (
     <div className="bento r" ref={ref}>
       <article className="card integ">
@@ -163,41 +215,37 @@ function Bento({b, cta, href}) {
       <article className="card ops">
         <h3 className="card-t">{b.ops.t}</h3>
         <ul className="bars">{b.ops.rows.map((r, i) => <li key={r}><span>{r}</span><i style={{'--w': ['78%', '54%', '66%'][i]}} /></li>)}</ul>
+        {/* three large meshed cogs; only their tops show, edge to edge */}
+        <svg className="cogs" viewBox="28 2 211 58" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><path d="M96.0 49.3L105.7 50.9L105.7 57.1L96.0 58.7L95.2 63.1L103.9 67.9L101.9 73.7L92.2 72.1L90.0 76.0L96.7 83.3L92.9 88.2L84.2 83.5L80.9 86.6L84.8 95.6L79.7 98.9L73.0 91.7L68.9 93.5L69.7 103.3L63.7 104.8L59.7 95.9L55.3 96.2L52.8 105.7L46.7 105.2L45.8 95.4L41.5 94.4L36.1 102.5L30.4 100.1L32.8 90.5L29.1 88.1L21.3 94.1L16.7 89.9L22.1 81.7L19.3 78.2L10.0 81.3L7.1 75.9L14.8 69.8L13.4 65.6L3.6 65.5L2.5 59.5L11.8 56.2L11.8 51.8L2.5 48.5L3.6 42.5L13.4 42.4L14.8 38.2L7.1 32.1L10.0 26.7L19.3 29.8L22.1 26.3L16.7 18.1L21.3 13.9L29.1 19.9L32.8 17.5L30.4 7.9L36.1 5.5L41.5 13.6L45.8 12.6L46.7 2.8L52.8 2.3L55.3 11.8L59.7 12.1L63.7 3.2L69.7 4.7L68.9 14.5L73.0 16.3L79.7 9.1L84.8 12.4L80.9 21.4L84.2 24.5L92.9 19.8L96.7 24.7L90.0 32.0L92.2 35.9L101.9 34.3L103.9 40.1L95.2 44.9ZM36.9 54.0a17.1 17.1 0 1 0 34.2 0a17.1 17.1 0 1 0 -34.2 0Z" /><path d="M108.7 65.1L98.9 65.7L97.6 59.6L106.8 56.2L106.8 51.8L97.6 48.4L98.9 42.3L108.7 42.9L110.5 38.9L103.5 32.1L107.2 27.0L115.9 31.5L119.1 28.6L115.5 19.5L120.9 16.4L127.0 24.1L131.1 22.7L131.5 12.9L137.8 12.3L140.2 21.8L144.5 22.2L148.9 13.4L154.9 15.4L153.2 25.1L157.0 27.2L164.5 21.0L169.2 25.2L163.8 33.3L166.3 36.8L175.8 34.2L178.3 39.9L170.0 45.2L170.9 49.4L180.6 50.9L180.6 57.1L170.9 58.6L170.0 62.8L178.3 68.1L175.8 73.8L166.3 71.2L163.8 74.7L169.2 82.8L164.5 87.0L157.0 80.8L153.2 82.9L154.9 92.6L148.9 94.6L144.5 85.8L140.2 86.2L137.8 95.7L131.5 95.1L131.1 85.3L127.0 83.9L120.9 91.6L115.5 88.5L119.1 79.4L115.9 76.5L107.2 81.0L103.5 75.9L110.5 69.1ZM125.5 54.0a13.5 13.5 0 1 0 27.0 0a13.5 13.5 0 1 0 -27.0 0Z" /><path d="M183.5 65.4L173.7 65.6L172.6 59.5L181.8 56.2L181.8 51.8L172.6 48.5L173.7 42.4L183.5 42.6L185.1 38.5L177.7 32.1L181.0 26.8L190.0 30.6L193.0 27.3L188.4 18.6L193.4 14.9L200.5 21.7L204.4 19.7L203.2 10.0L209.2 8.3L213.4 17.2L217.8 16.8L220.2 7.3L226.4 7.8L227.1 17.6L231.3 18.8L237.0 10.9L242.6 13.6L239.7 23.0L243.2 25.7L251.4 20.3L255.6 24.9L249.5 32.6L251.8 36.3L261.4 34.3L263.6 40.0L255.1 45.0L256.0 49.3L265.6 50.9L265.6 57.1L256.0 58.7L255.1 63.0L263.6 68.0L261.4 73.7L251.8 71.7L249.5 75.4L255.6 83.1L251.4 87.7L243.2 82.3L239.7 85.0L242.6 94.4L237.0 97.1L231.3 89.2L227.1 90.4L226.4 100.2L220.2 100.7L217.8 91.2L213.4 90.8L209.2 99.7L203.2 98.0L204.4 88.3L200.5 86.3L193.4 93.1L188.4 89.4L193.0 80.7L190.0 77.4L181.0 81.2L177.7 75.9L185.1 69.5ZM203.7 54.0a15.3 15.3 0 1 0 30.6 0a15.3 15.3 0 1 0 -30.6 0Z" /></svg>
       </article>
       <article className="card core">
         <h3 className="card-t">{b.core.t}</h3>
         <p>{b.core.d}</p>
-        <pre className="snip" aria-hidden="true"><code><i>on</i>(<s>'booking'</s>, b =&gt; {'{'}{'\n'}  list.<i>add</i>(b.guest);{'\n'}  <i>notify</i>(b);{'\n'}{'}'});</code></pre>
+        <pre className="snip" aria-hidden="true"><code><b>elx</b>.<i>on</i>(<s>'booking'</s>, <b>guest</b> <u>=&gt;</u> {'{'}{'\n'}  <b>venue</b>.<i>welcome</i>(<b>guest</b>);{'\n'}  <b>elx</b>.<i>notify</i>(<s>'team'</s>);{'\n'}{'}'});</code></pre>
       </article>
       <article className="card data">
         <h3 className="card-t">{b.data.t}</h3>
         <span className="chart-kpi" aria-hidden="true">+18%</span>
         <div className="chart" aria-hidden="true">
           <svg viewBox="0 0 210 90" preserveAspectRatio="none">
-            <defs><linearGradient id="g" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="currentColor" stopOpacity=".35"/><stop offset="1" stopColor="currentColor" stopOpacity="0"/></linearGradient></defs>
-            {[22, 45, 68].map((y) => <line key={y} x1="0" x2="210" y1={y} y2={y} className="grid" />)}
-            {[38, 30, 46, 41, 58, 72, 64].map((h, k) => <rect key={k} x={k * 30 + 9} y={90 - h} width="12" height={h} rx="2" className={k === 5 ? 'bar on' : 'bar'} />)}
-            <path d="M15 66 C30 64 35 70 45 68 S65 56 75 58 S95 60 105 54 S125 40 135 38 S155 22 165 20 S185 28 195 26" fill="none" stroke="currentColor" strokeWidth="1.6" vectorEffect="non-scaling-stroke"/>
-            <path d="M15 66 C30 64 35 70 45 68 S65 56 75 58 S95 60 105 54 S125 40 135 38 S155 22 165 20 S185 28 195 26 V90 H15Z" fill="url(#g)"/>
+            {[5, 45, 85].map((y) => <line key={y} x1="0" x2="210" y1={y} y2={y} className="grid" />)}
+            <path className="prev" d="M0 74C7.5 74 7.5 70 15 70C30 70 30 64 45 64C60 64 60 68 75 68C90 68 90 54 105 54C120 54 120 62 135 62C150 62 150 42 165 42C180 42 180 52 195 52C202.5 52 202.5 55 210 55"/>
+            <path className="now" d="M0 64C7.5 64 7.5 60 15 60C30 60 30 48 45 48C60 48 60 56 75 56C90 56 90 34 105 34C120 34 120 42 135 42C150 42 150 14 165 14C180 14 180 28 195 28C202.5 28 202.5 31 210 31"/>
           </svg>
-          <span className="chart-dot" />
         </div>
         <ol className="chart-x" aria-hidden="true">{b.data.days.map((d, k) => <li key={k} className={k === 5 ? 'on' : undefined}>{d}</li>)}</ol>
       </article>
       <article className="card secure">
-        <div className="shield" aria-hidden="true">
-          <span className="ring" /><span className="ring r2" />
-          <svg viewBox="0 0 64 72">
-            <defs>
-              <linearGradient id="sh" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stopColor="oklch(72% 0.15 250)"/><stop offset="1" stopColor="oklch(42% 0.2 262)"/></linearGradient>
-              <linearGradient id="sh2" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#fff" stopOpacity=".35"/><stop offset=".5" stopColor="#fff" stopOpacity="0"/></linearGradient>
-            </defs>
-            <path d="M32 3 58 12.5v20.5c0 17-11 29.5-26 35.5C17 62.5 6 50 6 33V12.5Z" fill="url(#sh)"/>
-            <path d="M32 3 58 12.5v20.5c0 17-11 29.5-26 35.5C17 62.5 6 50 6 33V12.5Z" fill="url(#sh2)" stroke="oklch(88% 0.08 250 / .6)" strokeWidth="1"/>
-            <rect x="22" y="33" width="20" height="15" rx="3.5" fill="#fff"/>
-            <path d="M25.5 33v-4a6.5 6.5 0 0 1 13 0v4" fill="none" stroke="#fff" strokeWidth="3"/>
-            <circle cx="32" cy="39.5" r="2.2" fill="oklch(42% 0.2 262)"/><path d="M32 40.5v3.5" stroke="oklch(42% 0.2 262)" strokeWidth="2" strokeLinecap="round"/>
-          </svg>
+        {/* the lock from the How we work server drawing, on a glass-rimmed shield */}
+        <div className="lock-card">
+        <svg className="pg-art pg-lock" viewBox="4 1 56 70" aria-hidden="true">
+          <defs>
+            <linearGradient id="sh" x1="0" x2=".34" y1="0" y2="1"><stop offset="0" stopColor="#2f5bbd" /><stop offset=".55" stopColor="#3f7ce6" /><stop offset="1" stopColor="#5a9bf0" /></linearGradient>
+            <linearGradient id="sh-rim" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stopColor="#fff" stopOpacity=".75" /><stop offset=".28" stopColor="#fff" stopOpacity=".3" /><stop offset=".55" stopColor="#fff" stopOpacity=".12" /><stop offset=".75" stopColor="#fff" stopOpacity=".28" /><stop offset="1" stopColor="#fff" stopOpacity=".6" /></linearGradient>
+          </defs>
+          <path className="plate" d="M32 3 58 12.5v20.5c0 17-11 29.5-26 35.5C17 62.5 6 50 6 33V12.5Z" />
+          <path className="lock" transform="translate(32 34) scale(1.04) translate(-150 -249)" d="M142 247h16v11h-16zM145 247v-4a5 5 0 0 1 10 0v4" />
+        </svg>
         </div>
         <h3 className="card-t">{b.secure.t}</h3>
       </article>
@@ -234,7 +282,7 @@ function Bento({b, cta, href}) {
         </div>
         <div className="log">
           <span className="log-t">{b.auto.logT}</span>
-          <ul>{b.auto.log.map(([h, x]) => <li key={h}><time>{h}</time><span>{x}</span><i aria-hidden="true">✓</i></li>)}</ul>
+          <ul>{b.auto.log.map(([h, x]) => <li key={h}><time>{h}</time><span>{x}</span></li>)}</ul>
         </div>
         <span className="switch" aria-hidden="true"><i /></span>
       </article>
@@ -287,8 +335,9 @@ function Sectors({t}) {
   return (
     <section id="settori" className="sec">
       <div className="wrap">
-        <div className="sec-head">
+        <div className="sec-head sx-head">
           <Heading level={2} className="h2 r">{t.sectorsH}</Heading>
+          <div className="sx-all r"><Button label={IT ? 'Vedi tutti i settori' : 'See all sectors'} href={pre + '/sectors/'} size="lg" className="btn-blue" variant="primary" /></div>
         </div>
         <div className="sx r">
           <ul className="sx-list">
@@ -385,6 +434,7 @@ function About({t}) {
           <li className="glass"><span className="pname">Ludovico Fallace</span><span className="prole">{t.role}</span></li>
           <li className="glass"><span className="pname">Emanuele Solerio</span><span className="prole">{t.role}</span></li>
         </ul>
+        <div className="us-more r"><Button label={IT ? 'Più su di noi' : 'More about us'} href={pre + '/about/'} size="lg" className="btn-blue" variant="primary" /></div>
       </div>
     </section>
   );
@@ -807,9 +857,8 @@ export default function App() {
           <div className="wrap why-in">
             <div>
               <Heading level={2} className="h2 r">{t.whyH}</Heading>
-              <Text color="secondary" as="p" display="block" className="why-p r">{t.whyP}</Text>
               <ol className="pillars r">
-                {t.why.map(([h, d]) => <li key={h}><h3>{h}</h3><p>{d}</p></li>)}
+                {t.why.map(([h, d], i) => <li key={h}><span className="tag">{(IT ? ['Valore', 'Solido', 'Intelligente'] : ['Value', 'Strong', 'Smart'])[i]}</span><h3>{h}</h3><p>{d}</p></li>)}
               </ol>
             </div>
             <figure className="fig r">
