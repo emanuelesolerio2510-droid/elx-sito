@@ -1314,3 +1314,7 @@ html[lang="it"] .demo-ticks{column-gap:16px}html[lang="it"] .demo-fields .demo-t
   .menu-page.menu-page .sectors-intro::after{top:0}}
 /* desktop: "restaurants" drops to a second line, as on phones */
 @media (min-width:861px){.sector-map li:nth-child(2){max-width:12ch}}
+/* phones: the slide shut is run by App.jsx; CSS must not replay it after [open] goes */
+@media (max-width:860px){.pg-drop details:not([open])::details-content{transition:none}}
+/* the arrow turns back on the tap, not when the slide ends */
+.pg-drop details.closing summary::after{transform:rotate(45deg)}

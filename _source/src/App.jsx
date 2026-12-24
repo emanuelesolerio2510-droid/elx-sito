@@ -648,7 +648,15 @@ function PageBlock({b, t}) {
         {b.chips && <ul className="pf r">{b.items.map(([h, d], i) => <li key={h}><h3>{h}</h3><p>{d}</p>{i ? <PriceArt i={i} c={b.chips[i]} /> : <ScopeView c={b.chips[0]} />}</li>)}</ul>}
         {b.drop && <div className="pg-drop r">{b.items.map(([h, d, long, picks]) => (
           <details key={h}>
-            <summary>{h}</summary>
+            {/* phones: collapse first, then drop [open], so the row keeps its open styling while it slides shut */}
+            <summary onClick={(e) => {
+              const d = e.currentTarget.parentNode, box = d.querySelector('.pg-open');
+              if (!d.open || !matchMedia('(max-width:860px) and (prefers-reduced-motion:no-preference)').matches) return;
+              e.preventDefault();
+              // a second tap mid-slide reopens, as on desktop
+              if (d.classList.toggle('closing')) box.animate({ height: [box.offsetHeight + 'px', '0px'] }, { duration: 350, easing: 'ease' }).onfinish = () => { d.open = false; d.classList.remove('closing'); };
+              else box.getAnimations().forEach((x) => x.cancel());
+            }}>{h}</summary>
             <div className="pg-open">
             <div className="pg-pick">
               {picks.map(([k, v]) => <Fragment key={k}><label><input type="checkbox" onChange={(e) => e.target.checked && e.target.closest('.pg-pick').querySelectorAll('input').forEach((x) => { x.checked = x === e.target; })} />{k}</label><p><strong>{k}</strong><span>{v}</span></p></Fragment>)}
