@@ -1307,3 +1307,10 @@ html[lang="it"] .demo-ticks{column-gap:16px}html[lang="it"] .demo-fields .demo-t
 @media (max-width:860px){.menu-page.menu-page .sector-map{background-image:url(/dissolve-phone.svg),linear-gradient(to right,#e0e2e5 calc(100% - 72px),rgb(224 226 229 / 0) calc(100% - 72px))}}
 /* phones: less air above "Where we work most" */
 @media (max-width:860px){.menu-page.menu-page .sec.pg:has(.pg-drop){padding-top:var(--s7)}}
+/* desktop: no blur or fade, and the squares start and end exactly with the card */
+@media (min-width:861px){
+  .menu-page.menu-page .sectors-intro{--p:calc(var(--fx) / 36)}
+  .menu-page.menu-page .sectors-intro::before{right:calc(var(--border) + var(--fx) * 2 / 3);background:#e0e2e5;height:calc(round(down,100%,var(--p)) - var(--p) / 5)}
+  .menu-page.menu-page .sectors-intro::after{top:0}}
+/* desktop: "restaurants" drops to a second line, as on phones */
+@media (min-width:861px){.sector-map li:nth-child(2){max-width:12ch}}
