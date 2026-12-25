@@ -915,6 +915,7 @@ export default function App() {
               <h2>{t.footPages}</h2>
               <a href={pre + '/'}>{t.footHome}</a>
               {t.nav.map(([h, l]) => <a key={h} href={pre + h}>{l}</a>)}
+              <a href={pre + '/articles/'}>{t.articles}</a>
             </nav>
             <div className="foot-col">
               <h2>{t.footContact}</h2>

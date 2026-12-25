@@ -85,7 +85,7 @@ export const copy = {
     copy: 'Copia indirizzo',
     copied: 'Copiato',
     top: 'Torna su ↑',
-    footPages: 'Pagine', footHome: 'Home', footContact: 'Contatti', sitemap: 'Mappa del sito', incl: 'Incluso', excl: 'Non incluso',
+    footPages: 'Pagine', articles: 'Articoli', footHome: 'Home', footContact: 'Contatti', sitemap: 'Mappa del sito', incl: 'Incluso', excl: 'Non incluso',
     policies: {h: 'Terms and Policies', blocks: [
       ["Rimborsi della consulenza", "Il cliente può annullare una sessione ELX Consulting, con rimborso del corrispettivo, fino a sette giorni prima della data fissata, scrivendo a " + MAIL + ". Dall’importo rimborsato sono detratti i costi di elaborazione del pagamento. Gli annullamenti comunicati con meno di sette giorni di preavviso non danno diritto a rimborso. Restano salvi i diritti inderogabili riconosciuti dalla legge ai consumatori, incluso il diritto di recesso, ove applicabile."],
       ["Pagamenti", "I pagamenti per ELX Consulting sono elaborati da Stripe in qualità di fornitore di servizi di pagamento. ELX Entertainment non riceve né conserva i dati della carta. Stripe ci comunica nome, indirizzo email, numero di telefono e conferma del pagamento."],
@@ -185,7 +185,7 @@ export const copy = {
     copy: 'Copy address',
     copied: 'Copied',
     top: 'Back to top ↑',
-    footPages: 'Pages', footHome: 'Home', footContact: 'Contact', sitemap: 'Sitemap', incl: 'Included', excl: 'Not included',
+    footPages: 'Pages', articles: 'Articles', footHome: 'Home', footContact: 'Contact', sitemap: 'Sitemap', incl: 'Included', excl: 'Not included',
     policies: {h: 'Terms and Policies', blocks: [
       ["Consulting refunds", "A client may cancel an ELX Consulting session, with a refund of the fee, up to seven days before the scheduled date by writing to " + MAIL + ". Payment processing costs are deducted from the refunded amount. Cancellations made with less than seven days’ notice are not refundable. Mandatory statutory consumer rights, including the right of withdrawal where applicable, remain unaffected."],
       ["Payments", "Payments for ELX Consulting are processed by Stripe as payment service provider. ELX Entertainment neither receives nor stores card data. Stripe shares with us the name, email address, telephone number and payment confirmation."],
