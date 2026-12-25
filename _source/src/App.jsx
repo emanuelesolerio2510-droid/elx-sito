@@ -127,7 +127,7 @@ function Nav({lang, t}) {
     <header className={'nav' + (solid ? ' solid' : '') + (open ? ' open' : '')}>
       <div className="nav-in">
         <a className="brand" href={pre + '/'} aria-label={t.home}><img src="/logo-nav.png" alt="ELX Entertainment" width="334" height="105" /></a>
-        <nav className="nav-links" id="nav-links" aria-label="Main">{t.nav.map(([h, l], i) => <a key={h} href={pre + h} aria-current={i === page ? 'page' : undefined}>{l}</a>)}</nav>
+        <nav className="nav-links" id="nav-links" aria-label="Main">{t.nav.map(([h, l], i) => <a key={h} href={pre + h + '/'} aria-current={i === page ? 'page' : undefined}>{l}</a>)}</nav>
         <div className="nav-end">
           <LangSwitch lang={lang} t={t} />
           <a className="nav-cta" href="#contatti">{t.navCta}<span aria-hidden="true">→</span></a>
@@ -691,7 +691,7 @@ function PageBlock({b, t}) {
             <Terminal lines={b.terminal} />
           </div>
         ) : (<>
-        {b.arc && <div className="pg-price-row"><span className="pg-price"><Button label={IT ? 'Vedi i prezzi' : 'See pricing'} href={pre + '/pricing'} variant="primary" size="lg" className="btn-blue" /><Button label={IT ? 'Richiedi un preventivo' : 'Request a quote'} href={t.contact} variant="ghost" size="lg" /></span></div>}
+        {b.arc && <div className="pg-price-row"><span className="pg-price"><Button label={IT ? 'Vedi i prezzi' : 'See pricing'} href={pre + '/pricing/'} variant="primary" size="lg" className="btn-blue" /><Button label={IT ? 'Richiedi un preventivo' : 'Request a quote'} href={t.contact} variant="ghost" size="lg" /></span></div>}
         {b.h && <Heading level={2} className="h2 r">{b.h}</Heading>}
         {b.p && <Text color="secondary" as="p" display="block" className="pg-p r">{b.p}</Text>}
         </>)}
@@ -914,7 +914,7 @@ export default function App() {
             <nav className="foot-col" aria-label={t.footPages}>
               <h2>{t.footPages}</h2>
               <a href={pre + '/'}>{t.footHome}</a>
-              {t.nav.map(([h, l]) => <a key={h} href={pre + h}>{l}</a>)}
+              {t.nav.map(([h, l]) => <a key={h} href={pre + h + '/'}>{l}</a>)}
               <a href={pre + '/articles/'}>{t.articles}</a>
             </nav>
             <div className="foot-col">
@@ -925,7 +925,7 @@ export default function App() {
           <div className="foot-bar">
             <span>© 2026 ELX Entertainment</span>
             {/* Quando disponibili, aggiungere ragione sociale, partita IVA e sede legale */}
-            <span className="foot-links"><a href={pre + '/policies'}>{t.policies.h}</a><a href="/sitemap.xml">{t.sitemap}</a><a href="#top">{t.top}</a></span>
+            <span className="foot-links"><a href={pre + '/policies/'}>{t.policies.h}</a><a href="/sitemap.xml">{t.sitemap}</a><a href="#top">{t.top}</a></span>
           </div>
         </div>
       </footer>
