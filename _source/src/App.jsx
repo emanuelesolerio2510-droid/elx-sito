@@ -1,5 +1,5 @@
 import {Fragment} from 'react';
-import {useEffect, useMemo, useRef, useState} from 'react';
+import {useEffect, useRef, useState} from 'react';
 import {Theme} from '@astryxdesign/core/theme';
 import {neutralTheme} from '@astryxdesign/theme-neutral/built';
 import {Button} from '@astryxdesign/core/Button';
@@ -40,9 +40,10 @@ function LangSwitch({lang, t}) {
 
 // Faint field of code characters behind the hero, generated once.
 function Glyphs() {
-  const rows = useMemo(() => {
+  const [rows, setRows] = useState([]);
+  useEffect(() => {
     const set = '01ELX{}[]<>/=+;:#';
-    return Array.from({length: 34}, () => Array.from({length: 120}, () => (Math.random() < .55 ? ' ' : set[Math.floor(Math.random() * set.length)])).join(''));
+    setRows(Array.from({length: 34}, () => Array.from({length: 120}, () => (Math.random() < .55 ? ' ' : set[Math.floor(Math.random() * set.length)])).join('')));
   }, []);
   return <div className="glyphs" aria-hidden="true">{rows.map((r, i) => <div key={i}>{r}</div>)}</div>;
 }
@@ -574,7 +575,8 @@ function Launch({items, label}) {
 }
 
 function Terminal({lines}) {
-  const now = new Date(); // when this page was loaded or refreshed, written like macOS Terminal does
+  const [now, setNow] = useState(null); // when this page was loaded or refreshed, written like macOS Terminal does
+  useEffect(() => setNow(new Date()), []);
   return (
     <div className="term r">
       <div className="term-bar" aria-hidden="true"><i /><i /><i /></div>
@@ -582,7 +584,7 @@ function Terminal({lines}) {
         const box = e.currentTarget, line = e.target;
         box.scrollTop = Math.max(box.scrollTop, line.offsetTop + line.offsetHeight + 16 - box.clientHeight);
       }}>
-        <span className="login">Last login: {now.toDateString().slice(0, 10)} {now.toTimeString().slice(0, 8)} on ttys002</span>
+        <span className="login">Last login: {now && `${now.toDateString().slice(0, 10)} ${now.toTimeString().slice(0, 8)}`} on ttys002</span>
         <Install />
         {lines.map((l, n) => (
           // split keeps the marker, "quoted text", --flags and a "Label:" as their own pieces so each gets a terminal colour
