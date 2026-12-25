@@ -853,7 +853,7 @@ export default function App() {
           </div>
         </section>
 
-        <div className="wrap bento-wrap" id="what-we-do"><Bento b={t.bento} cta={t.ctaMain} href={t.contact} /></div>
+        <div className="wrap bento-wrap" id="what-we-do"><h2 className="sr-only">{t.bento.h}</h2><Bento b={t.bento} cta={t.ctaMain} href={t.contact} /></div>
 
         <section className="sec why">
           <div className="wrap why-in">

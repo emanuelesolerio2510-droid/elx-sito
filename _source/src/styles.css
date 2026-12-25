@@ -78,6 +78,8 @@ p{margin:0;max-width:60ch}
 .ball-fallback{position:absolute;right:12%;top:50%;width:min(34vw,400px);aspect-ratio:1;margin-top:calc(min(34vw,400px) / -2);border-radius:50%;
   background:radial-gradient(circle at 34% 28%,oklch(92% 0.04 250 / .9) 0 3%,oklch(70% 0.12 250 / .55) 9%,oklch(40% 0.15 260 / .55) 38%,oklch(18% 0.08 262 / .95) 72%)}
 /* bento of product vignettes */
+/* heading for screen readers only, so the card h3s do not follow the h1 directly */
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .bento-wrap{position:relative;z-index:3;margin-top:var(--s9)}
 .bento{max-width:980px;margin:0 auto;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-auto-rows:minmax(130px,auto);grid-template-rows:repeat(3,minmax(130px,auto)) auto;gap:var(--s3)}
 .card{position:relative;overflow:hidden;padding:20px;display:flex;flex-direction:column;gap:var(--s3);border-radius:16px}

@@ -13,7 +13,7 @@ export const copy = {
     langLabel: 'Lingua',
     navCta: 'Contattaci',
     nav: [['/sectors', 'Settori'], ['/how-we-work', 'Come lavoriamo'], ['/pricing', 'Prezzi'], ['/about', 'Chi siamo']],
-    bento: {
+    bento: {h: 'Cosa realizziamo', 
       integ: {t: 'Integrazioni e API', nodes: ['Prenotazioni', 'Cassa', 'Ingressi', 'Report'], out: 'Un solo flusso'},
       ops: {t: 'Strumenti operativi', rows: ['Ordini', 'Liste ospiti', 'Turni staff']},
       core: {t: 'Software su misura', d: 'App, piattaforme e software costruiti sul vostro modo di lavorare.'},
@@ -113,7 +113,7 @@ export const copy = {
     langLabel: 'Language',
     navCta: 'Contact us',
     nav: [['/sectors', 'Sectors'], ['/how-we-work', 'How we work'], ['/pricing', 'Pricing'], ['/about', 'About']],
-    bento: {
+    bento: {h: 'What we build', 
       integ: {t: 'Integrations & APIs', nodes: ['Bookings', 'Till', 'Entry', 'Reports'], out: 'One flow'},
       ops: {t: 'Operations tools', rows: ['Orders', 'Guest lists', 'Staff shifts']},
       core: {t: 'Custom software', d: 'Apps, platforms and management tools built around the way you work.'},
