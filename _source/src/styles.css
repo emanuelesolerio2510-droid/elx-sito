@@ -1413,3 +1413,5 @@ html[lang="it"] .demo-ticks{column-gap:16px}html[lang="it"] .demo-fields .demo-t
 .stages .stage.stage .h3{margin:64px 0 0;font:400 26px/1.1 var(--font-display)!important;-webkit-text-stroke:.25px currentColor}
 .stages .stage.stage p{margin:16px 0 0;font-size:17px!important;line-height:1.5}
 @media (max-width:640px){.stages .stage.stage{padding:14px}.stages .stage.stage .stage-n{gap:6px;padding:4px 10px;font-size:11px}.stages .stage.stage .h3{margin-top:14px;font-size:18px!important}.stages .stage.stage p{font-size:13px!important;line-height:1.45}}
+/* above the fold: paint with the HTML, without waiting for the script that reveals .r blocks */
+.hero .r,.page-top .r{opacity:1;transition:none}

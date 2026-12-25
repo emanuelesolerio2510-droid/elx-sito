@@ -126,7 +126,7 @@ function Nav({lang, t}) {
   return (
     <header className={'nav' + (solid ? ' solid' : '') + (open ? ' open' : '')}>
       <div className="nav-in">
-        <a className="brand" href={pre + '/'} aria-label={t.home}><img src="/logo-bianco.png" alt="ELX Entertainment" width="834" height="262" /></a>
+        <a className="brand" href={pre + '/'} aria-label={t.home}><img src="/logo-nav.png" alt="ELX Entertainment" width="334" height="105" /></a>
         <nav className="nav-links" id="nav-links" aria-label="Main">{t.nav.map(([h, l], i) => <a key={h} href={pre + h} aria-current={i === page ? 'page' : undefined}>{l}</a>)}</nav>
         <div className="nav-end">
           <LangSwitch lang={lang} t={t} />
@@ -908,7 +908,7 @@ export default function App() {
         <div className="wrap">
           <div className="foot-grid">
             <div className="foot-brand">
-              <a href={pre + '/'} aria-label={t.home}><img src="/logo-bianco.png" alt="ELX Entertainment" width="834" height="262" /></a>
+              <a href={pre + '/'} aria-label={t.home}><img src="/logo-nav.png" alt="ELX Entertainment" width="334" height="105" /></a>
               <p>{t.h1}</p>
             </div>
             <nav className="foot-col" aria-label={t.footPages}>
