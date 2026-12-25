@@ -43,7 +43,7 @@ function routesFor(lang) {
     {path: '', title: t.title, desc: t.description},
     ...['sectors', 'how-we-work', 'pricing', 'about'].map((path, i) => ({path, name: t.nav[i][1], desc: custom[lang][path] || snippet(P[i].lead)})),
     {path: 'policies', name: t.policies.h, desc: custom[lang].policies},
-    {path: 'free-demo', name: t.demo.h, desc: t.demo.lead, noindex: true},
+    {path: 'free-demo', name: t.demo.h, desc: t.demo.lead},
     {path: 'payment-complete', name: t.paid.h, desc: t.paid.lead, noindex: true},
   ];
 }
