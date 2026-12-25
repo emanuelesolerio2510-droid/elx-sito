@@ -4,11 +4,84 @@
 <title>Sviluppo di database personalizzati: servizi e soluzioni</title><meta name="description" content="Quando serve un database su misura, cosa comporta svilupparlo e come progettare una soluzione affidabile.">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Urbanist:wght@300;400;500;600&family=Instrument+Sans:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="../../../style.css"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Quanto dura la migrazione?", "acceptedAnswer": {"@type": "Answer", "text": "Dipende soprattutto da quanto sono disordinati i vecchi dati."}}, {"@type": "Question", "name": "Si collega ad altri strumenti?", "acceptedAnswer": {"@type": "Answer", "text": "S\u00ec, tramite API o importazioni programmate."}}, {"@type": "Question", "name": "Chi vede i dati?", "acceptedAnswer": {"@type": "Answer", "text": "Ogni ruolo vede ci\u00f2 che gli serve. L'ultimo arrivato non ha bisogno dei contratti dei fornitori."}}, {"@type": "Question", "name": "E se qualcosa si rompe?", "acceptedAnswer": {"@type": "Answer", "text": "I dati si ripristinano da un backup, per questo il ripristino va provato e non solo sperato."}}]}</script></head>
+<style>:root{--paper:oklch(13% 0.035 262);--ink:oklch(96% 0.01 262);--ink-2:oklch(80% 0.025 262);--accent:oklch(58% 0.2 260);--accent-hi:oklch(64% 0.2 260);--accent-ink:oklch(80% 0.11 250);--s2:8px;--s3:12px;--s4:16px;--s5:24px;--ease:cubic-bezier(.2,.6,.2,1)}
+.nav{position:fixed;z-index:30;top:var(--s3);left:0;right:0;padding:0 var(--s4);pointer-events:none}.nav-in{pointer-events:auto;max-width:900px;margin:0 auto;height:52px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:var(--s4);padding:0 7px 0 var(--s5);border-radius:999px;border:1px solid oklch(100% 0 0 / .07);background:oklch(15% 0.035 262 / .35);backdrop-filter:blur(18px) saturate(150%);-webkit-backdrop-filter:blur(18px) saturate(150%);transition:background-color .35s var(--ease),border-color .35s var(--ease),box-shadow .35s var(--ease)}.nav.solid .nav-in{background:oklch(15% 0.035 262 / .62);border-color:oklch(100% 0 0 / .1);box-shadow:inset 0 1px 0 oklch(100% 0 0 / .07),0 12px 32px -16px oklch(4% 0.03 262 / .9)}.brand{line-height:0;justify-self:start}.brand img{height:20px;width:auto;display:block}.nav-end{display:flex;align-items:center;gap:var(--s3);justify-self:end}.nav-links{display:flex;gap:var(--s5)}.nav-links a{font-size:.859375rem;font-weight:500;letter-spacing:.005em;color:var(--ink-2);transition:color .2s}.nav-links a:hover{color:var(--ink)}.langs{display:flex;gap:6px}.flag{display:block;width:20px;height:20px;padding:0;border:0;border-radius:50%;overflow:hidden;background:none;cursor:pointer;opacity:.4;filter:grayscale(.6);box-shadow:0 0 0 1px oklch(100% 0 0 / .14);transition:opacity .2s,filter .2s,box-shadow .2s}.flag svg{width:100%;height:100%;display:block}.flag:hover{opacity:.8;filter:none}.flag[aria-current="true"]{opacity:1;filter:none;box-shadow:0 0 0 1px var(--paper),0 0 0 2.5px var(--accent-ink)}.nav-cta{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px 0 16px;border-radius:999px;background:var(--accent);color:oklch(99% 0.005 262)!important;font-size:.8125rem;font-weight:600;box-shadow:inset 0 1px 0 oklch(100% 0 0 / .2);transition:background-color .2s,gap .2s}.nav-cta:hover{background:var(--accent-hi);gap:9px}@media (max-width:760px){.nav{top:var(--s2);padding:0 var(--s2)}.nav-in{height:48px;padding:0 6px 0 var(--s4);grid-template-columns:auto 1fr}.nav-links{display:none}.brand img{height:18px}.nav-cta{height:34px;padding:0 12px 0 14px}}.nav-links a[aria-current="page"]{color:var(--ink)}.burger{display:none}@media (max-width:760px){.nav-in{position:relative}.burger{display:grid;place-content:center;gap:5px;width:34px;height:34px;padding:0;border:0;border-radius:50%;background:oklch(100% 0 0 / .08);cursor:pointer}.burger i{display:block;width:14px;height:1.5px;border-radius:2px;background:var(--ink);transition:transform .25s var(--ease)}.nav.open .burger i:first-child{transform:translateY(3.25px) rotate(45deg)}.nav.open .burger i:last-child{transform:translateY(-3.25px) rotate(-45deg)}.nav.open .nav-links{display:flex;flex-direction:column;gap:0;position:absolute;top:calc(100% + var(--s2));left:0;right:0;padding:var(--s2);border-radius:20px;border:1px solid oklch(100% 0 0 / .1);background:oklch(15% 0.035 262 / .92);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}.nav.open .nav-links a{padding:var(--s3) var(--s4);font-size:1rem;border-radius:12px}.nav.open .nav-links a[aria-current="page"]{background:oklch(100% 0 0 / .06)}.nav-cta{padding:0 12px}}
+body{padding-top:76px}
+.nav{font:400 14px/1.43 Figtree,-apple-system,system-ui,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:#fff}
+.nav *{box-sizing:border-box}
+.nav a{text-decoration:none}
+.nav .brand img{aspect-ratio:auto;border-radius:0}
+/* light version of the site's bar: same layout, white colours */
+.nav{--paper:#fff;--ink:#030713;--ink-2:#333b4f;--accent-ink:#2f63cc;color:var(--ink)}
+.nav .nav-in,.nav.solid .nav-in{background:rgb(255 255 255 / .85);border-color:#e5e8ef;box-shadow:0 12px 32px -16px rgb(3 7 19 / .25)}
+.nav .flag:not([aria-current="true"]){box-shadow:0 0 0 1px rgb(3 7 19 / .14)}
+@media (max-width:760px){body{padding-top:64px}.nav .burger{background:#eef1f6}.nav.open .nav-links{background:#fff;border-color:#e5e8ef}.nav.open .nav-links a[aria-current="page"]{background:#eef1f6}}
+:root{color-scheme:light;--pad:clamp(20px,5vw,72px)}
+body{margin:0;background:#fff;color:#2a3142;font:17px/1.65 Figtree,-apple-system,system-ui,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+main{max-width:1240px;margin:0 auto;padding:24px var(--pad);box-sizing:border-box}
+h1,h2,h3{font-family:"Urbanist","Instrument Sans",-apple-system,"Segoe UI",sans-serif;font-weight:400;color:#030713;line-height:1.2;letter-spacing:-.02em}
+h2{font-weight:300}
+article h2{font-weight:500;scroll-margin-top:calc(100vh - 140px)}
+article h1{text-align:center}
+.listhead{display:flex;flex-direction:column;align-items:center;margin:48px 0 56px}.listhead h1{margin:0 0 32px;text-align:center}
+.listhead input{width:min(360px,100%);height:44px;padding:0 18px;border:1px solid #dbe2ee;border-radius:999px;background:#f7f9fd;color:#030713;font:inherit;font-size:15px;box-sizing:border-box}
+.listhead input:focus{outline:none;border-color:#9db4e0;background:#fff}
+.cards li[hidden]{display:none}
+.cards li.peek a{filter:blur(1px);-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
+.cards li.peek a:focus-visible{filter:none;opacity:1;-webkit-mask-image:none;mask-image:none}
+#more{display:block;position:relative;z-index:1;margin:-20px auto 0;padding:12px;border:0;background:none;color:#2f63cc;cursor:pointer;font-family:inherit;font-size:15px;font-weight:500;text-align:center}#more[hidden]{display:none}
+#more span{display:block}#more svg{display:block;margin:0 auto;width:40px;height:40px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}#more:hover svg{transform:translateY(4px)}
+.contact{margin:48px 0 8px;padding:32px clamp(20px,4vw,48px);border-radius:24px;background:linear-gradient(160deg,#f7f9fd,#eef3fc);border:1px solid #e3e9f5;text-align:center}.contact .ask{font:500 26px/1.2 "Urbanist","Instrument Sans",sans-serif;color:#030713;margin:0 0 8px}.contact .cta{margin-bottom:0}
+article{counter-reset:sec}article h2::before{counter-increment:sec;content:counter(sec,decimal-leading-zero);margin-right:14px;color:#2f63cc;font-size:.7em;font-weight:600}
+.toc{margin:24px 0 40px;padding:32px clamp(20px,4vw,48px);border-radius:24px;background:linear-gradient(160deg,#f7f9fd,#eef3fc);border:1px solid #e3e9f5}
+.toc p{margin:0 0 16px;font:500 26px/1.2 "Urbanist","Instrument Sans",sans-serif;letter-spacing:-.02em;color:#030713}
+.toc ol{list-style:none;margin:0;padding:0;columns:2;column-gap:48px;counter-reset:toc}
+.toc li{break-inside:avoid;counter-increment:toc;border-top:1px solid #dde4f1}
+.toc a{display:flex;align-items:center;gap:16px;padding:14px 0;color:#2a3142;text-decoration:none;transition:color .2s,transform .2s}
+.toc a::before{content:counter(toc,decimal-leading-zero);flex:none;display:grid;place-content:center;width:34px;height:34px;border-radius:50%;background:#fff;color:#2f63cc;font-size:13px;font-weight:600;box-shadow:0 2px 8px -3px rgb(3 7 19 / .18);transition:background-color .2s,color .2s}
+.toc a:hover{color:#2459c4;transform:translateX(4px)}
+.toc a:hover::before{background:oklch(58% .2 260);color:#fff}
+@media (max-width:640px){.toc ol{columns:1}}
+@media (prefers-reduced-motion:reduce){.toc a{transition:none}.toc a:hover{transform:none}}
+details{border-bottom:1px solid #e5e8ef}
+summary{display:flex;justify-content:space-between;gap:16px;padding:16px 0;cursor:pointer;list-style:none;font:500 19px/1.3 "Urbanist","Instrument Sans",sans-serif;color:#030713}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:#2f63cc}
+details[open] summary::after{content:"−"}
+details p{margin:0 0 16px}
+h1{font-size:clamp(32px,6vw,48px)}h2{margin-top:2em}
+a{color:#2459c4}
+figure{margin:24px 0}img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:14px}
+figure img{max-height:380px}
+.cta{display:flex;align-items:center;justify-content:center;width:fit-content;margin:32px auto;height:36px;padding:0 12px;border-radius:10px;background:oklch(58% .2 260);color:#fff!important;font-size:14px;font-weight:500;box-shadow:inset 0 1px 0 oklch(100% 0 0 / .2);text-decoration:none;transition:background-color .2s}
+.cta:hover{background:oklch(64% .2 260)}
+.cards{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+.cards a{display:block;color:inherit;text-decoration:none}
+.cards h2{margin:12px 0 4px;font-size:21px}.cards p{margin:0;font-size:15px}
+.foot{margin-top:64px;border-top:1px solid #e5e8ef;padding:64px 0 32px;background:#fff}
+.foot .wrap{max-width:1240px;margin:0 auto;padding:0 var(--pad);box-sizing:border-box}
+.foot-grid{display:grid;grid-template-columns:2fr 1fr 1.3fr;gap:32px}
+.foot-brand img{height:26px;width:auto;aspect-ratio:auto;border-radius:0}
+.foot-brand p{margin:16px 0 0;max-width:30ch;color:#5b6478}
+.foot-col{display:flex;flex-direction:column;align-items:flex-start;gap:12px;font-size:15px}
+.foot-col h2{margin:0 0 8px;font:500 12px/1 Figtree,-apple-system,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#5b6478}
+.foot a{color:#333b4f;text-decoration:none}.foot a:hover{color:#2459c4}
+.foot-bar{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:48px;padding-top:24px;border-top:1px solid #e5e8ef;font-size:14px;color:#5b6478}
+.foot-bar a{color:#5b6478}.foot-links{display:flex;gap:24px}
+@media (max-width:640px){
+.foot{padding:48px 0 24px}
+.foot-grid{grid-template-columns:1fr;gap:24px}
+.foot-brand p{max-width:none}
+.foot-grid nav.foot-col{display:grid;grid-template-columns:1fr 1fr;gap:12px 24px}
+.foot-grid nav.foot-col h2{grid-column:1/-1;margin:0}
+.foot-bar{flex-direction:column;align-items:center;text-align:center;margin-top:24px;border-top:0}
+.foot-links{justify-content:center}
+}
+</style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Quanto dura la migrazione?", "acceptedAnswer": {"@type": "Answer", "text": "Dipende soprattutto da quanto sono disordinati i vecchi dati."}}, {"@type": "Question", "name": "Si collega ad altri strumenti?", "acceptedAnswer": {"@type": "Answer", "text": "S\u00ec, tramite API o importazioni programmate."}}, {"@type": "Question", "name": "Chi vede i dati?", "acceptedAnswer": {"@type": "Answer", "text": "Ogni ruolo vede ci\u00f2 che gli serve. L'ultimo arrivato non ha bisogno dei contratti dei fornitori."}}, {"@type": "Question", "name": "E se qualcosa si rompe?", "acceptedAnswer": {"@type": "Answer", "text": "I dati si ripristinano da un backup, per questo il ripristino va provato e non solo sperato."}}]}</script></head>
 <body id="top"><header class="nav"><div class="nav-in"><a class="brand" href="https://elxentertainment.com/it/" aria-label="ELX Entertainment, torna all&#x27;inizio"><img src="../../../images/logo.png" alt="ELX Entertainment" width="334" height="105"/></a><nav class="nav-links" id="nav-links" aria-label="Main"><a href="https://elxentertainment.com/it/sectors">Settori</a><a href="https://elxentertainment.com/it/how-we-work">Come lavoriamo</a><a href="https://elxentertainment.com/it/pricing">Prezzi</a><a href="https://elxentertainment.com/it/about">Chi siamo</a></nav><div class="nav-end"><div class="langs" role="group" aria-label="Lingua"><a href="../../../it/articles/database-per-aziende/" class="flag" aria-current="true" lang="it" aria-label="Italiano" title="Italiano"><svg viewBox="0 0 3 2" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="1" height="2" fill="#009246"></rect><rect x="1" width="1" height="2" fill="#f1f2f1"></rect><rect x="2" width="1" height="2" fill="#ce2b37"></rect></svg></a><a href="../../../articles/custom-database-development/" class="flag" lang="en" aria-label="English" title="English"><svg viewBox="0 0 19 10" preserveAspectRatio="xMinYMid slice" aria-hidden="true"><rect width="19" height="10" fill="#b22234"></rect><rect y="0.7692307692307693" width="19" height="0.7692307692307693" fill="#fff"></rect><rect y="2.3076923076923075" width="19" height="0.7692307692307693" fill="#fff"></rect><rect y="3.8461538461538463" width="19" height="0.7692307692307693" fill="#fff"></rect><rect y="5.384615384615385" width="19" height="0.7692307692307693" fill="#fff"></rect><rect y="6.923076923076923" width="19" height="0.7692307692307693" fill="#fff"></rect><rect y="8.461538461538462" width="19" height="0.7692307692307693" fill="#fff"></rect><rect width="7.6" height="5.384615384615385" fill="#3c3b6e"></rect><circle cx="0.76" cy="0.65" r=".32" fill="#fff"></circle><circle cx="2.2800000000000002" cy="0.65" r=".32" fill="#fff"></circle><circle cx="3.8" cy="0.65" r=".32" fill="#fff"></circle><circle cx="5.32" cy="0.65" r=".32" fill="#fff"></circle><circle cx="6.84" cy="0.65" r=".32" fill="#fff"></circle><circle cx="0.76" cy="1.9500000000000002" r=".32" fill="#fff"></circle><circle cx="2.2800000000000002" cy="1.9500000000000002" r=".32" fill="#fff"></circle><circle cx="3.8" cy="1.9500000000000002" r=".32" fill="#fff"></circle><circle cx="5.32" cy="1.9500000000000002" r=".32" fill="#fff"></circle><circle cx="6.84" cy="1.9500000000000002" r=".32" fill="#fff"></circle><circle cx="0.76" cy="3.25" r=".32" fill="#fff"></circle><circle cx="2.2800000000000002" cy="3.25" r=".32" fill="#fff"></circle><circle cx="3.8" cy="3.25" r=".32" fill="#fff"></circle><circle cx="5.32" cy="3.25" r=".32" fill="#fff"></circle><circle cx="6.84" cy="3.25" r=".32" fill="#fff"></circle><circle cx="0.76" cy="4.550000000000001" r=".32" fill="#fff"></circle><circle cx="2.2800000000000002" cy="4.550000000000001" r=".32" fill="#fff"></circle><circle cx="3.8" cy="4.550000000000001" r=".32" fill="#fff"></circle><circle cx="5.32" cy="4.550000000000001" r=".32" fill="#fff"></circle><circle cx="6.84" cy="4.550000000000001" r=".32" fill="#fff"></circle></svg></a></div><a class="nav-cta" href="https://elxentertainment.com/it/#contatti">Contattaci<span aria-hidden="true">→</span></a><button type="button" class="burger" onclick="this.setAttribute('aria-expanded',this.closest('header').classList.toggle('open'))" aria-expanded="false" aria-controls="nav-links" aria-label="Menu"><i></i><i></i></button></div></div></header>
 <main>
 <article><h1>Sviluppo di database personalizzati: servizi e soluzioni</h1>
-<figure><img src="../../../images/custom-database-development.jpg" alt="Sviluppo di database personalizzati: servizi e soluzioni" width="1600" height="900"></figure>
+<figure><img src="../../../images/custom-database-development.jpg" srcset="../../../images/custom-database-development-800.jpg 800w, ../../../images/custom-database-development.jpg 1600w" sizes="(max-width: 1240px) 90vw, 1100px" fetchpriority="high" alt="Sviluppo di database personalizzati: servizi e soluzioni" width="1600" height="900"></figure>
 <nav class="toc" aria-label="In questo articolo"><p>In questo articolo</p><ol><li><a href="#s1">Quando serve un database personalizzato</a></li><li><a href="#s2">Progettazione database e sviluppo</a></li><li><a href="#s3">Passare dai fogli di calcolo</a></li><li><a href="#s4">Gli eroi noiosi</a></li><li><a href="#s5">Regole che salvano il sabato</a></li><li><a href="#s6">I segni che il progetto funziona</a></li><li><a href="#s7">Foglio di calcolo o database</a></li><li><a href="#s8">Domande</a></li></ol></nav>
 <p>Immagina: un tavolo venduto tre volte, da tre fogli diversi. Tre prenotazioni felici, un sabato molto infelice. È la sera in cui un database su misura comincia a sembrare una bellissima idea.</p>
 <h2 id="s1">Quando serve un database personalizzato</h2>
@@ -17,7 +90,7 @@
 <p>Il lavoro comincia dalla progettazione database: clienti, eventi, tavoli, ordini e come si collegano. Poi si costruiscono le schermate, si impostano i permessi e si portano dentro i vecchi dati. Le eccezioni che le persone tengono a mente sono il materiale più prezioso.</p>
 <h2 id="s3">Passare dai fogli di calcolo</h2>
 <p>La migrazione dai fogli di calcolo è soprattutto pulizia. C&#x27;è sempre un cliente chiamato &quot;chiedi a Marco&quot;, e Marco non si ricorderà. Quando due file non concordano, qualcuno deve decidere quale vince, prima di spostare qualsiasi cosa.</p>
-<figure><img src="../../../images/custom-database-development-2.jpg" alt="" width="1600" height="900" loading="lazy"></figure>
+<figure><img src="../../../images/custom-database-development-2.jpg" srcset="../../../images/custom-database-development-2-800.jpg 800w, ../../../images/custom-database-development-2.jpg 1600w" sizes="(max-width: 1240px) 90vw, 1100px" alt="" width="1600" height="900" loading="lazy"></figure>
 <h2 id="s4">Gli eroi noiosi</h2>
 <p>Una buona soluzione arriva con una strategia di backup dei dati e una vista per i report. Un database senza backup è paracadutismo con un bellissimo zaino. Ci stanno anche archivi speciali, come fornitori, licenze o dati doganali per le attrezzature importate, con i dati ufficiali che restano quelli dell&#x27;autorità.</p>
 <h2 id="s5">Regole che salvano il sabato</h2>
