@@ -1417,3 +1417,8 @@ html[lang="it"] .demo-ticks{column-gap:16px}html[lang="it"] .demo-fields .demo-t
 @media (max-width:640px){.stages .stage.stage{padding:14px}.stages .stage.stage .stage-n{gap:6px;padding:4px 10px;font-size:11px}.stages .stage.stage .h3{margin-top:14px;font-size:18px!important}.stages .stage.stage p{font-size:13px!important;line-height:1.45}}
 /* above the fold: paint with the HTML, without waiting for the script that reveals .r blocks */
 .hero .r,.page-top .r{opacity:1;transition:none}
+
+/* keeps the two colors the published site has; the installed theme package ships darker ones */
+@scope ([data-astryx-theme=neutral]) to ([data-astryx-theme]) {
+  :scope, [data-astryx-media=dark], [data-astryx-media=light] { --color-accent-muted: light-dark(#0000000e, #ffffff0c); --color-border-control: light-dark(#d4d4d4, #525252); }
+}
