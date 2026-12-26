@@ -74,7 +74,7 @@ export default function Ball() {
     return () => { cancelAnimationFrame(raf); io.disconnect(); stop(); };
   }, []);
 
-  if (noGl) return <div className="ball-stage" aria-hidden="true"><div className="ball-fallback" /></div>;
+  if (noGl) return <div className="ball-stage" aria-hidden="true"><div key="fallback" className="ball-fallback" /></div>;
   return (
     <div className="ball-stage" ref={stage} aria-hidden="true">
       <div className="ball" ref={main}><canvas ref={cv} /></div>
