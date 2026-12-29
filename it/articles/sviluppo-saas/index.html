@@ -20,6 +20,7 @@ body{padding-top:76px}
 :root{color-scheme:light;--pad:clamp(20px,5vw,72px)}
 body{margin:0;background:#fff;color:#2a3142;font:17px/1.65 Figtree,-apple-system,system-ui,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
 main{max-width:1240px;margin:0 auto;padding:24px var(--pad);box-sizing:border-box}
+article p a{text-decoration:underline;text-underline-offset:3px}
 h1,h2,h3{font-family:"Urbanist","Instrument Sans",-apple-system,"Segoe UI",sans-serif;font-weight:400;color:#030713;line-height:1.2;letter-spacing:-.02em}
 h2{font-weight:300}
 article h2{font-weight:500;scroll-margin-top:calc(100vh - 140px)}
@@ -84,7 +85,7 @@ figure img{max-height:380px}
 <article><h1>Sviluppo SaaS: come nasce un prodotto in abbonamento</h1>
 <figure><img src="../../../images/saas-development.jpg" srcset="../../../images/saas-development-800.jpg 800w, ../../../images/saas-development.jpg 1600w" sizes="(max-width: 1240px) 90vw, 1100px" fetchpriority="high" alt="Sviluppo SaaS: come nasce un prodotto in abbonamento" width="1600" height="900"></figure>
 <nav class="toc" aria-label="In questo articolo"><p>In questo articolo</p><ol><li><a href="#s1">Cosa costruisce chi sviluppa SaaS</a></li><li><a href="#s2">Architettura multi tenant, in parole semplici</a></li><li><a href="#s3">Dall&#x27;idea alla piattaforma</a></li><li><a href="#s4">La prima versione</a></li><li><a href="#s5">Come valutare chi sviluppa un SaaS</a></li><li><a href="#s6">Cosa serve per una piattaforma</a></li><li><a href="#s7">La vita di tutti i giorni</a></li><li><a href="#s8">Prodotto o strumento interno</a></li><li><a href="#s9">Domande</a></li></ol></nav>
-<p>Immagina: uno strumento creato per far risparmiare tempo a una squadra, e altri locali cominciano a chiederlo. Congratulazioni, c&#x27;è una software house nascosta nel retro. È qui che entra lo sviluppo SaaS. In breve: lo sviluppo SaaS realizza un prodotto che i clienti usano online con un abbonamento, con account, pagamenti, assistenza e aggiornamenti regolari.</p>
+<p>Immagina: uno strumento creato per far risparmiare tempo a una squadra, e altri locali cominciano a chiederlo. Congratulazioni, c&#x27;è una <a href="../software-house-su-misura/">software house</a> nascosta nel retro. È qui che entra lo sviluppo SaaS. In breve: lo sviluppo SaaS realizza un prodotto che i clienti usano online con un abbonamento, con account, pagamenti, assistenza e aggiornamenti regolari.</p>
 <h2 id="s1">Cosa costruisce chi sviluppa SaaS</h2>
 <p>Un servizio SaaS mette un unico prodotto online per molti clienti paganti. Di solito comprende:</p>
 <ul><li>Account, ruoli e permessi.</li><li>Dati separati, così un bar non vede mai i numeri di un altro.</li><li>Abbonamenti e fatturazione tramite un fornitore di pagamenti.</li><li>Area di amministrazione, monitoraggio, backup e aggiornamenti.</li></ul>
@@ -92,18 +93,19 @@ figure img{max-height:380px}
 <h2 id="s2">Architettura multi tenant, in parole semplici</h2>
 <p>Significa che tutti condividono lo stesso palazzo ma ognuno ha il suo appartamento chiuso a chiave. Costa meno che gestire una copia per ogni cliente. Le serrature sono il punto: chi vede quali dati, chi può cancellarli e cosa succede quando un cliente se ne va. Nessuno vuole un coinquilino a sorpresa.</p>
 <h2 id="s3">Dall&#x27;idea alla piattaforma</h2>
-<p>Una piattaforma SaaS è il prodotto finito insieme a tutto ciò che lo tiene in funzione per molti clienti contemporaneamente. Lo sviluppo comprende schermate, account, pagamenti e hosting. Va prevista anche l&#x27;assistenza, perché un abbonato può andarsene ogni mese. Prima di scegliere chi lo realizza, conviene farsi mostrare qualcosa di online. Un&#x27;applicazione web si aggiorna per tutti nello stesso momento, e lo stesso vale per gli errori. I test si ripagano.</p>
+<p>Una piattaforma SaaS è il prodotto finito insieme a tutto ciò che lo tiene in funzione per molti clienti contemporaneamente. Lo sviluppo comprende schermate, account, pagamenti e hosting. Va prevista anche l&#x27;assistenza, perché un abbonato può andarsene ogni mese. Prima di scegliere chi lo realizza, conviene farsi mostrare qualcosa di online. Un&#x27;<a href="../cos-e-una-web-app/">applicazione web</a> si aggiorna per tutti nello stesso momento, e lo stesso vale per gli errori. I test si ripagano.</p>
 <h2 id="s4">La prima versione</h2>
-<p>La versione minima è la più piccola per cui uno sconosciuto pagherebbe: liste ospiti, turni, biglietti per piccoli festival. Un SaaS per l&#x27;ospitalità funziona quando risolve benissimo un solo punto dolente. Un primo rilascio ristretto rivela cose che nessuna riunione rivela, come la schermata che tutti aprono e la funzione che nessuno trova.</p>
+<p>La versione minima è la più piccola per cui uno sconosciuto pagherebbe: liste ospiti, turni, biglietti per piccoli festival. Un SaaS per l&#x27;<a href="../tecnologia-nell-ospitalita/">ospitalità</a> funziona quando risolve benissimo un solo punto dolente. Un primo rilascio ristretto rivela cose che nessuna riunione rivela, come la schermata che tutti aprono e la funzione che nessuno trova.</p>
 <figure><img src="../../../images/saas-development-2.jpg" srcset="../../../images/saas-development-2-800.jpg 800w, ../../../images/saas-development-2.jpg 1600w" sizes="(max-width: 1240px) 90vw, 1100px" alt="" width="1600" height="900" loading="lazy"></figure>
 <h2 id="s5">Come valutare chi sviluppa un SaaS</h2>
-<p>Cercando le migliori aziende di sviluppo SaaS escono lunghi elenchi che si somigliano tutti. Contano di più un prodotto che si può provare, un piano chiaro per abbonamenti e account e una risposta netta su chi possiede il codice. Conviene chiedere come la prima versione resta piccola e cosa succede quando qualcosa si rompe.</p>
+<p>Cercando le migliori aziende di sviluppo SaaS escono lunghi elenchi che si somigliano tutti. Contano di più un prodotto che si può provare, un piano chiaro per abbonamenti e account e una risposta netta su chi possiede il codice. Conviene chiedere come la <a href="../sviluppo-mvp/">prima versione</a> resta piccola e cosa succede quando qualcosa si rompe.</p>
 <h2 id="s6">Cosa serve per una piattaforma</h2>
 <p>Molto va deciso presto: cosa include il primo piano, come ci si registra, cosa vede ogni ruolo e cosa succede quando qualcuno smette di pagare. Sembrano noiosità e danno forma a tutto il prodotto. Anche l&#x27;inserimento conta. Chi arriva a qualcosa di utile alla prima visita tende a restare. Chi ha bisogno di un manuale grosso come un elenco telefonico va a farsi un panino e non torna.</p>
 <h2 id="s7">La vita di tutti i giorni</h2>
 <p>Pubblicare è la parte divertente, mantenere è il lavoro. Dietro un prodotto tranquillo ci sono monitoraggio, backup provati, rilasci piccoli e frequenti e un modo per avvisare quando qualcosa si ferma. I messaggi di assistenza sono una roadmap gratuita, scritta da persone con dei sentimenti.</p>
 <h2 id="s8">Prodotto o strumento interno</h2>
 <p>Non ogni buon strumento interno deve diventare un abbonamento. Ha senso quando altre attività hanno lo stesso mal di testa, ci spendono già tempo o denaro e si possono raggiungere. Se serve a una sola squadra, meglio uno strumento su misura. Secondo noi cinque programmi che non si parlano non sono un sistema. Sono una chat di gruppo.</p>
+<p class="see">Correlati: <a href="../consulenza-tecnologica-locali/">Consulenza digitale e tecnologica per locali</a> · <a href="../software-per-grandi-aziende/">Sviluppo software su misura per grandi aziende</a></p>
 <h2 id="s9">Domande</h2>
 <details><summary>Prima lo strumento su misura o il SaaS?</summary><p>Prima si risolve il problema per utenti veri. Se altri lo condividono, può crescere per servirne di più.</p></details>
 <details><summary>Cosa comprende la manutenzione?</summary><p>Aggiornamenti di sicurezza, correzioni, backup, controlli sulle prestazioni e assistenza: il lavoro poco glamour che tiene le luci accese.</p></details>

@@ -20,6 +20,7 @@ body{padding-top:76px}
 :root{color-scheme:light;--pad:clamp(20px,5vw,72px)}
 body{margin:0;background:#fff;color:#2a3142;font:17px/1.65 Figtree,-apple-system,system-ui,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
 main{max-width:1240px;margin:0 auto;padding:24px var(--pad);box-sizing:border-box}
+article p a{text-decoration:underline;text-underline-offset:3px}
 h1,h2,h3{font-family:"Urbanist","Instrument Sans",-apple-system,"Segoe UI",sans-serif;font-weight:400;color:#030713;line-height:1.2;letter-spacing:-.02em}
 h2{font-weight:300}
 article h2{font-weight:500;scroll-margin-top:calc(100vh - 140px)}
@@ -84,7 +85,7 @@ figure img{max-height:380px}
 <article><h1>App nativa o ibrida: pro, contro e come scegliere</h1>
 <figure><img src="../../../images/native-vs-hybrid-app.jpg" srcset="../../../images/native-vs-hybrid-app-800.jpg 800w, ../../../images/native-vs-hybrid-app.jpg 1600w" sizes="(max-width: 1240px) 90vw, 1100px" fetchpriority="high" alt="App nativa o ibrida: pro, contro e come scegliere" width="1600" height="900"></figure>
 <nav class="toc" aria-label="In questo articolo"><p>In questo articolo</p><ol><li><a href="#s1">Due versioni o una</a></li><li><a href="#s2">Pro e contro</a></li><li><a href="#s3">La multipiattaforma</a></li><li><a href="#s4">Come decidere</a></li><li><a href="#s5">Costi nel tempo</a></li><li><a href="#s6">I tre approcci in parole semplici</a></li><li><a href="#s7">Le funzioni del telefono</a></li><li><a href="#s8">Senza connessione</a></li><li><a href="#s9">Le regole degli store</a></li><li><a href="#s10">Un modo semplice per decidere</a></li><li><a href="#s11">Domande</a></li></ol></nav>
-<p>La riunione andava bene, poi qualcuno ha chiesto &quot;nativa o ibrida?&quot; e tutti hanno guardato la pianta. In breve: le app native si scrivono separatamente per iOS e Android, le ibride usano tecnologie web, le multipiattaforma condividono il codice e disegnano schermate native.</p>
+<p>La riunione andava bene, poi qualcuno ha chiesto &quot;nativa o ibrida?&quot; e tutti hanno guardato la pianta. In breve: le app native si scrivono separatamente per iOS e Android, le ibride usano tecnologie web, le <a href="../sviluppo-app-multipiattaforma/">multipiattaforma</a> condividono il codice e disegnano schermate native.</p>
 <h2 id="s1">Due versioni o una</h2>
 <p>La nativa si adatta meglio a ogni telefono. L&#x27;ibrida riusa competenze web e arriva prima sugli store.</p>
 <h2 id="s2">Pro e contro</h2>
@@ -97,7 +98,7 @@ figure img{max-height:380px}
 <p>Due codici significano due aggiornamenti. Un codice condiviso va comunque provato su entrambi.</p>
 <figure><img src="../../../images/native-vs-hybrid-app-2.jpg" srcset="../../../images/native-vs-hybrid-app-2-800.jpg 800w, ../../../images/native-vs-hybrid-app-2.jpg 1600w" sizes="(max-width: 1240px) 90vw, 1100px" alt="" width="1600" height="900" loading="lazy"></figure>
 <h2 id="s6">I tre approcci in parole semplici</h2>
-<p>Nativa vuol dire un&#x27;app scritta con gli strumenti di Apple e un&#x27;altra con quelli di Google. Ibrida vuol dire un&#x27;applicazione web in un involucro installabile dallo store. Multipiattaforma vuol dire un solo codice che produce schermate di tipo nativo su entrambi i sistemi. Le ultime due vengono confuse spesso: chiedi quale strumento si intende.</p>
+<p>Nativa vuol dire un&#x27;app scritta con gli strumenti di Apple e un&#x27;altra con quelli di Google. Ibrida vuol dire un&#x27;<a href="../cos-e-una-web-app/">applicazione web</a> in un involucro installabile dallo store. Multipiattaforma vuol dire un solo codice che produce schermate di tipo nativo su entrambi i sistemi. Le ultime due vengono confuse spesso: chiedi quale strumento si intende.</p>
 <h2 id="s7">Le funzioni del telefono</h2>
 <p>Fotocamera, posizione, notifiche e sblocco con impronta o volto di solito sono disponibili in tutti e tre. Le differenze compaiono con Bluetooth continuo, attività in background, controllo avanzato della fotocamera o animazioni molto fluide. Elencale subito, perché possono decidere la strada.</p>
 <h2 id="s8">Senza connessione</h2>
@@ -106,6 +107,7 @@ figure img{max-height:380px}
 <p>Apple e Google controllano le app prima di pubblicarle. Un&#x27;app che è solo un sito in una cornice può essere rifiutata da Apple perché troppo limitata. Chi sviluppa deve prevedere funzioni che abbiano senso in un&#x27;app, oppure consigliare di restare sul web.</p>
 <h2 id="s10">Un modo semplice per decidere</h2>
 <p>Scrivi tre colonne: indispensabile, utile, mai. Se tra gli indispensabili ci sono moduli, elenchi, prenotazioni, pagamenti e notifiche, il codice condiviso è un buon punto di partenza. Se ci sono grafica pesante o hardware particolare, guarda al nativo. Poi prova un piccolo prototipo su un telefono vecchio, non solo sull&#x27;ultimo modello.</p>
+<p class="see">Correlati: <a href="../mvp-o-mlp/">MVP o MLP: prodotto minimo utile o amabile</a> · <a href="../react-native-o-flutter/">React Native o Flutter: cosa deve sapere un&#x27;azienda</a></p>
 <h2 id="s11">Domande</h2>
 <details><summary>Gli utenti notano la differenza?</summary><p>Spesso no, se l&#x27;app è veloce.</p></details>
 <details><summary>Una web app può bastare?</summary><p>Sì, se non serve installarla.</p></details>
