@@ -1435,18 +1435,14 @@ html[lang="it"] .demo-ticks{column-gap:16px}html[lang="it"] .demo-fields .demo-t
   .nav-links>a::after,.sol>button::after{content:'';position:absolute;left:-12px;right:-12px;bottom:0;height:1px;background:#fff;opacity:0}
   .nav-links>a:hover::after,.nav-links>a:focus-visible::after,.sol:hover>button::after,.sol>button[aria-expanded="true"]::after,.sol>button:focus-visible::after{opacity:1}
   .nav .nav-in{position:relative}
-  /* the bar itself extends: bar and panel are one shape, revealed downward, then the columns fade in left to right */
+  /* the bar itself extends: bar and panel are one shape, revealed downward */
   .nav::before{content:'';position:fixed;inset:0;z-index:-1;background:rgb(0 0 0 / .5);opacity:0;pointer-events:none;transition:opacity .25s}
   .nav:has(.sol>[aria-expanded="true"])::before{opacity:1}
   .nav .nav-in{transition:background-color .2s var(--ease) .25s,border-color .2s var(--ease) .25s,box-shadow .2s var(--ease) .25s}
   .nav:has(.sol>[aria-expanded="true"]) .nav-in{border-color:oklch(100% 0 0 / .1);background:oklch(15% 0.035 262);box-shadow:none;transition:none}
   .mega{position:absolute;z-index:-1;top:26px;left:-1px;right:-1px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:26px var(--s2) 0;border:1px solid oklch(100% 0 0 / .1);border-top:0;border-radius:0 0 26px 26px;background:oklch(15% 0.035 262);visibility:hidden;clip-path:inset(0 0 calc(100% - 26px) 0 round 0 0 26px 26px);transition:clip-path .25s var(--ease),visibility 0s .25s}
   .mega.on{visibility:visible;clip-path:inset(0 0 0 0 round 0 0 26px 26px);transition:clip-path .25s var(--ease)}
-  .mega>div{padding:29px var(--s4) var(--s5);opacity:0;transition:opacity .1s}
-  .mega.on>div{opacity:1;transition:opacity .18s .12s}
-  .mega.on>div:nth-child(2){transition-delay:.17s}
-  .mega.on>div:nth-child(3){transition-delay:.22s}
-  .mega.on>div:nth-child(4){transition-delay:.27s}
+  .mega>div{padding:29px var(--s4) var(--s5)} /* no fade of their own: the columns are uncovered together as the bar extends */
   .mega>div+div{border-left:1px solid oklch(100% 0 0 / .1)}
   .mega a{white-space:normal}
 }
