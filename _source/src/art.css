@@ -267,5 +267,15 @@ svg.art .still,svg.art .still *{animation:none!important}
   .menu-page.menu-page.page-sol .pg-grid.pg-tags p{margin-top:var(--s2);font-size:13px;line-height:1.45}
   .menu-page.menu-page.page-sol .pg-grid.pg-tags .tag{font-size:11px;padding:5px 8px;gap:6px}
 }
-/* the three points under the estimator fill the row */
-.menu-page.page-sol .pg-grid:not(.pg-tags){grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+/* under the estimator: the text on the left, what to send as a numbered ruled list on the right (no more cards) */
+.brief{list-style:none;margin:var(--s7) 0 0;padding:0;counter-reset:brief}
+.brief li{counter-increment:brief;display:grid;grid-template-columns:56px minmax(0,1fr);column-gap:var(--s4);padding:var(--s5) 0;border-top:1px solid oklch(100% 0 0 / .14)}
+.brief li:last-child{border-bottom:1px solid oklch(100% 0 0 / .14)}
+.brief li::before{content:'0' counter(brief);grid-row:span 2;font:400 26px/1 var(--font-display,inherit);color:var(--accent-ink)}
+.brief h3{margin:0;font-size:22px;font-weight:400;line-height:1.15}
+.brief p{margin:var(--s2) 0 0;font-size:16px;line-height:1.5}
+@media (min-width:861px){
+  .pg-brief>.wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:var(--s9);align-items:start}
+  .pg-brief>.wrap>:not(.brief){grid-column:1}
+  .pg-brief .brief{grid-column:2;grid-row:1/span 2;margin:0}
+}

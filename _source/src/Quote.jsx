@@ -14,6 +14,9 @@ const showResult = (box) => {
   box.scrollIntoView({block: 'start'});
 };
 
+// focusing a text field on a touch screen opens the keyboard over the question, so only do it with a mouse
+const keys = () => typeof matchMedia === 'function' && matchMedia('(pointer:fine)').matches;
+
 export default function Quote({slug, it, title}) {
   const [, ...questions] = RATES[slug];
   const usual = () => questions.map((s) => (kind(s) === 'number' ? String(s[4]) : undefined));
@@ -88,7 +91,7 @@ export default function Quote({slug, it, title}) {
             : <><div className="quote-stepper">
                 <button type="button" onClick={() => bump(-1)} disabled={parseInt(v, 10) <= q[2]} aria-label={L('One less', 'Uno in meno')}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14" /></svg></button>
                 <input className="quote-num" type="text" inputMode="numeric" value={v === 'unsure' ? '' : v} onChange={(e) => typed(e.target.value)}
-                  onKeyDown={(e) => { const d = {ArrowUp: 1, ArrowDown: -1}[e.key]; if (d) { e.preventDefault(); bump(d); } }} aria-labelledby="quote-q" autoFocus={moved} />
+                  onKeyDown={(e) => { const d = {ArrowUp: 1, ArrowDown: -1}[e.key]; if (d) { e.preventDefault(); bump(d); } }} aria-labelledby="quote-q" autoFocus={moved && keys()} />
                 <button type="button" onClick={() => bump(1)} disabled={v === `${q[3]}+`} aria-label={L('One more', 'Uno in più')}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14" /></svg></button>
               </div>
               <div className="quote-extra"><label><input type="checkbox" checked={v === 'unsure'} onChange={() => set(v === 'unsure' ? String(q[4]) : 'unsure')} />{L('Not sure', 'Non so')}</label></div></>}
@@ -111,7 +114,7 @@ export default function Quote({slug, it, title}) {
         <div className="quote-top"><p className="quote-count">{count}</p>{dots}</div>
         <fieldset>
           <legend id="quote-q">{per ? L('What monthly budget do you have in mind?', 'Che budget mensile hai in mente?') : L('What budget do you have in mind?', 'Che budget hai in mente?')}</legend>
-          <label className="quote-budget"><span aria-hidden="true">{it ? '€' : '$'}</span><input className="quote-num" type="text" inputMode="numeric" maxLength={7} value={budget} aria-labelledby="quote-q" autoFocus={moved}
+          <label className="quote-budget"><span aria-hidden="true">{it ? '€' : '$'}</span><input className="quote-num" type="text" inputMode="numeric" maxLength={7} value={budget} aria-labelledby="quote-q" autoFocus={moved && keys()}
             onChange={(e) => setBudget(e.target.value.replace(/\D/g, ''))} /></label>
         </fieldset>
         <div className="quote-nav">

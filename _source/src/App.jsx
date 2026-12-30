@@ -717,7 +717,7 @@ function PageBlock({b, t}) {
   }, [b.id]);
   return (
     // the page renders after load, so a #link to a section has to be followed here
-    <section id={b.id} className={'sec pg' + (b.logos ? ' pg-center' : '')}>
+    <section id={b.id} className={'sec pg' + (b.logos ? ' pg-center' : '') + (b.points ? ' pg-brief' : '')}>
       <div className="wrap">
         {b.cols && <div className="pg-cols">{b.cols.map(([h, p]) => <div key={h}><Heading level={2} className="h2 r">{h}</Heading><Text color="secondary" as="p" display="block" className="pg-p r">{p}</Text></div>)}</div>}
         {b.terminal ? (
@@ -734,6 +734,7 @@ function PageBlock({b, t}) {
         {b.h && <Heading level={2} className="h2 r">{b.h}</Heading>}
         {b.p && <Text color="secondary" as="p" display="block" className="pg-p r">{b.p}</Text>}
         </>)}
+        {b.points && <ol className="brief r">{b.points.map(([h, d]) => <li key={h}><h3>{h}</h3><p>{d}</p></li>)}</ol>}
         {b.mail && <div className="pg-mail r"><Button label={b.mail} href={`mailto:${MAIL}?subject=${encodeURIComponent(b.h)}`} variant="primary" size="lg" className="btn-blue" /></div>}
         {b.logos && <ul className="pg-logos r">{b.logos.map(([n, src]) => <li key={n}><img src={src} alt="" width="60" height="60" />{n}</li>)}</ul>}
         {b.chips && <ul className="pf r">{b.items.map(([h, d], i) => <li key={h}><h3>{h}</h3><p>{d}</p>{i ? <PriceArt i={i} c={b.chips[i]} /> : <ScopeView c={b.chips[0]} />}</li>)}</ul>}
@@ -918,7 +919,7 @@ export default function App() {
           <Quote key={solutions[sol].slug} slug={solutions[sol].slug} it={IT} title={t.ticker[sol]} />
           {/* the same block How we work shows, not a copy of its text */}
           {solutions[sol].slug === 'secure-infrastructure' && <PageBlock b={pages[lang][PAGES['/how-we-work']].blocks.find((b) => b.logos)} t={t} />}
-          <PageBlock b={{h: solutions[sol][lang][2], p: solutions[sol][lang][3], items: solutions[sol][lang][4]}} t={t} />
+          <PageBlock b={{h: solutions[sol][lang][2], p: solutions[sol][lang][3], points: solutions[sol][lang][4]}} t={t} />
         </div>) : page === undefined ? (<>
         <section className="hero" id="top">
           <div className="beam" aria-hidden="true" />
