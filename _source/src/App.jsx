@@ -918,7 +918,7 @@ export default function App() {
           <Quote key={solutions[sol].slug} slug={solutions[sol].slug} it={IT} title={t.ticker[sol]} />
           {/* the same block How we work shows, not a copy of its text */}
           {solutions[sol].slug === 'secure-infrastructure' && <PageBlock b={pages[lang][PAGES['/how-we-work']].blocks.find((b) => b.logos)} t={t} />}
-          <PageBlock b={{h: solutions[sol][lang][2], p: solutions[sol][lang][3]}} t={t} />
+          <PageBlock b={{h: solutions[sol][lang][2], p: solutions[sol][lang][3], items: solutions[sol][lang][4]}} t={t} />
         </div>) : page === undefined ? (<>
         <section className="hero" id="top">
           <div className="beam" aria-hidden="true" />

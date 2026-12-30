@@ -267,3 +267,5 @@ svg.art .still,svg.art .still *{animation:none!important}
   .menu-page.menu-page.page-sol .pg-grid.pg-tags p{margin-top:var(--s2);font-size:13px;line-height:1.45}
   .menu-page.menu-page.page-sol .pg-grid.pg-tags .tag{font-size:11px;padding:5px 8px;gap:6px}
 }
+/* the three points under the estimator fill the row */
+.menu-page.page-sol .pg-grid:not(.pg-tags){grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
