@@ -1,0 +1,269 @@
+/* solution page heroes: copy beside the drawing, stacked on narrow screens */
+.sol-hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:center;gap:var(--s7)}
+.menu-page.page-sol .page-head{text-align:left}
+.menu-page.page-sol .page-head :is(h1,p){margin-inline:0;text-align:left}
+@media (max-width:860px){.sol-hero{grid-template-columns:1fr}.menu-page.page-sol .page-head :is(h1,p){margin-inline:auto;text-align:center}}
+
+svg.art{display:block;width:100%;height:auto;overflow:visible;font-family:var(--font-body);--blue:oklch(58% .2 260);--sky:#9cc2ff}
+.art text{fill:#fff;font-size:13px}
+.art .s{font-size:12.5px}.art .m{font-size:15px;font-weight:600}.art .l{font-size:22px;font-weight:600}.art .xl{font-size:28px;font-weight:600}
+.art .d{fill:#a9b4cc}.art .b{font-weight:700}.art .k0{fill:#0b1020;font-weight:600}.art .star{fill:#ffd60a;font-size:20px;letter-spacing:3px}
+.art .mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;white-space:pre}
+.art .mono.k{fill:#64d2ff}.art .mono.g{fill:#32d74b}.art .mono.o{fill:#ffd60a}.art .mono.r{fill:#ff6b6b}
+.art .p{fill:#0d1428;stroke:rgb(160 190 255 / .24)}
+.art .ios{fill:#18223f}.art .t{font-size:10.5px}.art .up{fill:#32d74b}
+.art .p2{fill:#141d36;stroke:rgb(160 190 255 / .14)}
+.art .a{fill:var(--blue)}
+.art .w{fill:#fff}
+.art .badge{fill:#05070f;stroke:rgb(255 255 255 / .35)}
+.art .ghost{fill:none;stroke:rgb(255 255 255 / .45)}
+.art .dash{stroke-dasharray:5 5}
+.art .ln{fill:rgb(160 190 255 / .2)}
+.art .hr{fill:none;stroke:rgb(160 190 255 / .24);stroke-width:1.5}.art .hr.faint{stroke:rgb(160 190 255 / .1)}.art .hr.thick{stroke-width:6;stroke-linecap:round}
+.art .ic{fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.art .led,.art .dot{fill:var(--sky)}
+.art .wire{fill:none;stroke:rgb(156 194 255 / .5);stroke-width:2}
+.art .socket{fill:#05070f;stroke:var(--sky);stroke-width:3}
+.art .ring{fill:none;stroke:rgb(156 194 255 / .35);stroke-width:1.5}
+.art .bar{fill:var(--blue);transform-box:fill-box;transform-origin:bottom;animation:a-grow 3.2s ease-in-out infinite alternate}
+.art .gear{fill:#141d36;stroke:var(--sky);stroke-width:1.5;stroke-linejoin:round}.art .hole{fill:var(--paper);stroke:var(--sky);stroke-width:1.5}
+.art .spin{animation:a-spin 14s linear infinite}.art .spin.slow{animation-duration:22s}.art .spin.rev{animation-direction:reverse;animation-duration:12s}
+.art .flow{stroke-dasharray:6 7;animation:a-flow 1s linear infinite}
+.art .pop{animation:a-pop 4.4s ease-in-out infinite both;transform-box:fill-box;transform-origin:center}
+.art .blink{animation:a-blink 1.6s steps(1) infinite}
+.art .pulse{animation:a-pulse 2.4s ease-out infinite;transform-box:fill-box;transform-origin:center}
+.art .type tspan{animation:a-type 6s steps(1) infinite both}
+.art .line{fill:none;stroke:var(--sky);stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
+.art .draw{stroke-dasharray:1;animation:a-draw 4s ease-in-out infinite}
+.art .proj{stroke:var(--blue)}
+.art .fill{fill:rgb(59 115 224 / .18)}.art .cone{fill:rgb(59 115 224 / .16)}
+.art .warn{fill:#b7791f}.art .good{fill:#1f9d55}
+.art .stamp{fill:none;stroke:#fff;stroke-width:1.5}.art .stamp.on{fill:#fff}
+.art .qr{fill:#fff}
+.art .swatch{stroke:rgb(255 255 255 / .25)}
+.art .track{fill:#2a3454;animation:a-track 3s ease-in-out infinite}.art .knob{fill:#fff;animation:a-knob 3s ease-in-out infinite}
+.art .t1,.art .k1{animation-delay:.6s}.art .t2,.art .k2{animation-delay:1.2s}
+.art .shade{fill:#eef2ff;animation:a-shade 3.6s ease-in-out infinite alternate}
+.art .slide{fill:#fff;animation:a-slide 3.6s ease-in-out infinite alternate}
+.art .shield{fill:rgb(59 115 224 / .07);stroke:rgb(156 194 255 / .45);stroke-dasharray:4 8;stroke-width:1.5}
+.art .membrane{fill:none;stroke:var(--blue);stroke-width:1.5}
+.art .bad{fill:#e5484d}
+
+@keyframes a-grow{from{transform:scaleY(.45)}to{transform:scaleY(1)}}
+@keyframes a-spin{to{transform:rotate(360deg)}}
+@keyframes a-flow{to{stroke-dashoffset:-26}}
+@keyframes a-pop{0%{opacity:0;scale:.92}10%,85%{opacity:1;scale:1}100%{opacity:0;scale:1}}
+@keyframes a-blink{50%{opacity:.25}}
+@keyframes a-pulse{from{scale:1;opacity:1}to{scale:1.35;opacity:0}}
+@keyframes a-type{0%{fill-opacity:0}8%,100%{fill-opacity:1}}
+@keyframes a-draw{0%{stroke-dashoffset:1}55%,100%{stroke-dashoffset:0}}
+@keyframes a-track{0%,40%{fill:#2a3454}50%,90%{fill:oklch(58% .2 260)}}
+@keyframes a-knob{0%,40%{translate:0 0}50%,90%{translate:24px 0}100%{translate:0 0}}
+@keyframes a-shade{from{filter:drop-shadow(0 1px 2px rgb(0 0 0 / .5))}to{filter:drop-shadow(0 22px 18px rgb(59 115 224 / .9))}}
+@keyframes a-slide{to{translate:160px 0}}
+/* in from far out, strike the ring (r=128), bounce away and fade */
+@media (prefers-reduced-motion:reduce){svg.art *{animation:none!important}.art .mv{display:none}}
+/* "What you get" cards carry no label, so they need less height */
+@media (min-width:761px){.menu-page.menu-page.page-sol .pg-grid.pg-tags li{min-height:240px}}
+.badges{display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin-top:var(--s5)}
+.badges img{display:block;width:auto}
+.b-apple{height:48px;clip-path:inset(2px round 8px)}
+.b-play.en{height:71.4px;margin:-11.7px;clip-path:inset(13px round 8px)}
+.b-play.it{height:62.5px;margin:-7px 0;clip-path:inset(8.5px 1.5px round 8px)}
+@media (max-width:860px){.badges{justify-content:center}}
+/* mobile hero: the phone boots, then fills. Plays once. */
+.art .spinner{transform-box:fill-box;transform-origin:center;animation:a-spin .8s linear infinite}
+@keyframes a-light{from{opacity:0;scale:.6}}
+@keyframes a-splash{0%,60%{opacity:1}100%{opacity:0}}
+@keyframes a-rise{from{opacity:0;translate:0 16px}}
+/* every hero: lit from behind, casting a shadow, rising slightly into place */
+.sol-hero{position:relative;isolation:isolate}
+.sol-hero::before{content:'';position:absolute;z-index:-1;top:-10%;bottom:-10%;right:0;width:65%;background:radial-gradient(closest-side,rgb(59 115 224 / .34),transparent);animation:a-light 2.4s ease-out both}
+svg.art{animation:a-up 1.4s cubic-bezier(.16,1,.3,1) both;filter:drop-shadow(0 28px 34px rgb(0 0 0 / .6))}
+@keyframes a-up{from{opacity:0;translate:0 34px}}
+@media (prefers-reduced-motion:reduce){svg.art,.sol-hero::before{animation:none!important}}
+/* mobile apps hero: copy centred on top, phone rising from below with cards around it */
+.menu-page.page-sol .sol-hero:has(.art-mobile-apps){grid-template-columns:minmax(0,1fr);gap:var(--s5);text-align:center}
+.menu-page.page-sol .page-head:has(.art-mobile-apps) :is(h1,p){text-align:center;margin-inline:auto}
+.menu-page.page-sol .sol-hero:has(.art-mobile-apps) .badges{justify-content:center}
+.sol-hero:has(.art-mobile-apps)::before{right:17%;top:25%}
+.art.art-mobile-apps{-webkit-mask-image:linear-gradient(#000 82%,transparent);mask-image:linear-gradient(#000 82%,transparent)}
+.art .ink{fill:#0b1020;font-weight:600}.art .ink2{fill:#6b7385}
+@media (max-width:640px){.sol-hero:has(.art-mobile-apps){overflow:hidden}.art.art-mobile-apps{width:190%;margin-left:-45%}}
+/* web platforms dashboard */
+.art .glass2{fill:#121726;stroke:rgb(255 255 255 / .08)}
+.art .spark{fill:none;stroke:#7cc4ff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.art .ic.mini{stroke-width:1.5}.art .xs{font-size:8px;font-weight:700}
+.art .draw.once{animation:a-draw 2.4s ease-out .2s 1 both}
+.art rect.good.soft{fill:rgb(50 215 75 / .16)}.art rect.warn.soft{fill:rgb(255 190 60 / .18)}
+.art .good-t{fill:#4ade80}.art .warn-t{fill:#fbbf4a}
+.art.art-web-platforms *{animation:none!important} /* only the whole screen rises; nothing inside it moves */
+/* custom software: two giant terminals that only rise into place */
+.codehero{position:relative;padding-bottom:var(--s5);animation:a-up 1.4s cubic-bezier(.16,1,.3,1) both}
+.bigterm{text-align:left}
+.bigterm.t1{width:84%;min-height:640px}
+.bigterm.t2{position:relative;width:58%;margin:-300px 0 0 auto;box-shadow:-18px -6px 60px rgb(0 0 0 / .75),0 40px 70px rgb(0 0 0 / .7)}
+.menu-page.page-sol .bigterm :is(h1,p){font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.menu-page.page-sol .bigterm h1{margin:14px 0 10px;text-align:left;font-size:clamp(32px,5vw,62px);line-height:1.1;font-weight:600;letter-spacing:-.02em}
+.menu-page.page-sol .bigterm p{margin:0 0 26px;max-width:46ch;text-align:left;font-size:18px;line-height:1.6}
+@media (max-width:760px){.bigterm.t1,.bigterm.t2{width:100%;min-height:0;margin:0}.bigterm.t2{margin-top:-20px}.bigterm-body{padding:18px}}
+@media (prefers-reduced-motion:reduce){.codehero{animation:none}}
+/* solution pages: the code backdrop stays at the top, however tall the hero is */
+.page-sol .page-top .glyphs{bottom:auto;height:420px;-webkit-mask-image:linear-gradient(#000 35%,transparent);mask-image:linear-gradient(#000 35%,transparent)}
+/* bigger, front on */
+@media (min-width:761px){
+  .bigterm.t1{width:88%;min-height:760px}
+  .bigterm.t2{width:56%;margin:-380px 0 0 auto}
+  .menu-page.page-sol .bigterm h1{font-size:clamp(40px,6.4vw,92px)}
+  .menu-page.page-sol .bigterm p{font-size:22px}
+}
+.art.art-websites *{animation:none!important}
+/* the heading stays for screen readers and search; the charts are the hero */
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.art.chartwall{width:100%}
+.art text.walltitle{font-family:var(--font-display);font-size:82px;font-weight:400;letter-spacing:-.02em}
+.art text.ax{font-size:10px;fill:#8b93a7}.art .gl{fill:none;stroke:rgb(255 255 255 / .09);stroke-width:1}
+.art text.ax.code{font-family:ui-monospace,Menlo,monospace;font-size:10px;fill:#7cc4ff}.art text.ax.step{font-size:12px;fill:#e6ebf5}
+.art.art-websites{width:100%;max-width:none}
+.art text.sitetitle{font-family:var(--font-display);font-size:63px;letter-spacing:-.02em;fill:#fff}
+/* desktop: both terminals end inside the first screen, at the same height as the one on How we work */
+@media (min-width:761px){
+  .codehero{height:max(460px,calc(100svh - 186px));padding-bottom:0}
+  .bigterm.t1{height:100%;min-height:0}
+  .bigterm.t2{position:absolute;right:0;bottom:0;margin:0}
+  .menu-page.page-sol .bigterm h1{margin:1.4svh 0 1svh;font-size:clamp(34px,min(6.4vw,9.5svh),92px)}
+  .menu-page.page-sol .bigterm p{margin-bottom:2svh;font-size:clamp(14px,2.4svh,22px)}
+}
+/* code in these terminals is set exactly like the one on How we work */
+.bigterm.term pre{margin:0;padding:var(--s2) var(--s5);font-size:14px;line-height:1.9}
+.bigterm.term pre span{animation:none}
+.bigterm.term pre:first-of-type{padding-top:var(--s4)}
+.bigterm.term pre:last-of-type{padding-bottom:var(--s4)}
+.menu-page.page-sol .bigterm.term :is(h1,p){padding-inline:var(--s5);color:#d1d1d6}
+.menu-page.page-sol .bigterm.term h1{color:#fff}
+.menu-page.page-sol .bigterm.term p{margin-block:0 var(--s2);font-size:14px;line-height:1.9;max-width:none}
+@media (min-width:761px) and (max-height:760px){.bigterm.term pre{line-height:1.6}.menu-page.page-sol .bigterm.term p{line-height:1.6}}
+.bigterm.term pre span.art{font-size:min(16px,1.15em);margin:var(--s2) 0} /* logo at the How we work size */
+@media (min-width:761px){.bigterm.t2{width:42%}}
+.menu-page.page-sol .bigterm.term h1{font-family:var(--font-display);font-weight:400}
+/* the window behind looks as macOS draws an unfocused one: grey dots, flatter title bar */
+@media (min-width:761px){.bigterm.t1 .term-bar{background:#2a2a2c;border-bottom-color:#141415}.bigterm.t1 .term-bar i{background:#57575a}}
+/* every solution title is set like the one on Analytics & reporting (82 units of its 1100-wide drawing) */
+.menu-page.menu-page.page-sol .page-head h1.page-h,.menu-page.menu-page.page-sol .bigterm.term h1{font-family:var(--font-display);font-size:clamp(40px,6.5vw,83px)!important;font-weight:400;line-height:.95!important;letter-spacing:-.02em;-webkit-text-stroke:0}
+@media (min-width:861px){.menu-page.page-sol .sol-hero:not(:has(.art-mobile-apps)){grid-template-columns:minmax(min-content,5fr) minmax(0,7fr)}}
+/* phone app screens */
+.art .b{font-weight:600}
+/* design systems: a title you can restyle */
+.dslab{text-align:center}
+.ds-stage{display:flex;align-items:center;justify-content:center;height:190px;overflow:hidden}
+.dslab h1.ds-title{margin:0;font-size:min(calc(var(--fs)*1px),11vw);line-height:1.1;text-underline-offset:.12em}
+.ds-title>span{display:inline-block;padding:0 .08em}
+.ds-title span.on{background-color:rgb(47 111 237 / .45);border-radius:.14em}
+.menu-page .dslab p.ds-lead{margin:0 auto;max-width:none;text-wrap:balance;font-weight:600;text-align:center}
+/* the title stays at the height it had beside the drawing */
+@media (min-width:861px){.dslab{padding-top:44px}}
+/* sample parts above the title, repainted by the controls below */
+.ds-parts{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:14px;font-size:13px;font-weight:600;line-height:1}
+.ds-parts>span:not(.ds-dots){display:flex;align-items:center;height:34px;border-radius:999px}
+.ds-btn{padding:0 18px;background:var(--c);color:var(--ink)}
+.ds-parts>.ds-toggle{width:56px;justify-content:flex-end;padding:0 4px;background:var(--c)}
+.ds-toggle::after{content:'';width:26px;height:26px;border-radius:50%;background:var(--ink)}
+.ds-field{width:170px;padding:0 14px;border:1px solid var(--c);color:#8b93a7;font-weight:400}
+.ds-tag{padding:0 14px;border:1px solid var(--c);color:var(--c);background:color-mix(in srgb,var(--c) 16%,transparent)}
+.ds-dots{display:flex;gap:6px}
+.ds-dots i{width:22px;height:22px;border-radius:50%;background:var(--c)}
+.ds-panel{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:40px;text-align:left;border:1px solid rgb(255 255 255 / .09);border-radius:20px;background:#0e1428}
+.ds-panel section{display:flex;flex-direction:column;justify-content:space-between;gap:14px;min-width:0;padding:24px}
+/* the typeface column sets the height; the others spread to end level with it */
+.ds-panel section:first-child{gap:24px}
+.ds-panel span{display:flex;justify-content:space-between;gap:8px;margin-bottom:8px;font-size:13px;color:#8b93a7}
+.ds-panel output{color:#fff;font-variant-numeric:tabular-nums}
+.ds-panel input[type=range]{width:100%;accent-color:#2f6fed;cursor:pointer}
+.ds-panel button{font:inherit;font-size:13px;color:#fff;cursor:pointer;border:1px solid rgb(255 255 255 / .14);border-radius:999px;background:transparent;padding:7px 6px;min-height:34px}
+.ds-pick>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.ds-pick>div:has(>button:nth-child(4):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}
+.ds-pick>div.ds-swatches{grid-template-columns:repeat(4,minmax(0,1fr));justify-items:center;gap:12px 8px;padding-top:4px}
+.ds-swatches input::-webkit-color-swatch-wrapper{padding:0}
+.ds-swatches input::-webkit-color-swatch{border:1px solid rgb(255 255 255 / .4);border-radius:50%}
+.ds-swatches input::-moz-color-swatch{border:1px solid rgb(255 255 255 / .4);border-radius:50%}
+.ds-panel .ds-pick button[aria-pressed=true]{background:#2f6fed;border-color:#2f6fed}
+.ds-panel .ds-swatches button{width:26px;height:26px;min-height:0;padding:0}
+.ds-panel .ds-swatches button[aria-pressed=true]{outline:2px solid #fff;outline-offset:2px;background-clip:border-box}
+/* the last swatch opens the colour picker: a rainbow swirl over the invisible native input */
+.ds-wheel{width:26px;height:26px;border-radius:50%;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-13 -13 26 26'%3E%3Cpath d='M0 0Q7-5 13 0A13 13 0 0 1 6.5 11.26Q7.83 3.56 0 0Z' fill='%23ff4d5e' transform='rotate(0)'/%3E%3Cpath d='M0 0Q7-5 13 0A13 13 0 0 1 6.5 11.26Q7.83 3.56 0 0Z' fill='%23ff9f1c' transform='rotate(60)'/%3E%3Cpath d='M0 0Q7-5 13 0A13 13 0 0 1 6.5 11.26Q7.83 3.56 0 0Z' fill='%23ffd60a' transform='rotate(120)'/%3E%3Cpath d='M0 0Q7-5 13 0A13 13 0 0 1 6.5 11.26Q7.83 3.56 0 0Z' fill='%232ec76b' transform='rotate(180)'/%3E%3Cpath d='M0 0Q7-5 13 0A13 13 0 0 1 6.5 11.26Q7.83 3.56 0 0Z' fill='%232f8fed' transform='rotate(240)'/%3E%3Cpath d='M0 0Q7-5 13 0A13 13 0 0 1 6.5 11.26Q7.83 3.56 0 0Z' fill='%23a259ff' transform='rotate(300)'/%3E%3C/svg%3E") center/cover;cursor:pointer}
+.ds-wheel:focus-within{outline:2px solid #fff;outline-offset:2px}
+.ds-wheel input{display:block;width:100%;height:100%;opacity:0;cursor:pointer}
+.ds-panel .ds-switch{display:flex;justify-content:space-between;align-items:center;padding:0;border:0;border-radius:0}
+.ds-switch i{width:38px;height:22px;border-radius:11px;background:#2a3350;position:relative;transition:background .2s}
+.ds-switch i::after{content:'';position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:translate .2s}
+.ds-switch[aria-checked=true] i{background:#2f6fed}.ds-switch[aria-checked=true] i::after{translate:16px 0}
+.ds-flips{display:grid;gap:14px}
+.ds-panel .ds-flips button{min-height:0;padding:0}
+@media (max-width:900px){.ds-panel{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.ds-panel{grid-template-columns:minmax(0,1fr)}.ds-stage{height:130px}}
+svg.art .still,svg.art .still *{animation:none!important}
+/* data sharing: the diagram fills the page and carries the title */
+.art.art-data-sharing{display:block;width:100%;max-width:none}
+.menu-page.menu-page.page-sol .page-head p.share-lead{margin:16px auto 0;max-width:none;text-align:center;font-weight:600;text-wrap:balance}
+/* customer experience: the home card's stack, enlarged */
+.cx.cx-hero{zoom:1.9;width:100%;max-width:300px;justify-self:center;align-self:center}
+@media (max-width:640px){.cx.cx-hero{zoom:1.15}}
+/* Operations tools: title and daily jobs above, cogs cut off by the panel's bottom edge */
+.ops-hero{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:40px;align-items:center;overflow:hidden;padding:56px 56px 0;border:1px solid rgb(255 255 255 / .09);border-radius:28px;background:radial-gradient(120% 90% at 50% 110%,rgb(47 111 237 / .35),transparent 60%),#0b1124}
+.ops-rows{display:grid;gap:12px;margin:0;padding:0;list-style:none}
+.ops-rows li{padding:16px 18px;border:1px solid rgb(255 255 255 / .09);border-radius:14px;background:rgb(20 28 52 / .8)}
+.ops-rows span{display:flex;justify-content:space-between;margin-bottom:10px;font-weight:600}
+.ops-rows b{color:#8b93a7;font-weight:500;font-variant-numeric:tabular-nums}
+.ops-rows li>i{display:block;height:6px;border-radius:3px;background:rgb(255 255 255 / .1)}
+.ops-rows li>i>i{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,#2f6fed,#7cc4ff)}
+.ops-hero>svg[width="0"]{position:absolute}
+.ops-cogs{grid-column:1/-1;display:block;width:calc(100% + 112px);margin-inline:-56px;height:250px;fill-rule:evenodd;filter:drop-shadow(0 -10px 30px rgb(47 111 237 / .25))}
+.ops-cogs path{fill:url(#cog-a);stroke:rgb(190 218 255 / .55);stroke-width:.35}
+.ops-cogs path:nth-child(2){fill:url(#cog-b)}
+@media (max-width:860px){.ops-hero{grid-template-columns:minmax(0,1fr);gap:24px;padding:28px 22px 0}.ops-cogs{width:calc(100% + 44px);margin-inline:-22px;height:130px}}
+/* hosting: the status screen in a macOS window */
+.macwin{width:100%;border:1px solid rgb(255 255 255 / .12);border-radius:14px;overflow:hidden;background:#0b1020;box-shadow:0 30px 70px rgb(0 0 0 / .5)}
+.macbar{display:flex;gap:8px;padding:13px 16px;background:#2a2d38}
+.macbar i{width:12px;height:12px;border-radius:50%;background:#ff5f57}.macbar i:nth-child(2){background:#febc2e}.macbar i:nth-child(3){background:#28c840}
+.macwin svg.art{display:block;width:100%;padding:12px;box-sizing:border-box}
+/* automations: title in the middle of the flows */
+.menu-page.menu-page.page-sol .auto-hero{text-align:center}
+.auto-hero svg.art.art-automations{display:block;width:100%;max-width:816px;margin-inline:auto}
+.menu-page.menu-page.page-sol .auto-hero h1.page-h{max-width:none!important;width:100%;margin:28px auto 0;text-align:center!important}
+.menu-page.menu-page.page-sol .auto-hero p.page-lead{max-width:none;margin:14px auto 34px;text-align:center}
+/* the clock flow has two more steps: wider, at the same scale as the others */
+.auto-hero svg.art.art-automations:first-child{max-width:1022px}
+/* data sharing: a real h1 over the hub, so it is set exactly like every other title */
+.share-stage{position:relative;container-type:inline-size}
+.menu-page.menu-page.page-sol .page-head .share-stage h1.page-h{position:absolute;left:50%;top:50%;translate:-50% -50%;width:min-content;max-width:none!important;margin:0;text-align:center!important;font-size:min(clamp(40px,6.5vw,83px),7.5cqw)!important}
+
+/* migrations hero: title and line in the empty top middle of the wide drawing; phones get title, line, then the upright drawing */
+.mig-stage{position:relative;container-type:inline-size}
+.menu-page.menu-page.page-sol .page-head .mig-stage h1.page-h,.menu-page.menu-page.page-sol .page-head .mig-stage p.mig-lead{max-width:none!important;margin:0 auto;text-align:center!important}
+.menu-page.menu-page.page-sol .page-head .mig-stage p.mig-lead{margin-top:12px;font-weight:600;text-wrap:balance}
+.mig-stage svg.art:last-of-type{display:none}
+@media (min-width:861px){
+  .menu-page.menu-page.page-sol .page-head .mig-stage h1.page-h{position:absolute;left:20%;right:20%;top:0;font-size:min(83px,7.5cqw)!important}
+  .menu-page.menu-page.page-sol .page-head .mig-stage p.mig-lead{position:absolute;left:25%;right:25%;top:10cqw;margin:0;font-size:min(19px,1.75cqw)}
+}
+@media (max-width:860px){.mig-stage svg.art:first-of-type{display:none}.mig-stage svg.art:last-of-type{display:block;margin-top:24px}}
+
+/* databases: the extra servers sit over the text column, so they go when the columns stack or get too tight */
+@media (max-width:1100px){.art-databases .far{display:none}}
+/* databases: servers run across the whole hero, so the glow does too (on black the left ones looked a different colour), and the title sits a little in from them */
+@media (min-width:1101px){
+  .menu-page .sol-hero:has(.art-databases)::before{width:100%;background:radial-gradient(30% 50% at 30% 50%,rgb(59 115 224 / .34),transparent),radial-gradient(30% 50% at 70% 50%,rgb(59 115 224 / .34),transparent)}
+  .sol-hero:has(.art-databases)>div:first-child{translate:3.5vw 0}
+  .menu-page.menu-page.page-sol .sol-hero:has(.art-databases) p.page-lead{max-width:none;white-space:nowrap}
+  .sol-hero:has(.art-databases)>div:first-child{justify-self:start;width:max-content}
+  .menu-page.menu-page.page-sol .sol-hero:has(.art-databases)>div:first-child>*{margin-inline:auto;text-align:center}
+  .sol-hero:has(.art-databases){translate:min(2.8vw,40px) 0} /* the far servers stop short of the left margin, so the whole picture moves over */
+}
+/* phone: the four "What you get" cards sit two per row */
+@media (max-width:760px){
+  .menu-page.menu-page.page-sol .pg-grid.pg-tags{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s2)}
+  .menu-page.menu-page.page-sol .pg-grid.pg-tags li{min-height:0;padding:14px}
+  .menu-page.menu-page.page-sol .pg-grid.pg-tags .card-t{margin-top:var(--s4);font-size:18px}
+  .menu-page.menu-page.page-sol .pg-grid.pg-tags p{margin-top:var(--s2);font-size:13px;line-height:1.45}
+  .menu-page.menu-page.page-sol .pg-grid.pg-tags .tag{font-size:11px;padding:5px 8px;gap:6px}
+}

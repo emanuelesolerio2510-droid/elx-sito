@@ -1,5 +1,4 @@
-import {Fragment} from 'react';
-import {useEffect, useRef, useState} from 'react';
+import {Fragment, useEffect, useRef, useState} from 'react';
 import {Theme} from '@astryxdesign/core/theme';
 import {neutralTheme} from '@astryxdesign/theme-neutral/built';
 import {Button} from '@astryxdesign/core/Button';
@@ -9,6 +8,11 @@ import {Link} from '@astryxdesign/core/Link';
 import Ball from './Ball.jsx';
 import {copy, MAIL} from './i18n.js';
 import {pages} from './pages.js';
+import {solutions} from './solutions.js';
+import Quote from './Quote.jsx';
+import Search from './Search.jsx';
+import SolutionArt, {ChartWall, CodeHero, DesignLab, StoreBadges} from './SolutionArt.jsx';
+import {clean} from './clean.js';
 
 // The address decides the language: /it/... is Italian, everything else English.
 const IT = /^\/it(\/|$)/.test(location.pathname);
@@ -25,6 +29,24 @@ const FlagUS = () => (
     <rect width="7.6" height={7 * 10 / 13} fill="#3c3b6e"/>
     {[0, 1, 2, 3].map((r) => [0, 1, 2, 3, 4].map((c) => <circle key={`${r}${c}`} cx={0.76 + c * 1.52} cy={0.65 + r * 1.3} r=".32" fill="#fff"/>))}
   </svg>
+);
+
+const Cogs = (props) => <svg {...props} aria-hidden="true"><path d="M96.0 49.3L105.7 50.9L105.7 57.1L96.0 58.7L95.2 63.1L103.9 67.9L101.9 73.7L92.2 72.1L90.0 76.0L96.7 83.3L92.9 88.2L84.2 83.5L80.9 86.6L84.8 95.6L79.7 98.9L73.0 91.7L68.9 93.5L69.7 103.3L63.7 104.8L59.7 95.9L55.3 96.2L52.8 105.7L46.7 105.2L45.8 95.4L41.5 94.4L36.1 102.5L30.4 100.1L32.8 90.5L29.1 88.1L21.3 94.1L16.7 89.9L22.1 81.7L19.3 78.2L10.0 81.3L7.1 75.9L14.8 69.8L13.4 65.6L3.6 65.5L2.5 59.5L11.8 56.2L11.8 51.8L2.5 48.5L3.6 42.5L13.4 42.4L14.8 38.2L7.1 32.1L10.0 26.7L19.3 29.8L22.1 26.3L16.7 18.1L21.3 13.9L29.1 19.9L32.8 17.5L30.4 7.9L36.1 5.5L41.5 13.6L45.8 12.6L46.7 2.8L52.8 2.3L55.3 11.8L59.7 12.1L63.7 3.2L69.7 4.7L68.9 14.5L73.0 16.3L79.7 9.1L84.8 12.4L80.9 21.4L84.2 24.5L92.9 19.8L96.7 24.7L90.0 32.0L92.2 35.9L101.9 34.3L103.9 40.1L95.2 44.9ZM36.9 54.0a17.1 17.1 0 1 0 34.2 0a17.1 17.1 0 1 0 -34.2 0Z" /><path d="M108.7 65.1L98.9 65.7L97.6 59.6L106.8 56.2L106.8 51.8L97.6 48.4L98.9 42.3L108.7 42.9L110.5 38.9L103.5 32.1L107.2 27.0L115.9 31.5L119.1 28.6L115.5 19.5L120.9 16.4L127.0 24.1L131.1 22.7L131.5 12.9L137.8 12.3L140.2 21.8L144.5 22.2L148.9 13.4L154.9 15.4L153.2 25.1L157.0 27.2L164.5 21.0L169.2 25.2L163.8 33.3L166.3 36.8L175.8 34.2L178.3 39.9L170.0 45.2L170.9 49.4L180.6 50.9L180.6 57.1L170.9 58.6L170.0 62.8L178.3 68.1L175.8 73.8L166.3 71.2L163.8 74.7L169.2 82.8L164.5 87.0L157.0 80.8L153.2 82.9L154.9 92.6L148.9 94.6L144.5 85.8L140.2 86.2L137.8 95.7L131.5 95.1L131.1 85.3L127.0 83.9L120.9 91.6L115.5 88.5L119.1 79.4L115.9 76.5L107.2 81.0L103.5 75.9L110.5 69.1ZM125.5 54.0a13.5 13.5 0 1 0 27.0 0a13.5 13.5 0 1 0 -27.0 0Z" /><path d="M183.5 65.4L173.7 65.6L172.6 59.5L181.8 56.2L181.8 51.8L172.6 48.5L173.7 42.4L183.5 42.6L185.1 38.5L177.7 32.1L181.0 26.8L190.0 30.6L193.0 27.3L188.4 18.6L193.4 14.9L200.5 21.7L204.4 19.7L203.2 10.0L209.2 8.3L213.4 17.2L217.8 16.8L220.2 7.3L226.4 7.8L227.1 17.6L231.3 18.8L237.0 10.9L242.6 13.6L239.7 23.0L243.2 25.7L251.4 20.3L255.6 24.9L249.5 32.6L251.8 36.3L261.4 34.3L263.6 40.0L255.1 45.0L256.0 49.3L265.6 50.9L265.6 57.1L256.0 58.7L255.1 63.0L263.6 68.0L261.4 73.7L251.8 71.7L249.5 75.4L255.6 83.1L251.4 87.7L243.2 82.3L239.7 85.0L242.6 94.4L237.0 97.1L231.3 89.2L227.1 90.4L226.4 100.2L220.2 100.7L217.8 91.2L213.4 90.8L209.2 99.7L203.2 98.0L204.4 88.3L200.5 86.3L193.4 93.1L188.4 89.4L193.0 80.7L190.0 77.4L181.0 81.2L177.7 75.9L185.1 69.5ZM203.7 54.0a15.3 15.3 0 1 0 30.6 0a15.3 15.3 0 1 0 -30.6 0Z" /></svg>;
+
+// used by the home card and, enlarged, by the Customer experience hero
+const CxStack = ({feed, className = ''}) => (
+        <div className={'cx ' + className}>
+          <div className="cx-msg"><p>{feed.msg[0]}</p><time>{feed.msg[1]}</time></div>
+          <div className="cx-row cx-rev">
+            <span className="stars" aria-label="5/5">★★★★★</span>
+            <p>“{feed.review[0]}” <span>{feed.review[1]}</span></p>
+          </div>
+          <div className="cx-row cx-sub">
+            <span className="cx-card" aria-hidden="true">PASS</span>
+            <p>{feed.sub[0]}<span>{feed.sub[2]}</span></p>
+            <em>{feed.sub[1]}</em>
+          </div>
+        </div>
 );
 
 function LangSwitch({lang, t}) {
@@ -84,11 +106,11 @@ function DemoForm({t}) {
         <label><span>{t[k]} <b aria-hidden="true">*</b></span><input name={k} type={type} autoComplete={auto} required={required} placeholder=" "
           {...(k === 'phone' && {inputMode: 'numeric', autoComplete: 'tel-national', onInput: (e) => { e.target.value = e.target.value.replace(/\D/g, '').slice(0, 15); }})}
           {...(k === 'email' && {pattern: '[^\\s@<>,;]+@[^\\s@<>,;]+\\.[^\\s@<>,;]+', maxLength: 50, onInput: (e) => { if (e.target.value.includes('/')) e.target.value = e.target.value.replace(/\//g, ''); }})}
-          {...(k === 'company' && {maxLength: 100})}
-          {...(k === 'name' && {maxLength: 50, onInput: (e) => { e.target.value = e.target.value.replace(/[\/_,.]/g, ''); }})} /></label>
+          {...(k === 'company' && {maxLength: 100, onInput: (e) => { e.target.value = clean(e.target.value); }})}
+          {...(k === 'name' && {maxLength: 50, onInput: (e) => { e.target.value = clean(e.target.value).replace(/[\/_,.]/g, ''); }})} /></label>
         </div>
       ))}
-      <label><span>{t.message} <b aria-hidden="true">*</b><small>{count}/200</small></span><textarea name="message" rows="4" maxLength={200} onInput={(e) => { e.target.value = e.target.value.replace(/[\/\[\]<>=+]/g, ''); setCount(e.target.value.length); }} required placeholder=" " /></label>
+      <label><span>{t.message} <b aria-hidden="true">*</b><small>{count}/200</small></span><textarea name="message" rows="4" maxLength={200} onInput={(e) => { e.target.value = clean(e.target.value).replace(/[\/+]/g, ''); setCount(e.target.value.length); }} required placeholder=" " /></label>
         <div className="demo-ticks">
         <label className="demo-terms"><input type="checkbox" name="terms" required onInvalid={(e) => { e.preventDefault(); e.target.focus(); }} /><span>{t.accept} <a href={pre + '/policies/'} target="_blank" rel="noopener">{t.terms}</a></span></label>
         {/* required: covers replying to this request only; marketing stays in the optional box below (GDPR art. 7) */}
@@ -115,6 +137,30 @@ function useReveal(lang) {
   }, [lang]);
 }
 
+// menu dropdown listing everything we build; closes on Escape, outside tap or a pick
+const hovers = () => matchMedia('(hover:hover) and (min-width:761px)').matches;
+// menu columns: heading (en, it) and positions in t.ticker
+const SOL = [['Build', 'Sviluppo', [0, 1, 2, 3]], ['Operations', 'Operatività', [4, 5, 8, 15]], ['Data', 'Dati', [12, 6, 13, 7]], ['Care', 'Cura', [10, 9, 14, 11]]];
+function Solutions({t}) {
+  const [open, setOpen] = useState(false);
+  const box = useRef(null);
+  useEffect(() => {
+    if (!open) return;
+    const off = (e) => { if (e.key === 'Escape' || (e.type === 'pointerdown' && !box.current.contains(e.target))) setOpen(false); };
+    addEventListener('pointerdown', off); addEventListener('keydown', off);
+    return () => { removeEventListener('pointerdown', off); removeEventListener('keydown', off); };
+  }, [open]);
+  return (
+    <div className="sol" ref={box} onMouseEnter={() => hovers() && setOpen(true)} onMouseLeave={() => hovers() && setOpen(false)}>
+      <button type="button" aria-expanded={open} aria-controls="sol-list" onClick={(e) => setOpen(hovers() && e.detail ? true : !open)}>{IT ? 'Soluzioni' : 'Solutions'}<svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" /></svg></button>
+      <div id="sol-list" className={open ? 'mega on' : 'mega'}><button type="button" className="sol-back" onClick={() => setOpen(false)}><svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" /></svg>{IT ? 'Indietro' : 'Back'}</button>{SOL.map(([en, it, ids]) => <div key={en}>
+        <p>{IT ? it : en}</p>
+        <ul>{ids.map((i) => <li key={i}><a href={pre + '/solutions/' + solutions[i].slug + '/'} aria-current={i === sol ? 'page' : undefined} onClick={() => setOpen(false)}>{t.ticker[i]}</a></li>)}</ul>
+      </div>)}</div>
+    </div>
+  );
+}
+
 function Nav({lang, t}) {
   const [solid, setSolid] = useState(false);
   const [open, setOpen] = useState(false);
@@ -124,10 +170,13 @@ function Nav({lang, t}) {
     return () => removeEventListener('scroll', on);
   }, []);
   return (
-    <header className={'nav' + (solid ? ' solid' : '') + (open ? ' open' : '')}>
+    <header className={'nav' + (solid ? ' solid' : '') + (open ? ' open' : '')} onClick={(e) => e.target.closest('a') && setOpen(false)}>
       <div className="nav-in">
         <a className="brand" href={pre + '/'} aria-label={t.home}><img src="/logo-nav.png" alt="ELX Entertainment" width="334" height="105" /></a>
-        <nav className="nav-links" id="nav-links" aria-label="Main">{t.nav.map(([h, l], i) => <a key={h} href={pre + h + '/'} aria-current={i === page ? 'page' : undefined}>{l}</a>)}</nav>
+        <nav className="nav-links" id="nav-links" aria-label="Main">{t.nav.map(([h, l], i) => <Fragment key={h}><a href={pre + h + '/'} aria-current={i === page ? 'page' : undefined}>{l}</a>{i === 0 && <Solutions t={t} />}</Fragment>)}
+          {/* phone only: the foot of the full-screen menu */}
+          <div className="nav-foot"><a className="nav-cta" href="#contatti">{t.navCta}<span aria-hidden="true">→</span></a><LangSwitch lang={lang} t={t} /></div>
+        </nav>
         <div className="nav-end">
           <LangSwitch lang={lang} t={t} />
           <a className="nav-cta" href="#contatti">{t.navCta}<span aria-hidden="true">→</span></a>
@@ -217,7 +266,7 @@ function Bento({b, cta, href}) {
         <h3 className="card-t">{b.ops.t}</h3>
         <ul className="bars">{b.ops.rows.map((r, i) => <li key={r}><span>{r}</span><i style={{'--w': ['78%', '54%', '66%'][i]}} /></li>)}</ul>
         {/* three large meshed cogs; only their tops show, edge to edge */}
-        <svg className="cogs" viewBox="28 2 211 58" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><path d="M96.0 49.3L105.7 50.9L105.7 57.1L96.0 58.7L95.2 63.1L103.9 67.9L101.9 73.7L92.2 72.1L90.0 76.0L96.7 83.3L92.9 88.2L84.2 83.5L80.9 86.6L84.8 95.6L79.7 98.9L73.0 91.7L68.9 93.5L69.7 103.3L63.7 104.8L59.7 95.9L55.3 96.2L52.8 105.7L46.7 105.2L45.8 95.4L41.5 94.4L36.1 102.5L30.4 100.1L32.8 90.5L29.1 88.1L21.3 94.1L16.7 89.9L22.1 81.7L19.3 78.2L10.0 81.3L7.1 75.9L14.8 69.8L13.4 65.6L3.6 65.5L2.5 59.5L11.8 56.2L11.8 51.8L2.5 48.5L3.6 42.5L13.4 42.4L14.8 38.2L7.1 32.1L10.0 26.7L19.3 29.8L22.1 26.3L16.7 18.1L21.3 13.9L29.1 19.9L32.8 17.5L30.4 7.9L36.1 5.5L41.5 13.6L45.8 12.6L46.7 2.8L52.8 2.3L55.3 11.8L59.7 12.1L63.7 3.2L69.7 4.7L68.9 14.5L73.0 16.3L79.7 9.1L84.8 12.4L80.9 21.4L84.2 24.5L92.9 19.8L96.7 24.7L90.0 32.0L92.2 35.9L101.9 34.3L103.9 40.1L95.2 44.9ZM36.9 54.0a17.1 17.1 0 1 0 34.2 0a17.1 17.1 0 1 0 -34.2 0Z" /><path d="M108.7 65.1L98.9 65.7L97.6 59.6L106.8 56.2L106.8 51.8L97.6 48.4L98.9 42.3L108.7 42.9L110.5 38.9L103.5 32.1L107.2 27.0L115.9 31.5L119.1 28.6L115.5 19.5L120.9 16.4L127.0 24.1L131.1 22.7L131.5 12.9L137.8 12.3L140.2 21.8L144.5 22.2L148.9 13.4L154.9 15.4L153.2 25.1L157.0 27.2L164.5 21.0L169.2 25.2L163.8 33.3L166.3 36.8L175.8 34.2L178.3 39.9L170.0 45.2L170.9 49.4L180.6 50.9L180.6 57.1L170.9 58.6L170.0 62.8L178.3 68.1L175.8 73.8L166.3 71.2L163.8 74.7L169.2 82.8L164.5 87.0L157.0 80.8L153.2 82.9L154.9 92.6L148.9 94.6L144.5 85.8L140.2 86.2L137.8 95.7L131.5 95.1L131.1 85.3L127.0 83.9L120.9 91.6L115.5 88.5L119.1 79.4L115.9 76.5L107.2 81.0L103.5 75.9L110.5 69.1ZM125.5 54.0a13.5 13.5 0 1 0 27.0 0a13.5 13.5 0 1 0 -27.0 0Z" /><path d="M183.5 65.4L173.7 65.6L172.6 59.5L181.8 56.2L181.8 51.8L172.6 48.5L173.7 42.4L183.5 42.6L185.1 38.5L177.7 32.1L181.0 26.8L190.0 30.6L193.0 27.3L188.4 18.6L193.4 14.9L200.5 21.7L204.4 19.7L203.2 10.0L209.2 8.3L213.4 17.2L217.8 16.8L220.2 7.3L226.4 7.8L227.1 17.6L231.3 18.8L237.0 10.9L242.6 13.6L239.7 23.0L243.2 25.7L251.4 20.3L255.6 24.9L249.5 32.6L251.8 36.3L261.4 34.3L263.6 40.0L255.1 45.0L256.0 49.3L265.6 50.9L265.6 57.1L256.0 58.7L255.1 63.0L263.6 68.0L261.4 73.7L251.8 71.7L249.5 75.4L255.6 83.1L251.4 87.7L243.2 82.3L239.7 85.0L242.6 94.4L237.0 97.1L231.3 89.2L227.1 90.4L226.4 100.2L220.2 100.7L217.8 91.2L213.4 90.8L209.2 99.7L203.2 98.0L204.4 88.3L200.5 86.3L193.4 93.1L188.4 89.4L193.0 80.7L190.0 77.4L181.0 81.2L177.7 75.9L185.1 69.5ZM203.7 54.0a15.3 15.3 0 1 0 30.6 0a15.3 15.3 0 1 0 -30.6 0Z" /></svg>
+        <Cogs className="cogs" viewBox="28 2 211 58" preserveAspectRatio="xMidYMin slice" />
       </article>
       <article className="card core">
         <h3 className="card-t">{b.core.t}</h3>
@@ -289,18 +338,7 @@ function Bento({b, cta, href}) {
       </article>
       <article className="card feed">
         <h3 className="card-t">{b.feed.t}</h3>
-        <div className="cx">
-          <div className="cx-msg"><p>{b.feed.msg[0]}</p><time>{b.feed.msg[1]}</time></div>
-          <div className="cx-row cx-rev">
-            <span className="stars" aria-label="5/5">★★★★★</span>
-            <p>“{b.feed.review[0]}” <span>{b.feed.review[1]}</span></p>
-          </div>
-          <div className="cx-row cx-sub">
-            <span className="cx-card" aria-hidden="true">PASS</span>
-            <p>{b.feed.sub[0]}<span>{b.feed.sub[2]}</span></p>
-            <em>{b.feed.sub[1]}</em>
-          </div>
-        </div>
+        <CxStack feed={b.feed} />
       </article>
       <article className="card custom">
         <span className="plus" aria-hidden="true">+</span>
@@ -406,6 +444,7 @@ function Copy({t}) {
 const PAGES = {'/sectors': 0, '/how-we-work': 1, '/pricing': 2, '/about': 3};
 const path = location.pathname.replace(/^\/it(?=\/|$)/, '').replace(/\/$/, '');
 const page = PAGES[path];
+const sol = solutions.findIndex((s) => path === '/solutions/' + s.slug); // -1 elsewhere
 const paid = path === '/payment-complete'; // where Stripe sends the customer after paying
 const policies = path === '/policies';
 const demoPage = path === '/free-demo';
@@ -722,11 +761,12 @@ function PageBlock({b, t}) {
         {b.links && <div className="pg-side r">{b.links.map(([label, to], i) => <Button key={to} label={label} href={pre + to} variant={i ? 'ghost' : 'primary'} size="lg" className={i ? undefined : 'btn-blue'} />)}</div>}
         {b.drop && <div className="pg-how r"><Button label={t.demo.how} href={pre + '/how-we-work/'} variant="primary" size="lg" className="btn-blue" /></div>}
         {b.drop ? null : b.arc ? <Launch items={b.items} label={b.arc} /> : !b.chips && b.items && (
-          <ul className={'pg-grid r' + (b.flow ? ' pg-flow' : '') + (b.cards || b.items[0][2] ? ' pg-tags' : '') + (b.cards ? ' pg-cards' : '')}>
+          <ul className={'pg-grid r' + (b.flow ? ' pg-flow' : '') + (b.cards || b.tags || b.items[0][2] ? ' pg-tags' : '') + (b.cards ? ' pg-cards' : '')}>
             {b.items.map(([h, d, head], i) => head && !b.cards
               ? <li key={h}><span className="tag">{h}</span><h3 className="card-t">{head}</h3><p>{d}</p></li>
               // What we believe: [title, text, label]
               : b.cards ? <li key={h}><span className="tag">{head}</span><h3 className="card-t">{h}</h3><p>{i ? d : <>{d.slice(0, d.lastIndexOf(','))}<span className="wide-only">{d.slice(d.lastIndexOf(','), -1)}</span>.</>}</p></li>
+              : b.tags ? <li key={h}><span className="tag">{b.tags[i]}</span><h3 className="card-t">{h}</h3><p>{d}</p></li>
               : <li key={h} className="glass"><h3 className="card-t">{h}</h3><p>{d}</p>{b.art && (i === 1 ? <BillFlow inputs={b.inputs} steps={b.bill} /> : i === 2 ? SERVER
                   : <svg className="pg-art" viewBox="0 0 300 210" aria-hidden="true">{ART[i]}</svg>)}</li>)}
           </ul>
@@ -786,6 +826,7 @@ export default function App() {
     if (paid) document.title = `${t.paid.h} \u00b7 ELX Entertainment`;
     else if (demoPage) document.title = `${t.demo.h} \u00b7 ELX Entertainment`;
     else if (policies) document.title = `${t.policies.h} \u00b7 ELX Entertainment`;
+    else if (sol >= 0) document.title = `${t.ticker[sol]} \u00b7 ELX Entertainment`;
     else if (page !== undefined) document.title = `${t.nav[page][1]} \u00b7 ELX Entertainment`;
     if (paid) { const m = document.createElement('meta'); m.name = 'robots'; m.content = 'noindex'; document.head.append(m); }
   }, [lang, t]);
@@ -838,18 +879,55 @@ export default function App() {
             </div>
           </header>
           {t.policies.blocks.map(([h, p]) => <PageBlock key={h} b={{h, p}} t={t} />)}
-        </>) : page === undefined ? (<>
+        </>) : sol >= 0 ? (<div className="menu-page page-sol">
+          <header className="page-top" id="top">
+            <div className="beam" aria-hidden="true" />
+            <Glyphs />
+            {solutions[sol].slug === 'analytics-and-reporting' ? <div className="page-head wrap"><h1 className="sr-only">{t.ticker[sol]}</h1><ChartWall it={IT} label={t.ticker[sol]} /></div> : solutions[sol].slug === 'custom-software' ? <div className="page-head wrap"><CodeHero title={t.ticker[sol]} lead={solutions[sol][lang][0]} logo={LOGO} /></div> : solutions[sol].slug === 'operations-tools' ? <div className="page-head wrap">
+              {/* the home card, at hero size */}
+              <div className="ops-hero">
+                <div className="ops-text">
+                  <Heading level={1} className="h2 page-h">{t.ticker[sol]}</Heading>
+                  <Text type="large" color="secondary" as="p" display="block" className="page-lead">{solutions[sol][lang][0]}</Text>
+                </div>
+                <ul className="ops-rows" aria-hidden="true">{t.bento.ops.rows.map((r, i) => <li key={r}><span>{r}<b>{['78%', '54%', '66%'][i]}</b></span><i><i style={{width: ['78%', '54%', '66%'][i]}} /></i></li>)}</ul>
+                <svg width="0" height="0" aria-hidden="true"><defs>
+                  <linearGradient id="cog-a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#6fb0ff" /><stop offset=".6" stopColor="#2f6fed" /><stop offset="1" stopColor="#14307a" /></linearGradient>
+                  <linearGradient id="cog-b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#2a50a8" /><stop offset="1" stopColor="#111d46" /></linearGradient>
+                </defs></svg>
+                <Cogs className="ops-cogs" viewBox="28 2 211 58" preserveAspectRatio="xMidYMin slice" />
+              </div>
+            </div> : solutions[sol].slug === 'automations' ? <div className="page-head wrap auto-hero">
+              {/* one flow above the title, the others below it */}
+              <SolutionArt slug="automations" it={IT} label={t.ticker[sol]} part="top" />
+              <Heading level={1} className="h2 page-h">{t.ticker[sol]}</Heading>
+              <Text type="large" color="secondary" as="p" display="block" className="page-lead">{solutions[sol][lang][0]}</Text>
+              <SolutionArt slug="automations" it={IT} label={t.ticker[sol]} />
+            </div> : solutions[sol].slug === 'migrations' ? <div className="page-head wrap"><div className="mig-stage"><Heading level={1} className="h2 page-h">{t.ticker[sol]}</Heading><p className="mig-lead">{solutions[sol][lang][0]}</p><SolutionArt slug="migrations" it={IT} label={t.ticker[sol]} part="wide" /><SolutionArt slug="migrations" it={IT} label={t.ticker[sol]} /></div></div> : solutions[sol].slug === 'data-sharing' ? <div className="page-head wrap"><div className="share-stage"><SolutionArt slug="data-sharing" it={IT} label={t.ticker[sol]} /><Heading level={1} className="h2 page-h">{t.ticker[sol]}</Heading></div><p className="share-lead">{solutions[sol][lang][0]}</p></div> : solutions[sol].slug === 'design-systems' ? <div className="page-head wrap"><DesignLab it={IT} title={t.ticker[sol]} lead={solutions[sol][lang][0]} /></div> : solutions[sol].slug === 'websites' ? <div className="page-head wrap"><h1 className="sr-only">{t.ticker[sol]}</h1><SolutionArt slug="websites" it={IT} label={t.ticker[sol]} /></div> : (
+            <div className="page-head wrap sol-hero">
+              <div>
+                <Heading level={1} className="h2 page-h r">{t.ticker[sol]}</Heading>
+                <Text type="large" color="secondary" as="p" display="block" className="page-lead r">{solutions[sol][lang][0]}</Text>
+                {solutions[sol].slug === 'mobile-apps' && <StoreBadges it={IT} />}
+              </div>
+              {solutions[sol].slug === 'customer-experience' ? <CxStack feed={t.bento.feed} className="cx-hero" /> : solutions[sol].slug === 'hosting-and-monitoring' ? <div className="macwin"><div className="macbar" aria-hidden="true"><i /><i /><i /></div><SolutionArt slug="hosting-and-monitoring" it={IT} label={t.ticker[sol]} /></div>: <SolutionArt slug={solutions[sol].slug} it={IT} label={t.ticker[sol]} />}
+            </div>
+            )}
+          </header>
+          <PageBlock b={{h: IT ? 'Cosa ottieni' : 'What you get', items: solutions[sol][lang][1], tags: solutions[sol].tags[lang]}} t={t} />
+          <Quote key={solutions[sol].slug} slug={solutions[sol].slug} it={IT} title={t.ticker[sol]} />
+          {/* the same block How we work shows, not a copy of its text */}
+          {solutions[sol].slug === 'secure-infrastructure' && <PageBlock b={pages[lang][PAGES['/how-we-work']].blocks.find((b) => b.logos)} t={t} />}
+          <PageBlock b={{h: solutions[sol][lang][2], p: solutions[sol][lang][3]}} t={t} />
+        </div>) : page === undefined ? (<>
         <section className="hero" id="top">
           <div className="beam" aria-hidden="true" />
           <Glyphs />
           <Ball />
           <div className="wrap hero-in">
-            <Heading level={1} className="h1 r">{t.h1}</Heading>
+            <Heading level={1} className="h1 r">{t.heroH}</Heading>
             <Text type="large" color="secondary" as="p" display="block" className="lead r">{t.lead}</Text>
-            <div className="cta r">
-              <Button label={t.ctaMain} href={t.contact} variant="primary" size="lg" className="btn-blue" />
-              <Button label={t.ctaHow} href="#what-we-do" variant="ghost" size="lg" />
-            </div>
+            <Search it={IT} titles={t.ticker} />
           </div>
         </section>
 

@@ -12,6 +12,7 @@ const root = new URL('..', import.meta.url).pathname;
 const dist = process.argv[2] || join(root, 'dist');
 const {copy} = await import(pathToFileURL(join(root, 'src/i18n.js')));
 const {pages} = await import(pathToFileURL(join(root, 'src/pages.js')));
+const {solutions} = await import(pathToFileURL(join(root, 'src/solutions.js')));
 const SITE = 'https://elxentertainment.com';
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -40,6 +41,7 @@ const urlOf = (lang, path) => `${SITE}/${lang === 'it' ? 'it/' : ''}${path ? pat
 function routesFor(lang) {
   const t = copy[lang], P = pages[lang], pre = lang === 'it' ? '/it' : '';
   return [
+    ...solutions.map((s, i) => ({path: 'solutions/' + s.slug, name: t.ticker[i], desc: s[lang][0]})),
     {path: '', title: t.title, desc: t.description},
     ...['sectors', 'how-we-work', 'pricing', 'about'].map((path, i) => ({path, name: t.nav[i][1], desc: custom[lang][path] || snippet(P[i].lead)})),
     {path: 'policies', name: t.policies.h, desc: custom[lang].policies},

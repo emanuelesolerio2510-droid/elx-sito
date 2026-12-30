@@ -389,9 +389,6 @@ p{margin:0;max-width:60ch}
   .burger i{display:block;width:14px;height:1.5px;border-radius:2px;background:var(--ink);transition:transform .25s var(--ease)}
   .nav.open .burger i:first-child{transform:translateY(3.25px) rotate(45deg)}
   .nav.open .burger i:last-child{transform:translateY(-3.25px) rotate(-45deg)}
-  .nav.open .nav-links{display:flex;flex-direction:column;gap:0;position:absolute;top:calc(100% + var(--s2));left:0;right:0;padding:var(--s2);border-radius:20px;border:1px solid oklch(100% 0 0 / .1);background:oklch(15% 0.035 262 / .92);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
-  .nav.open .nav-links a{padding:var(--s3) var(--s4);font-size:1rem;border-radius:12px}
-  .nav.open .nav-links a[aria-current="page"]{background:oklch(100% 0 0 / .06)}
   .nav-cta{padding:0 12px}
   /* stages: slider kept, the four steps in a compact 2x2 grid so all fit on one screen */
   .stages{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s2)}
@@ -1422,3 +1419,80 @@ html[lang="it"] .demo-ticks{column-gap:16px}html[lang="it"] .demo-fields .demo-t
 @scope ([data-astryx-theme=neutral]) to ([data-astryx-theme]) {
   :scope, [data-astryx-media=dark], [data-astryx-media=light] { --color-accent-muted: light-dark(#0000000e, #ffffff0c); --color-border-control: light-dark(#d4d4d4, #525252); }
 }
+
+.sol{display:flex}
+.sol>button{display:flex;align-items:center;gap:5px;padding:0;border:0;background:none;cursor:pointer;font:500 .859375rem var(--font-body);letter-spacing:.005em;color:#fff}
+.sol>button svg{width:9px;height:6px;fill:none;stroke:currentColor;stroke-width:1.5}
+.nav-links a{color:#fff}
+.mega p{margin:0 0 var(--s3);font-size:.75rem;color:var(--ink-3)}
+.mega ul{margin:0;padding:0;list-style:none}
+.mega a{display:block;padding:7px 0;white-space:nowrap}
+.mega a:hover{text-decoration:underline;text-underline-offset:4px}
+/* desktop: items fill the bar height (hover line on its lower edge); the open menu extends the bar */
+@media (min-width:761px){
+  .nav-links{align-self:stretch}
+  .nav-links>a,.sol>button{position:relative;display:flex;align-items:center}
+  .nav-links>a::after,.sol>button::after{content:'';position:absolute;left:-12px;right:-12px;bottom:0;height:1px;background:#fff;opacity:0}
+  .nav-links>a:hover::after,.nav-links>a:focus-visible::after,.sol:hover>button::after,.sol>button[aria-expanded="true"]::after,.sol>button:focus-visible::after{opacity:1}
+  .nav .nav-in{position:relative}
+  /* the bar itself extends: bar and panel are one shape, revealed downward, then the columns fade in left to right */
+  .nav::before{content:'';position:fixed;inset:0;z-index:-1;background:rgb(0 0 0 / .5);opacity:0;pointer-events:none;transition:opacity .25s}
+  .nav:has(.sol>[aria-expanded="true"])::before{opacity:1}
+  .nav .nav-in{transition:background-color .2s var(--ease) .25s,border-color .2s var(--ease) .25s,box-shadow .2s var(--ease) .25s}
+  .nav:has(.sol>[aria-expanded="true"]) .nav-in{border-color:oklch(100% 0 0 / .1);background:oklch(15% 0.035 262);box-shadow:none;transition:none}
+  .mega{position:absolute;z-index:-1;top:26px;left:-1px;right:-1px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:26px var(--s2) 0;border:1px solid oklch(100% 0 0 / .1);border-top:0;border-radius:0 0 26px 26px;background:oklch(15% 0.035 262);visibility:hidden;clip-path:inset(0 0 calc(100% - 26px) 0 round 0 0 26px 26px);transition:clip-path .25s var(--ease),visibility 0s .25s}
+  .mega.on{visibility:visible;clip-path:inset(0 0 0 0 round 0 0 26px 26px);transition:clip-path .25s var(--ease)}
+  .mega>div{padding:29px var(--s4) var(--s5);opacity:0;transition:opacity .1s}
+  .mega.on>div{opacity:1;transition:opacity .18s .12s}
+  .mega.on>div:nth-child(2){transition-delay:.17s}
+  .mega.on>div:nth-child(3){transition-delay:.22s}
+  .mega.on>div:nth-child(4){transition-delay:.27s}
+  .mega>div+div{border-left:1px solid oklch(100% 0 0 / .1)}
+  .mega a{white-space:normal}
+}
+@media (prefers-reduced-motion:reduce){.nav::before,.mega,.mega>div{transition:none!important}}
+.nav-foot,.sol-back{display:none}
+/* phone: the open menu fills the screen; Solutions slides to its own list with a Back button in the logo's place */
+@media (max-width:760px){
+  html:has(.nav.open){overflow:hidden}
+  .nav.open{top:0;padding:0}
+  .nav.nav.open .nav-in{height:64px;max-width:none;padding:0 var(--s4);border:0;border-radius:0;box-shadow:none;background:oklch(13% 0.035 262);backdrop-filter:none;-webkit-backdrop-filter:none}
+  .nav.open .nav-end>.langs{display:none}
+  .nav.open .nav-links{display:flex;flex-direction:column;gap:0;position:fixed;inset:64px 0 0;overflow:auto;overscroll-behavior:contain;padding:var(--s4) var(--s4) var(--s9);background:oklch(13% 0.035 262)}
+  .nav.open .nav-links>a,.nav.open .sol>button{flex:none;display:flex;align-items:center;justify-content:space-between;width:100%;min-height:56px;padding:0;border-bottom:1px solid oklch(100% 0 0 / .1);font-size:1.125rem;font-weight:500}
+  .nav.open .nav-links>a[aria-current="page"]{color:var(--accent-ink)}
+  .sol{flex-direction:column}
+  .nav.open .nav-links:has([aria-expanded="true"]){overflow:visible} /* a scrolling parent would clip the full-screen list on iOS */
+  .nav.open .nav-end{position:relative;z-index:2}
+  .nav.open .sol>button svg{width:12px;height:8px;transform:rotate(-90deg)}
+  .mega:not(.on){display:none}
+  .mega{position:fixed;inset:0;z-index:1;overflow:auto;overscroll-behavior:contain;padding:64px var(--s4) var(--s9);background:oklch(13% 0.035 262)}
+  .mega>div{padding:var(--s5) 0 var(--s4)}
+  .mega>div+div{border-top:1px solid oklch(100% 0 0 / .1)}
+  .mega p{margin:0 0 var(--s2);font-size:.875rem}
+  .nav.open .mega a{padding:9px 10px;font-size:1.0625rem}
+  .sol-back{position:fixed;top:0;left:0;z-index:1;display:flex;align-items:center;gap:8px;height:64px;width:100%;padding:0 var(--s4);border:0;background:oklch(13% 0.035 262);color:#fff;font:500 1rem var(--font-body);cursor:pointer}
+  .sol-back svg{width:12px;height:8px;fill:none;stroke:currentColor;stroke-width:1.5;transform:rotate(90deg)}
+  .nav-foot{display:flex;align-items:center;justify-content:space-between;gap:var(--s4);margin-top:var(--s7)}
+  .nav-foot .nav-cta{height:44px;padding:0 20px;font-size:.9375rem}
+  .nav-foot .flag{width:28px;height:28px}
+  .nav-foot .langs{gap:12px}
+}
+/* the item under the pointer stays bright, the others step back */
+@media (hover:hover) and (min-width:761px){
+  .nav-links>a,.sol>button{transition:opacity .2s}
+  .nav-links:has(>a:hover,>.sol:hover)>a:not(:hover),.nav-links:has(>a:hover,>.sol:hover)>.sol:not(:hover)>button{opacity:.62}
+}
+/* list hover: the pointed row lights up across its column, the rest of the list steps back */
+.mega a{margin:0 -10px;padding:6px 10px;border-radius:8px;transition:opacity .15s,background-color .15s}
+.mega a:hover,.mega a:focus-visible{background:oklch(100% 0 0 / .09);text-decoration:none}
+@media (hover:hover){.mega:has(a:hover) a:not(:hover){opacity:.75}}
+/* each item owns its slice of the bar and the slices touch, so the hover line reads as one line in segments */
+@media (min-width:761px){
+  .nav-links{gap:0}
+  .nav-links>a,.sol>button{padding:0 calc(var(--s5) / 2)}
+  .nav-links>a::after,.sol>button::after{left:0;right:0}
+}
+/* solution pages: all text white */
+.menu-page.page-sol,.menu-page.page-sol ~ *{--ink-2:#fff;--ink-3:#fff}
+.menu-page.page-sol :is(h1,h2,h3,p,li),.menu-page.page-sol ~ * :is(h2,p){color:#fff!important}

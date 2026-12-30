@@ -46,10 +46,22 @@ export default function Ball() {
       return xx + S > W; // ghost on screen
     };
 
+    // while the search bar is in use the ball shows inside it: the same frame, copied small
+    const slot = stage.current.closest('.hero')?.querySelector('.search-blob');
+    const copy = () => {
+      const s = c.width * .66, o = (c.width - s) / 2, g = slot.getContext('2d'); // the middle of the frame, where the ball is
+      g.clearRect(0, 0, slot.width, slot.height);
+      g.drawImage(c, o, o, s, s, 0, 0, slot.width, slot.height);
+      slot.dataset.live = '';
+    };
     const stop = () => { removeEventListener('resize', resize); worker?.terminate(); };
     resize(); addEventListener('resize', resize);
     x = mobile ? (W - S) / 2 : W * .66;
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { place(0); draw(4.0, false); return stop; }
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      place(0); draw(4.0, false);
+      const id = setTimeout(() => slot && copy(), 500); // one still frame
+      return () => { clearTimeout(id); stop(); };
+    }
 
     let visible = true, last = 0, n = 0, slow = 0, raf = 0, prev = performance.now();
     const t0 = performance.now();
@@ -62,6 +74,7 @@ export default function Ball() {
       raf = requestAnimationFrame(loop);
       const dt = Math.min((now - prev) / 1000, .1); prev = now;
       if (!visible || document.hidden) return;
+      if (slot?.closest('.search.active')) copy();
       const t = (now - t0) / 1000;
       // slow wander: drifts right on average, speeds up, slows down, sometimes drifts back
       const vx = W * (.006 + .011 * Math.sin(t * .04) + .006 * Math.sin(t * .1 + 2));
