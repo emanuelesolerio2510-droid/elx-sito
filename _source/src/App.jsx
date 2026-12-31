@@ -1,4 +1,5 @@
 import {Fragment, useEffect, useRef, useState} from 'react';
+import AppIcon from './AppIcons.jsx';
 import {Theme} from '@astryxdesign/core/theme';
 import {neutralTheme} from '@astryxdesign/theme-neutral/built';
 import {Button} from '@astryxdesign/core/Button';
@@ -155,7 +156,7 @@ function Solutions({t}) {
       <button type="button" aria-expanded={open} aria-controls="sol-list" onClick={(e) => setOpen(hovers() && e.detail ? true : !open)}>{IT ? 'Soluzioni' : 'Solutions'}<svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" /></svg></button>
       <div id="sol-list" className={open ? 'mega on' : 'mega'}><button type="button" className="sol-back" onClick={() => setOpen(false)}><svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" /></svg>{IT ? 'Indietro' : 'Back'}</button>{SOL.map(([en, it, ids]) => <div key={en}>
         <p>{IT ? it : en}</p>
-        <ul>{ids.map((i) => <li key={i}><a href={pre + '/solutions/' + solutions[i].slug + '/'} aria-current={i === sol ? 'page' : undefined} onClick={() => setOpen(false)}>{t.ticker[i]}</a></li>)}</ul>
+        <ul>{ids.map((i) => <li key={i}><a href={pre + '/solutions/' + solutions[i].slug + '/'} aria-current={i === sol ? 'page' : undefined} onClick={() => setOpen(false)}><AppIcon i={i} tag="-menu" />{t.ticker[i]}</a></li>)}</ul>
       </div>)}</div>
     </div>
   );
@@ -188,167 +189,89 @@ function Nav({lang, t}) {
   );
 }
 
-function Bento({b, cta, href}) {
-  const ref = useRef(null);
-  // phones show the grid scaled down to fit: the scale is the free width over the grid's own fixed width
-  useEffect(() => {
-    const el = ref.current, fit = () => {
-      const p = el.parentElement, k = Math.min(1, (p.clientWidth - 2 * parseFloat(getComputedStyle(p).paddingLeft)) / el.offsetWidth);
-      el.style.setProperty('--bz', k);
-      el.style.setProperty('--bzm', `${-el.offsetHeight * (1 - k)}px`); // scaling does not shrink the box, so pull up what follows
-    };
-    fit(); addEventListener('resize', fit);
-    return () => removeEventListener('resize', fit);
-  }, []);
-  // soap bubbles: the hovered card swells, the others are nudged away; each value rides its own spring
-  useEffect(() => {
-    const el = ref.current, cards = [...el.children];
-    const on = matchMedia('(hover:hover) and (min-width:861px) and (prefers-reduced-motion:no-preference)');
-    // [value, speed, target] for width growth, height growth, x, y (px); the two sizes differ in stiffness, which gives the wobble
-    const st = cards.map(() => [0, 1, 2, 3].map(() => [0, 0, 0])), K = [190, 150, 170, 170];
-    let hot = -1, raf = 0, last = 0;
-    const step = (now) => {
-      const dt = Math.min((now - last) / 1000, 1 / 30); last = now;
-      let moving = false;
-      st.forEach((card, i) => {
-        card.forEach((v, j) => {
-          v[1] += ((v[2] - v[0]) * K[j] - v[1] * 14) * dt; v[0] += v[1] * dt;
-          if (Math.abs(v[2] - v[0]) > .05 || Math.abs(v[1]) > .5) moving = true; else { v[0] = v[2]; v[1] = 0; }
-        });
-        const c = cards[i], [w, h, x, y] = card.map((v) => v[0]);
-        // the full-width bar swells evenly: growing 14px in height would stretch its text
-        const tall = c.offsetWidth > 3 * c.offsetHeight ? c.offsetWidth : c.offsetHeight;
-        c.style.scale = w || h ? `${1 + w / c.offsetWidth} ${1 + h / tall}` : '';
-        c.style.translate = x || y ? `${x}px ${y}px` : '';
-      });
-      raf = moving ? requestAnimationFrame(step) : 0;
-    };
-    const aim = (next) => {
-      if (next === hot) return;
-      hot = next;
-      const a = cards[hot], grow = 14;
-      cards.forEach((c, i) => {
-        let t = [0, 0, 0, 0];
-        c.style.zIndex = i === hot ? 1 : '';
-        if (i === hot) t = [grow, grow, 0, 0];
-        else if (a) {
-          const gx = Math.max(c.offsetLeft - a.offsetLeft - a.offsetWidth, a.offsetLeft - c.offsetLeft - c.offsetWidth);
-          const gy = Math.max(c.offsetTop - a.offsetTop - a.offsetHeight, a.offsetTop - c.offsetTop - c.offsetHeight);
-          const push = grow / 2 / (1 + (Math.max(gx, 0) + Math.max(gy, 0)) / 250);
-          if (gx >= 0) t[2] = c.offsetLeft > a.offsetLeft ? push : -push;
-          if (gy >= 0) t[3] = c.offsetTop > a.offsetTop ? push : -push;
-        }
-        t.forEach((v, j) => { st[i][j][2] = v; });
-      });
-      if (!raf) { last = performance.now(); raf = requestAnimationFrame(step); }
-    };
-    // hit test on the resting layout, so a card sliding under the pointer cannot make it flicker
-    const move = (e) => {
-      if (!on.matches) return aim(-1);
-      const r = el.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
-      aim(cards.findIndex((c) => x >= c.offsetLeft && x <= c.offsetLeft + c.offsetWidth && y >= c.offsetTop && y <= c.offsetTop + c.offsetHeight));
-    };
-    const leave = () => aim(-1);
-    el.addEventListener('pointermove', move); el.addEventListener('pointerleave', leave);
-    return () => { el.removeEventListener('pointermove', move); el.removeEventListener('pointerleave', leave); cancelAnimationFrame(raf); };
-  }, []);
+// one line per SOL group, in its order: [en, it]
+const WHAT = [
+  ['Apps, platforms, software and websites built around the way you work.', 'App, piattaforme, software e siti web costruiti sul modo in cui lavorate.'],
+  ['The daily jobs of running a place: tools, connections, automations and the move off old systems.', 'Il lavoro quotidiano di un locale: strumenti, collegamenti, automazioni e il passaggio dai vecchi sistemi.'],
+  ['Your information in one place, turned into reports, shared on your terms and used to look after guests.', 'Le vostre informazioni in un unico posto: diventano report, si condividono alle vostre condizioni e aiutano a seguire gli ospiti.'],
+  ['Design, security, hosting and support that keep your product working after launch.', 'Design, sicurezza, hosting e assistenza che tengono il prodotto in funzione dopo il lancio.'],
+];
+// desktop dock, icon sizes after frontendfyi/macos-dock-animation-with-css (1.5x, 1.33x, 1.17x).
+// Like the system Dock, icons are scaled and slid with transforms (no re-layout), so they never trail the pointer.
+// The only thing that eases is `open` (0 to 1) on the way in and out; the bar is then one fixed width.
+const paint = (ul) => {
+  const items = [...ul.children].filter((li) => li.offsetWidth), n = items.length, open = ul.open || 0;
+  const rest = n * 80 + 18, width = rest + 102 * open; // 102 = the most the icons ever add
+  ul.style.width = open ? width + 'px' : '';
+  const sizes = items.map((li, k) => 68 + open * Math.max(0, 34 * (1 - Math.abs(ul.at - k) / 3)));
+  const gap = (width - 18 - sizes.reduce((a, b) => a + b + 12, 0)) / (n - 1);
+  let left = -(width - 18) / 2;
+  items.forEach((li, k) => {
+    const x = left + (sizes[k] + 12) / 2 - (k - (n - 1) / 2) * 80;
+    left += sizes[k] + 12 + gap;
+    li.style.transform = open ? `translateX(${x}px)` : '';
+    li.style.setProperty('--sz', sizes[k] + 'px');
+    li.style.setProperty('--k', sizes[k] / 68);
+  });
+};
+const glide = (ul, to) => {
+  ul.to = to;
+  if (ul.frame) return;
+  let last = performance.now();
+  const step = (now) => {
+    const d = (now - last) / 220; // full open or close takes about 220ms
+    last = now;
+    ul.open = ul.to ? Math.min(1, (ul.open || 0) + d) : Math.max(0, ul.open - d);
+    paint(ul);
+    ul.frame = ul.open === ul.to ? 0 : requestAnimationFrame(step);
+  };
+  ul.frame = requestAnimationFrame(step);
+};
+const magnify = (e) => {
+  if (e.pointerType !== 'mouse' || innerWidth < 761) return;
+  const ul = e.currentTarget, n = [...ul.children].filter((li) => li.offsetWidth).length, r = ul.getBoundingClientRect();
+  ul.at = (e.clientX - r.left - 9) / (r.width - 18) * n - .5; // pointer, counted in icons
+  if (ul.open === 1 && ul.to) paint(ul); else glide(ul, 1);
+};
+const unmagnify = (e) => e.currentTarget.open && glide(e.currentTarget, 0);
+// the search icon at the left of each dock: a press puts the hero's search bar on the screen
+const finder = (i, open, press, clear) => <li className="ph" onPointerEnter={clear}><button type="button" aria-label={IT ? 'Cerca' : 'Search'} aria-pressed={open} onClick={press}><AppIcon i={16} tag={'-p' + i} /><span className="os-name">{IT ? 'Cerca' : 'Search'}</span></button></li>;
+// every panel is in the static HTML, so all solution links can be crawled
+// what a dock icon shows on the screen: a screenshot of that solution's hero (scripts/previews.mjs)
+function Peek({j, t}) {
+  const {slug} = solutions[j];
+  return <div className="peek" key={slug} inert>
+    <div className="peek-bar"><i /><i /><i /><span>elxentertainment.com{pre}/solutions/{slug}/</span></div>
+    <img src={`/previews/${IT ? 'it' : 'en'}/${slug}.jpg`} alt={t.ticker[j]} />
+  </div>;
+}
+
+// phone cards: shorter texts so every tab keeps the same height (en, it)
+const SHORT = {'secure-infrastructure': ['Protection that keeps your product up and your data private.', 'Protezione che tiene il prodotto online e i dati privati.'], 'hosting-and-monitoring': ['We host your product and watch it, so problems get fixed.', 'Ospitiamo e controlliamo il prodotto, così i problemi si risolvono.']};
+function What({t}) {
+  const [on, setOn] = useState(0);
+  const [peek, setPeek] = useState(null); // index of the solution under the mouse
+  const [find, setFind] = useState(false); // the search bar is on the screen
+  const press = () => setFind(!find);
+  const see = (j) => { setPeek(j); setFind(false); }; // another icon shuts the search
   return (
-    <div className="bento r" ref={ref}>
-      <article className="card integ">
-        <h3 className="card-t">{b.integ.t}</h3>
-        <div className="flow-d">
-          <ul>{b.integ.nodes.map((n) => <li key={n}>{n}</li>)}</ul>
-          <svg viewBox="0 0 60 120" aria-hidden="true" preserveAspectRatio="none"><path d="M0 15 H30 V60 M0 45 H30 M0 75 H30 M0 105 H30 V60 M30 60 H60" fill="none" stroke="currentColor" strokeWidth="1"/></svg>
-          <span className="out">{b.integ.out}</span>
+    <section className="wrap what" id="what-we-do">
+      <h2 className="sr-only">{t.bento.h}</h2>
+      <div className="what-tabs">{SOL.map(([en, ita], i) => <button key={en} type="button" aria-pressed={on === i} aria-controls={'what-' + i} onClick={() => { setOn(i); setPeek(null); setFind(false); }}><img src="/elx.png" alt="ELX" width="326" height="65" /> <span>{IT ? ita : en}</span></button>)}</div>
+      {SOL.map(([en, , ids], i) => <div key={en} id={'what-' + i} className="what-panel" hidden={on !== i}>
+        <div className="screen">
+        <div className="desk">
+          <canvas className="screen-blob" width="400" height="400" aria-hidden="true" />
+          {on === i && peek !== null ? <Peek j={peek} t={t} /> : !(on === i && find) && <>
+            <p>{WHAT[i][IT ? 1 : 0]}</p>
+            <div className="idle">{ids.map((j) => <a key={j} href={pre + '/solutions/' + solutions[j].slug + '/'}><AppIcon i={j} tag="-idle" /><strong>{t.ticker[j]}</strong>{SHORT[solutions[j].slug] ? <><span className="wide">{solutions[j][IT ? 'it' : 'en'][0]}</span><span className="narrow">{SHORT[solutions[j].slug][IT ? 1 : 0]}</span></> : <span>{solutions[j][IT ? 'it' : 'en'][0]}</span>}</a>)}</div>
+          </>}
+          {on === i && find && <div className="find"><Search it={IT} titles={t.ticker} /></div>}
+          <ul className="dock" onPointerMove={magnify} onPointerLeave={(e) => { unmagnify(e); setPeek(null); }} onBlur={(e) => e.currentTarget.contains(e.relatedTarget) || setPeek(null)}>{finder(i, find, press, () => setPeek(null))}{ids.map((j) => <li key={j} onPointerEnter={(e) => e.pointerType === 'mouse' && see(j)} onFocus={() => see(j)}><a href={pre + '/solutions/' + solutions[j].slug + '/'}><AppIcon i={j} /><span className="os-name">{t.ticker[j]}</span></a></li>)}</ul>
         </div>
-      </article>
-      <article className="card ops">
-        <h3 className="card-t">{b.ops.t}</h3>
-        <ul className="bars">{b.ops.rows.map((r, i) => <li key={r}><span>{r}</span><i style={{'--w': ['78%', '54%', '66%'][i]}} /></li>)}</ul>
-        {/* three large meshed cogs; only their tops show, edge to edge */}
-        <Cogs className="cogs" viewBox="28 2 211 58" preserveAspectRatio="xMidYMin slice" />
-      </article>
-      <article className="card core">
-        <h3 className="card-t">{b.core.t}</h3>
-        <p>{b.core.d}</p>
-        <pre className="snip" aria-hidden="true"><code><b>elx</b>.<i>on</i>(<s>'booking'</s>, <b>guest</b> <u>=&gt;</u> {'{'}{'\n'}  <b>venue</b>.<i>welcome</i>(<b>guest</b>);{'\n'}  <b>elx</b>.<i>notify</i>(<s>'team'</s>);{'\n'}{'}'});</code></pre>
-      </article>
-      <article className="card data">
-        <h3 className="card-t">{b.data.t}</h3>
-        <span className="chart-kpi" aria-hidden="true">+18%</span>
-        <div className="chart" aria-hidden="true">
-          <svg viewBox="0 0 210 90" preserveAspectRatio="none">
-            {[5, 45, 85].map((y) => <line key={y} x1="0" x2="210" y1={y} y2={y} className="grid" />)}
-            <path className="prev" d="M0 74C7.5 74 7.5 70 15 70C30 70 30 64 45 64C60 64 60 68 75 68C90 68 90 54 105 54C120 54 120 62 135 62C150 62 150 42 165 42C180 42 180 52 195 52C202.5 52 202.5 55 210 55"/>
-            <path className="now" d="M0 64C7.5 64 7.5 60 15 60C30 60 30 48 45 48C60 48 60 56 75 56C90 56 90 34 105 34C120 34 120 42 135 42C150 42 150 14 165 14C180 14 180 28 195 28C202.5 28 202.5 31 210 31"/>
-          </svg>
         </div>
-        <ol className="chart-x" aria-hidden="true">{b.data.days.map((d, k) => <li key={k} className={k === 5 ? 'on' : undefined}>{d}</li>)}</ol>
-      </article>
-      <article className="card secure">
-        {/* the lock from the How we work server drawing, on a glass-rimmed shield */}
-        <div className="lock-card">
-        <svg className="pg-art pg-lock" viewBox="4 1 56 70" aria-hidden="true">
-          <defs>
-            <linearGradient id="sh" x1="0" x2=".34" y1="0" y2="1"><stop offset="0" stopColor="#2f5bbd" /><stop offset=".55" stopColor="#3f7ce6" /><stop offset="1" stopColor="#5a9bf0" /></linearGradient>
-            <linearGradient id="sh-rim" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stopColor="#fff" stopOpacity=".75" /><stop offset=".28" stopColor="#fff" stopOpacity=".3" /><stop offset=".55" stopColor="#fff" stopOpacity=".12" /><stop offset=".75" stopColor="#fff" stopOpacity=".28" /><stop offset="1" stopColor="#fff" stopOpacity=".6" /></linearGradient>
-          </defs>
-          <path className="plate" d="M32 3 58 12.5v20.5c0 17-11 29.5-26 35.5C17 62.5 6 50 6 33V12.5Z" />
-          <path className="lock" transform="translate(32 34) scale(1.04) translate(-150 -249)" d="M142 247h16v11h-16zM145 247v-4a5 5 0 0 1 10 0v4" />
-        </svg>
-        </div>
-        <h3 className="card-t">{b.secure.t}</h3>
-      </article>
-      <article className="card db">
-        <h3 className="card-t">{b.db.t}</h3>
-        <div className="db-d">
-          <svg className="dbi" viewBox="0 0 56 64" aria-hidden="true">
-            <defs><linearGradient id="dbg" x1="0" x2="1"><stop offset="0" stopColor="oklch(46% 0.19 262)"/><stop offset=".55" stopColor="oklch(66% 0.16 250)"/><stop offset="1" stopColor="oklch(40% 0.18 262)"/></linearGradient></defs>
-            {[44, 26, 8].map((y) => (
-              <g key={y}>
-                <path d={`M6 ${y}v10c0 4 9.8 7 22 7s22-3 22-7V${y}`} fill="url(#dbg)"/>
-                <ellipse cx="28" cy={y} rx="22" ry="7" fill="oklch(78% 0.11 250)"/>
-                <ellipse cx="28" cy={y} rx="22" ry="7" fill="none" stroke="#fff" strokeOpacity=".5"/>
-                <circle cx="42" cy={y + 11} r="1.6" fill="oklch(90% 0.08 160)"/>
-              </g>
-            ))}
-          </svg>
-          <table className="dbt">
-            <thead><tr><th>{b.db.cols[0]}</th><th>{b.db.cols[1]}</th></tr></thead>
-            <tbody>{b.db.rows.map(([n, c]) => <tr key={n}><td><code>{n}</code></td><td>{c}</td></tr>)}</tbody>
-          </table>
-        </div>
-      </article>
-      <article className="card auto">
-        <div className="core-glow" aria-hidden="true" />
-        <h3 className="card-t">{b.auto.t}</h3>
-        <p className="auto-d">{b.auto.d}</p>
-        <div className="wf" aria-hidden="true">
-          <span className="node on"><i />{b.auto.trigger}</span>
-          <span className="vl" />
-          <span className="node cond">{b.auto.cond}</span>
-          <div className="br"><span className="node">{b.auto.yes}</span><span className="node">{b.auto.no}</span></div>
-          <span className="node">{b.auto.end}</span>
-        </div>
-        <div className="log">
-          <span className="log-t">{b.auto.logT}</span>
-          <ul>{b.auto.log.map(([h, x]) => <li key={h}><time>{h}</time><span>{x}</span></li>)}</ul>
-        </div>
-        <span className="switch" aria-hidden="true"><i /></span>
-      </article>
-      <article className="card feed">
-        <h3 className="card-t">{b.feed.t}</h3>
-        <CxStack feed={b.feed} />
-      </article>
-      <article className="card custom">
-        <span className="plus" aria-hidden="true">+</span>
-        <div className="custom-txt">
-          <h3 className="card-t">{b.custom.t}</h3>
-          <p>{b.custom.d}</p>
-        </div>
-        <a className="nav-cta custom-cta" href={href}>{cta}<span aria-hidden="true">→</span></a>
-      </article>
-    </div>
+      </div>)}
+    </section>
   );
 }
 
@@ -932,7 +855,7 @@ export default function App() {
           </div>
         </section>
 
-        <div className="wrap bento-wrap" id="what-we-do"><h2 className="sr-only">{t.bento.h}</h2><Bento b={t.bento} cta={t.ctaMain} href={t.contact} /></div>
+        <What t={t} />
 
         <section className="sec why">
           <div className="wrap why-in">

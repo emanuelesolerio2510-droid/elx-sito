@@ -1,0 +1,762 @@
+{
+ "/": [
+  "be8134ff14dc1a78",
+  "2026-12-31"
+ ],
+ "/sectors/": [
+  "9ae3ba1c415a6079",
+  "2026-12-30"
+ ],
+ "/how-we-work/": [
+  "1b909a8e4b2c8a98",
+  "2026-12-30"
+ ],
+ "/pricing/": [
+  "af53916861a929cf",
+  "2026-12-30"
+ ],
+ "/about/": [
+  "f8a4e74e40a3a45c",
+  "2026-12-30"
+ ],
+ "/policies/": [
+  "c186bf1f1470e7c7",
+  "2026-12-30"
+ ],
+ "/it/": [
+  "9fb255e6efed856d",
+  "2026-12-31"
+ ],
+ "/it/sectors/": [
+  "21600cc2d2c596dd",
+  "2026-12-30"
+ ],
+ "/it/how-we-work/": [
+  "27a8810509d6593f",
+  "2026-12-30"
+ ],
+ "/it/pricing/": [
+  "794453af3abe39ec",
+  "2026-12-30"
+ ],
+ "/it/about/": [
+  "8b31e191d6aec97e",
+  "2026-12-30"
+ ],
+ "/it/policies/": [
+  "efcf932132fe49fa",
+  "2026-12-30"
+ ],
+ "/free-demo/": [
+  "a201397f309dd6cb",
+  "2026-12-30"
+ ],
+ "/it/free-demo/": [
+  "4f1926197d04d66c",
+  "2026-12-30"
+ ],
+ "/articles/": [
+  "b04b02878437d9ef",
+  "2026-12-30"
+ ],
+ "/it/articles/": [
+  "5f9f34b6a987f601",
+  "2026-12-30"
+ ],
+ "/articles/digital-product-development/": [
+  "6bb8b9d6572c48c1",
+  "2026-12-30"
+ ],
+ "/articles/digital-product-strategy/": [
+  "e6d26d008c7906a2",
+  "2026-12-30"
+ ],
+ "/articles/saas-development/": [
+  "8e0b1940c2a35c6a",
+  "2026-12-30"
+ ],
+ "/articles/saas-sales/": [
+  "2ec7966aed78ff6f",
+  "2026-12-30"
+ ],
+ "/articles/what-is-business-automation/": [
+  "7573a76a990e3ec1",
+  "2026-12-30"
+ ],
+ "/articles/business-process-automation-examples/": [
+  "f8f159c4bc4a79a5",
+  "2026-12-30"
+ ],
+ "/articles/benefits-of-business-process-automation/": [
+  "882f71ea21ad2c9f",
+  "2026-12-30"
+ ],
+ "/articles/how-to-automate-business-processes/": [
+  "b98f222bfad70c7f",
+  "2026-12-30"
+ ],
+ "/articles/workflow-automation-small-business/": [
+  "fd53b42123ef2bca",
+  "2026-12-30"
+ ],
+ "/articles/business-automation-consulting/": [
+  "8f83ec5995943403",
+  "2026-12-30"
+ ],
+ "/articles/business-process-automation-services/": [
+  "0d177da553bfdd0f",
+  "2026-12-30"
+ ],
+ "/articles/intelligent-business-process-automation/": [
+  "10dc48788f0dba78",
+  "2026-12-30"
+ ],
+ "/articles/what-is-a-customer-database/": [
+  "a0f41d0d420f4887",
+  "2026-12-30"
+ ],
+ "/articles/customer-database-software/": [
+  "1e55a0f9c28782bb",
+  "2026-12-30"
+ ],
+ "/articles/custom-database-development/": [
+  "83e860fe7b4deda7",
+  "2026-12-30"
+ ],
+ "/articles/custom-software-for-small-business/": [
+  "9b7663a22a05835b",
+  "2026-12-30"
+ ],
+ "/articles/enterprise-custom-software-development/": [
+  "3919bf154d58eb45",
+  "2026-12-30"
+ ],
+ "/articles/custom-software-development-services/": [
+  "941f6636a3734e30",
+  "2026-12-30"
+ ],
+ "/articles/how-to-choose-custom-software-development/": [
+  "aa287582bf84de7e",
+  "2026-12-30"
+ ],
+ "/articles/custom-software-integration-and-modernization/": [
+  "8a9275701c5e6425",
+  "2026-12-30"
+ ],
+ "/articles/custom-retail-and-ecommerce-software/": [
+  "f4a803a9c7e67792",
+  "2026-12-30"
+ ],
+ "/articles/custom-web-app-development/": [
+  "0abfceaefabaf94c",
+  "2026-12-30"
+ ],
+ "/articles/custom-mobile-app-development/": [
+  "62b60c938c3869c1",
+  "2026-12-30"
+ ],
+ "/articles/custom-business-apps/": [
+  "3300315cac7b1b2a",
+  "2026-12-30"
+ ],
+ "/articles/custom-event-and-fitness-apps/": [
+  "bb261f2ace9dd18d",
+  "2026-12-30"
+ ],
+ "/articles/digital-menu-for-restaurants/": [
+  "0053ce25aa18b701",
+  "2026-12-30"
+ ],
+ "/articles/customer-analytics-software/": [
+  "ddcd123fff967337",
+  "2026-12-30"
+ ],
+ "/articles/custom-software-development-cost/": [
+  "9795d0a098f350d8",
+  "2026-12-30"
+ ],
+ "/articles/custom-software-development-pricing/": [
+  "ba44f34e46e64aaa",
+  "2026-12-30"
+ ],
+ "/articles/venue-management-software/": [
+  "b5f3e307d67d27ea",
+  "2026-12-30"
+ ],
+ "/articles/digital-product-and-venue-tech-consulting/": [
+  "bfa7a05008ef0950",
+  "2026-12-30"
+ ],
+ "/articles/event-booking-software/": [
+  "0d1a8a54e7884450",
+  "2026-12-30"
+ ],
+ "/articles/restaurant-ordering-system/": [
+  "07c6000e96139701",
+  "2026-12-30"
+ ],
+ "/articles/event-website-design/": [
+  "fa7817a5fba8e380",
+  "2026-12-30"
+ ],
+ "/articles/custom-software-development-australia/": [
+  "4f55b14f6ba70094",
+  "2026-12-30"
+ ],
+ "/articles/staff-augmentation-vs-outsourcing/": [
+  "816685d1ca7589b1",
+  "2026-12-30"
+ ],
+ "/articles/fixed-price-vs-time-and-materials/": [
+  "010bf8d3912e0a73",
+  "2026-12-30"
+ ],
+ "/articles/website-vs-web-application/": [
+  "cad4d936878f25a7",
+  "2026-12-30"
+ ],
+ "/articles/native-vs-hybrid-app/": [
+  "7df4e5ce38848a52",
+  "2026-12-30"
+ ],
+ "/articles/react-native-vs-flutter/": [
+  "0a9e0ab45edc222f",
+  "2026-12-30"
+ ],
+ "/articles/in-house-vs-outsourcing/": [
+  "5c329a26ed057520",
+  "2026-12-30"
+ ],
+ "/articles/mvp-vs-mlp/": [
+  "e7ff7c283bc2b4e9",
+  "2026-12-30"
+ ],
+ "/articles/shopify-vs-bigcommerce-vs-magento/": [
+  "3de2151db91abbae",
+  "2026-12-30"
+ ],
+ "/articles/software-development-consulting/": [
+  "949d10fa3e184898",
+  "2026-12-30"
+ ],
+ "/articles/software-outsourcing-services/": [
+  "cb687f1e788427a0",
+  "2026-12-30"
+ ],
+ "/articles/enterprise-ecommerce-platforms/": [
+  "5f3f3573765fecfb",
+  "2026-12-30"
+ ],
+ "/articles/cross-platform-app-development/": [
+  "ebc46f53d84b1ee9",
+  "2026-12-30"
+ ],
+ "/articles/property-management-software-features/": [
+  "36708da7fa7eb957",
+  "2026-12-30"
+ ],
+ "/articles/types-of-crm-systems/": [
+  "b41193570c63e8f8",
+  "2026-12-30"
+ ],
+ "/articles/api-development-company/": [
+  "bb9b5a6cfe3b8f12",
+  "2026-12-30"
+ ],
+ "/articles/software-audit-services/": [
+  "c9e80a853cbf1f37",
+  "2026-12-30"
+ ],
+ "/articles/mvp-app-development-company/": [
+  "a66faca19481b826",
+  "2026-12-30"
+ ],
+ "/articles/gamified-fitness-apps/": [
+  "47f78a6144bc4b09",
+  "2026-12-30"
+ ],
+ "/articles/digital-signage-and-kiosks/": [
+  "62341426cc88cbba",
+  "2026-12-30"
+ ],
+ "/articles/technology-in-the-hospitality-industry/": [
+  "0e944e6bb8240224",
+  "2026-12-30"
+ ],
+ "/articles/custom-software-design/": [
+  "b5d9fd4b7116bb9f",
+  "2026-12-30"
+ ],
+ "/articles/all-in-one-venue-software/": [
+  "c5eb1ee443b019ec",
+  "2026-12-30"
+ ],
+ "/articles/entertainment-scheduling-software/": [
+  "c14995b4cea5a9cd",
+  "2026-12-30"
+ ],
+ "/articles/what-is-elx/": [
+  "cc153298621a38dd",
+  "2026-12-30"
+ ],
+ "/it/articles/sviluppo-software-personalizzato/": [
+  "f1ce6547303fba02",
+  "2026-12-30"
+ ],
+ "/it/articles/software-gestionale-personalizzato/": [
+  "23955bdd5bd8f6fa",
+  "2026-12-30"
+ ],
+ "/it/articles/sviluppo-app-personalizzate/": [
+  "7b5a645b8dc56b0b",
+  "2026-12-30"
+ ],
+ "/it/articles/cos-e-una-web-app/": [
+  "44f513a31f09c930",
+  "2026-12-30"
+ ],
+ "/it/articles/database-per-aziende/": [
+  "8eb8ad8a19deaae9",
+  "2026-12-30"
+ ],
+ "/it/articles/menu-digitale-ristorante/": [
+  "e5120df6fd15744f",
+  "2026-12-30"
+ ],
+ "/it/articles/siti-web-personalizzati/": [
+  "8a795a8e8b80dd1e",
+  "2026-12-30"
+ ],
+ "/it/articles/prodotti-e-servizi-digitali/": [
+  "a50a33e3298d2c53",
+  "2026-12-30"
+ ],
+ "/it/articles/email-marketing-software/": [
+  "a184499c2750e9e8",
+  "2026-12-30"
+ ],
+ "/it/articles/come-creare-un-app/": [
+  "68d6eaa148513aa0",
+  "2026-12-30"
+ ],
+ "/it/articles/software-house-su-misura/": [
+  "91f9948edcb3c51d",
+  "2026-12-30"
+ ],
+ "/it/articles/gestionale-per-ristoranti/": [
+  "6666cc11883c1cbe",
+  "2026-12-30"
+ ],
+ "/it/articles/gestionale-palestre/": [
+  "38be86f108b74f25",
+  "2026-12-30"
+ ],
+ "/it/articles/gestionale-magazzino/": [
+  "9a4fcb2ed7921d01",
+  "2026-12-30"
+ ],
+ "/it/articles/gestionale-erp/": [
+  "92415d34824fea81",
+  "2026-12-30"
+ ],
+ "/it/articles/fidelizzazione-clienti-crm/": [
+  "1210bdefd4431b07",
+  "2026-12-30"
+ ],
+ "/it/articles/sito-vetrina-o-ecommerce/": [
+  "cec1e3df53808e2f",
+  "2026-12-30"
+ ],
+ "/it/articles/demo-software-gestionale/": [
+  "931f43325da00ee6",
+  "2026-12-30"
+ ],
+ "/articles/how-to-create-an-app/": [
+  "8a8b93d3d9599b0e",
+  "2026-12-30"
+ ],
+ "/articles/what-does-a-software-house-do/": [
+  "87bcfff6510cbfa5",
+  "2026-12-30"
+ ],
+ "/articles/restaurant-management-software/": [
+  "b10b35c2a2ea8efb",
+  "2026-12-30"
+ ],
+ "/articles/gym-management-software/": [
+  "662ed5a6af83e958",
+  "2026-12-30"
+ ],
+ "/articles/inventory-management-software/": [
+  "2689c14e4f59c3b6",
+  "2026-12-30"
+ ],
+ "/articles/erp-software-explained/": [
+  "483716876031f1f0",
+  "2026-12-30"
+ ],
+ "/articles/customer-loyalty-and-crm/": [
+  "766be1cb47be2078",
+  "2026-12-30"
+ ],
+ "/articles/showcase-website-or-online-shop/": [
+  "22cafff946bd79cc",
+  "2026-12-30"
+ ],
+ "/articles/management-software-demo/": [
+  "6dcd35a28a539f1b",
+  "2026-12-30"
+ ],
+ "/articles/custom-management-software/": [
+  "b3e5eda8c0340818",
+  "2026-12-30"
+ ],
+ "/articles/custom-websites/": [
+  "96a7024637023eec",
+  "2026-12-30"
+ ],
+ "/articles/email-marketing-software/": [
+  "ddd0873d97cb15a8",
+  "2026-12-30"
+ ],
+ "/it/articles/strategia-prodotto-digitale/": [
+  "638d029d0145e1bb",
+  "2026-12-30"
+ ],
+ "/it/articles/sviluppo-saas/": [
+  "d7a85229efd5a912",
+  "2026-12-30"
+ ],
+ "/it/articles/vendite-saas/": [
+  "159177d7c8fb17ff",
+  "2026-12-30"
+ ],
+ "/it/articles/automazione-aziendale-significato/": [
+  "440f91d78d4bf44f",
+  "2026-12-30"
+ ],
+ "/it/articles/esempi-automazione-processi/": [
+  "c444a07762cb8fda",
+  "2026-12-30"
+ ],
+ "/it/articles/vantaggi-automazione-processi/": [
+  "eb14d9d91abaa71d",
+  "2026-12-30"
+ ],
+ "/it/articles/come-automatizzare-processi/": [
+  "6a37f545acc0c062",
+  "2026-12-30"
+ ],
+ "/it/articles/automazione-piccole-imprese/": [
+  "3a5169d55571a14a",
+  "2026-12-30"
+ ],
+ "/it/articles/consulenza-automazione/": [
+  "e35fed00c20b7c15",
+  "2026-12-30"
+ ],
+ "/it/articles/servizi-automazione-processi/": [
+  "8817280130af5650",
+  "2026-12-30"
+ ],
+ "/it/articles/automazione-intelligente/": [
+  "bfb198213ca7435a",
+  "2026-12-30"
+ ],
+ "/it/articles/cos-e-un-database-clienti/": [
+  "73781805a180063b",
+  "2026-12-30"
+ ],
+ "/it/articles/software-database-clienti/": [
+  "0124b245390f3d6b",
+  "2026-12-30"
+ ],
+ "/it/articles/software-su-misura-piccole-imprese/": [
+  "173d8341f54b36e9",
+  "2026-12-30"
+ ],
+ "/it/articles/software-per-grandi-aziende/": [
+  "fd5a602863775f78",
+  "2026-12-30"
+ ],
+ "/it/articles/scegliere-chi-sviluppa-software/": [
+  "b8c935c25c197f2a",
+  "2026-12-30"
+ ],
+ "/it/articles/integrazione-e-ammodernamento-software/": [
+  "bd09e1b86ae40a9f",
+  "2026-12-30"
+ ],
+ "/it/articles/software-negozi-ed-ecommerce/": [
+  "5768693c739eb89a",
+  "2026-12-30"
+ ],
+ "/it/articles/app-aziendali-su-misura/": [
+  "4125dfcf153e0a7d",
+  "2026-12-30"
+ ],
+ "/it/articles/app-per-eventi-e-palestre/": [
+  "ccbaf07243ebb907",
+  "2026-12-30"
+ ],
+ "/it/articles/software-analisi-clienti/": [
+  "e4a7a8221aed2566",
+  "2026-12-30"
+ ],
+ "/it/articles/costo-sviluppo-software/": [
+  "77392abca5fdac53",
+  "2026-12-30"
+ ],
+ "/it/articles/prezzi-sviluppo-software/": [
+  "d45625f344575ad6",
+  "2026-12-30"
+ ],
+ "/it/articles/gestionale-per-locali-eventi/": [
+  "c105e46f14a39f73",
+  "2026-12-30"
+ ],
+ "/it/articles/consulenza-tecnologica-locali/": [
+  "45f1b590a5ab7716",
+  "2026-12-30"
+ ],
+ "/it/articles/software-prenotazione-eventi/": [
+  "6400d6205f488a51",
+  "2026-12-30"
+ ],
+ "/it/articles/sistema-ordini-ristorante/": [
+  "0e783752eb4e5b15",
+  "2026-12-30"
+ ],
+ "/it/articles/sito-web-per-eventi/": [
+  "54bd2cfea5c7e8db",
+  "2026-12-30"
+ ],
+ "/it/articles/sviluppo-software-su-misura-australia/": [
+  "e41f88e67966f8f4",
+  "2026-12-30"
+ ],
+ "/it/articles/staff-augmentation-o-outsourcing/": [
+  "0ba582c75ccb9fd9",
+  "2026-12-30"
+ ],
+ "/it/articles/prezzo-fisso-o-a-consumo/": [
+  "26e362b720a0d9d1",
+  "2026-12-30"
+ ],
+ "/it/articles/sito-web-o-applicazione-web/": [
+  "7c6704b4cbbcfd6d",
+  "2026-12-30"
+ ],
+ "/it/articles/app-nativa-o-ibrida/": [
+  "752e6b9ec3eca6ca",
+  "2026-12-30"
+ ],
+ "/it/articles/react-native-o-flutter/": [
+  "e9de24f23892e87b",
+  "2026-12-30"
+ ],
+ "/it/articles/team-interno-o-outsourcing/": [
+  "c716bb4c6ffc727f",
+  "2026-12-30"
+ ],
+ "/it/articles/mvp-o-mlp/": [
+  "decfa882d2fd4ccd",
+  "2026-12-30"
+ ],
+ "/it/articles/shopify-bigcommerce-magento/": [
+  "909c181cc71280ef",
+  "2026-12-30"
+ ],
+ "/it/articles/consulenza-sviluppo-software/": [
+  "926d3c901a541576",
+  "2026-12-30"
+ ],
+ "/it/articles/servizi-outsourcing-software/": [
+  "1fb4a895985394f4",
+  "2026-12-30"
+ ],
+ "/it/articles/piattaforme-ecommerce-enterprise/": [
+  "3eddee603dd6584c",
+  "2026-12-30"
+ ],
+ "/it/articles/sviluppo-app-multipiattaforma/": [
+  "7db932f60044196b",
+  "2026-12-30"
+ ],
+ "/it/articles/funzioni-software-gestione-immobili/": [
+  "17196dec84aac830",
+  "2026-12-30"
+ ],
+ "/it/articles/tipi-di-crm/": [
+  "1dbb16b74fbdadbd",
+  "2026-12-30"
+ ],
+ "/it/articles/sviluppo-api-e-integrazioni/": [
+  "aacefa79f2236285",
+  "2026-12-30"
+ ],
+ "/it/articles/audit-del-software/": [
+  "2cbf66a7672d5f9d",
+  "2026-12-30"
+ ],
+ "/it/articles/sviluppo-mvp/": [
+  "8f8e0e7304ee83b1",
+  "2026-12-30"
+ ],
+ "/it/articles/app-fitness-gamificate/": [
+  "0f0a70dbb6c7045d",
+  "2026-12-30"
+ ],
+ "/it/articles/digital-signage-e-totem/": [
+  "4610379f43b4aef6",
+  "2026-12-30"
+ ],
+ "/it/articles/tecnologia-nell-ospitalita/": [
+  "51798927c69a6543",
+  "2026-12-30"
+ ],
+ "/it/articles/progettazione-software-su-misura/": [
+  "990978f5d4643ba1",
+  "2026-12-30"
+ ],
+ "/it/articles/software-tutto-in-uno-per-locali/": [
+  "57873848c5506f50",
+  "2026-12-30"
+ ],
+ "/it/articles/software-pianificazione-intrattenimento/": [
+  "f98a97fb7379915c",
+  "2026-12-30"
+ ],
+ "/it/articles/cos-e-elx/": [
+  "b55beda84dca51d4",
+  "2026-12-30"
+ ],
+ "/solutions/mobile-apps/": [
+  "b2422dd3055f95f2",
+  "2026-12-30"
+ ],
+ "/solutions/web-platforms/": [
+  "c46805acd73cf1ac",
+  "2026-12-30"
+ ],
+ "/solutions/custom-software/": [
+  "4b347254df83bfb8",
+  "2026-12-30"
+ ],
+ "/solutions/websites/": [
+  "00ba3611af3ea0e0",
+  "2026-12-30"
+ ],
+ "/solutions/operations-tools/": [
+  "90534d1d4b492922",
+  "2026-12-30"
+ ],
+ "/solutions/integrations-and-apis/": [
+  "d069661f302007f2",
+  "2026-12-30"
+ ],
+ "/solutions/analytics-and-reporting/": [
+  "c235bb53b86a0ef6",
+  "2026-12-30"
+ ],
+ "/solutions/customer-experience/": [
+  "e188a2b027c70a20",
+  "2026-12-30"
+ ],
+ "/solutions/automations/": [
+  "c7a448ee893960e7",
+  "2026-12-30"
+ ],
+ "/solutions/secure-infrastructure/": [
+  "3c935e40c3360388",
+  "2026-12-30"
+ ],
+ "/solutions/design-systems/": [
+  "62457f72a7a2dcbc",
+  "2026-12-30"
+ ],
+ "/solutions/support-and-maintenance/": [
+  "b19c9eea8b103a88",
+  "2026-12-30"
+ ],
+ "/solutions/databases/": [
+  "0ab6c94eb2310eed",
+  "2026-12-30"
+ ],
+ "/solutions/data-sharing/": [
+  "12da82a55c464b29",
+  "2026-12-30"
+ ],
+ "/solutions/hosting-and-monitoring/": [
+  "82fd6ae767c5c897",
+  "2026-12-30"
+ ],
+ "/solutions/migrations/": [
+  "217eee41696b60c9",
+  "2026-12-30"
+ ],
+ "/it/solutions/mobile-apps/": [
+  "0bcab20e48f6a775",
+  "2026-12-30"
+ ],
+ "/it/solutions/web-platforms/": [
+  "e50d529a1b6600d5",
+  "2026-12-30"
+ ],
+ "/it/solutions/custom-software/": [
+  "a282ca794f477dca",
+  "2026-12-30"
+ ],
+ "/it/solutions/websites/": [
+  "0e90399d67cf60f9",
+  "2026-12-30"
+ ],
+ "/it/solutions/operations-tools/": [
+  "498503b1f971ce5a",
+  "2026-12-30"
+ ],
+ "/it/solutions/integrations-and-apis/": [
+  "d92b60ff6acf0fea",
+  "2026-12-30"
+ ],
+ "/it/solutions/analytics-and-reporting/": [
+  "8ffa844da420c995",
+  "2026-12-30"
+ ],
+ "/it/solutions/customer-experience/": [
+  "10a86c7626cf8eef",
+  "2026-12-30"
+ ],
+ "/it/solutions/automations/": [
+  "9fe636d2f700e5dc",
+  "2026-12-30"
+ ],
+ "/it/solutions/secure-infrastructure/": [
+  "b97f0a01df768d95",
+  "2026-12-30"
+ ],
+ "/it/solutions/design-systems/": [
+  "8d7936fbe46ccc0e",
+  "2026-12-30"
+ ],
+ "/it/solutions/support-and-maintenance/": [
+  "b10a338a8ba21776",
+  "2026-12-30"
+ ],
+ "/it/solutions/databases/": [
+  "d0818046f3dfb8e0",
+  "2026-12-30"
+ ],
+ "/it/solutions/data-sharing/": [
+  "3096994f4ad5622f",
+  "2026-12-30"
+ ],
+ "/it/solutions/hosting-and-monitoring/": [
+  "4677aaf0bc70d432",
+  "2026-12-30"
+ ],
+ "/it/solutions/migrations/": [
+  "de4432c641c141f4",
+  "2026-12-30"
+ ]
+}

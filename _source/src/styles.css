@@ -77,6 +77,50 @@ p{margin:0;max-width:60ch}
 .ball canvas{width:100%;height:100%;display:block}
 .ball-fallback{position:absolute;right:12%;top:50%;width:min(34vw,400px);aspect-ratio:1;margin-top:calc(min(34vw,400px) / -2);border-radius:50%;
   background:radial-gradient(circle at 34% 28%,oklch(92% 0.04 250 / .9) 0 3%,oklch(70% 0.12 250 / .55) 9%,oklch(40% 0.15 260 / .55) 38%,oklch(18% 0.08 262 / .95) 72%)}
+/* what we do: four tabs over a panel of solution links */
+.what{position:relative;z-index:3;margin-top:var(--s9)}
+.what-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,209px));justify-content:center;gap:14px}
+.what-tabs button{min-height:46px;border-radius:12px;border:1px solid oklch(100% 0 0 / .14);background:oklch(14% .04 262 / .7);color:#fff;font:600 1rem/1 inherit;font-family:inherit;cursor:pointer;transition:background-color .2s,border-color .2s}
+.what-tabs button{display:flex;align-items:center;justify-content:center;gap:7px}
+.what-tabs img{width:auto;height:12px}
+.what-tabs button span{font-family:var(--font-display);font-size:1.21rem;font-weight:600;color:var(--accent-ink)}
+.what-tabs button:hover{border-color:oklch(100% 0 0 / .34)}
+.what-tabs button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent)}
+.what-tabs button[aria-pressed="true"] span{color:#fff}
+.what-panel{margin-top:var(--s4);padding:var(--s5);border-radius:28px;border:1px solid rgb(255 255 255 / .1);background:radial-gradient(60% 70% at 100% 100%,oklch(42% .18 264 / .6),transparent 70%),radial-gradient(60% 70% at 0 0,oklch(64% .18 250 / .45),transparent 70%),oklch(22% .05 262)}
+.screen{border:8px solid #04060c;border-radius:20px;overflow:hidden;box-shadow:0 0 0 1px rgb(255 255 255 / .16),0 30px 70px rgb(0 0 0 / .55)}
+.desk{display:flex;flex-direction:column;align-items:center;gap:var(--s6);height:600px;box-sizing:border-box;padding:var(--s6) var(--s4) var(--s4);background:radial-gradient(120% 70% at 20% 110%,oklch(37% .17 264 / .8),transparent 60%),radial-gradient(110% 80% at 85% 105%,oklch(60% .17 235 / .8),transparent 62%),radial-gradient(80% 60% at 70% 0,oklch(36% .12 262 / .8),transparent 70%),oklch(16% .055 265)}
+.desk{position:relative}.desk>p,.desk>.dock{position:relative}
+.screen-blob{position:absolute;left:0;top:0;pointer-events:none;opacity:0;scale:.3;filter:brightness(.15) blur(8px);transition:opacity .9s ease,scale .9s ease,filter .9s ease}
+/* in and out as the hero blob does around the search bar (search.css) */
+.screen-blob[data-on]{opacity:1;scale:1;filter:none;transition:opacity 1.8s ease-out .2s,scale 1.8s cubic-bezier(.16,1,.3,1) .2s,filter 1.8s ease-out .2s}
+/* dock preview: the solution page's hero above the dock */
+.desk>.peek{position:relative;flex:1;min-height:0;width:84%;display:flex;flex-direction:column;overflow:hidden;pointer-events:none;border:1px solid rgb(255 255 255 / .12);border-radius:14px;background:#0a0d16;box-shadow:0 30px 70px rgb(0 0 0 / .5);animation:in .25s}
+/* the window bar of the web platforms drawing: three circles and the address */
+.peek-bar{flex:none;position:relative;display:flex;align-items:center;gap:8px;height:34px;padding:0 14px;background:#1b1f2c}
+.peek-bar i{width:11px;height:11px;border-radius:50%;background:#ff5f57}.peek-bar i:nth-child(2){background:#febc2e}.peek-bar i:nth-child(3){background:#28c840}
+.peek-bar span{position:absolute;left:50%;transform:translateX(-50%);min-width:240px;padding:3px 14px;border-radius:6px;background:#0f121c;color:#a9b4cc;font-size:.6875rem;line-height:1.3;text-align:center;white-space:nowrap}
+.peek img{flex:1;min-height:0;width:100%;object-fit:cover;object-position:top}
+.desk>.find{position:relative;z-index:2;width:100%;margin:auto}.desk>.find .search{margin-top:0;opacity:1}
+.dock li>button{position:relative;color:#fff;display:flex;flex-direction:column;align-items:center;gap:6px;padding:0;border:0;background:none;cursor:pointer}
+/* as in the hero: the blob goes into the bar while it is in use */
+.desk:has(.search.active) .screen-blob[data-on]{opacity:0;scale:.3;filter:brightness(.15) blur(8px);transition:opacity .9s ease,scale .9s ease,filter .9s ease}
+.desk p{margin:auto;max-width:28ch;color:#fff;text-align:center;font-family:var(--font-display);font-size:2rem;font-weight:300;line-height:1.25}
+.dock{list-style:none;margin:0;display:flex;gap:var(--s4);padding:12px 14px 14px;border-radius:26px;border:1px solid rgb(255 255 255 / .22);background:rgb(255 255 255 / .14);backdrop-filter:blur(24px) saturate(1.6);-webkit-backdrop-filter:blur(24px) saturate(1.6);box-shadow:inset 0 1px 0 rgb(255 255 255 / .2),0 18px 40px rgb(0 0 0 / .4)}
+.dock a{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;color:#fff;text-align:center;text-decoration:none}
+.os-icon{width:68px;height:68px;border-radius:24%;box-shadow:0 7px 14px rgb(0 0 0 / .4);transition:transform .18s var(--ease)}
+.dock a:focus-visible .os-icon{transform:translateY(-10px) scale(1.14)}
+.dock .os-name{font-size:.75rem;line-height:1.3;text-shadow:0 1px 3px rgb(0 0 0 / .8)}
+/* like a Mac dock: with a pointer the name appears above the icon */
+/* the bar keeps its height while the icons grow up out of it */
+@media (min-width:1000px){.dock .ph{display:block}}
+@media (hover:hover) and (min-width:761px){
+.dock{box-sizing:border-box;height:96px;align-items:flex-end;justify-content:center;gap:0;padding-left:8px;padding-right:8px}.dock li{padding:0 6px}
+.dock .os-icon{transform-origin:50% 100%;transform:scale(var(--k,1));transition:none}
+}
+@media (hover:hover) and (min-width:761px){.dock .os-name{position:absolute;bottom:calc(var(--sz,68px) + 14px);left:50%;transform:translateX(-50%);white-space:nowrap;padding:5px 10px;border-radius:8px;background:rgb(20 24 38 / .95);border:1px solid rgb(255 255 255 / .18);opacity:0;pointer-events:none;transition:opacity .15s}.dock a:hover .os-name,.dock a:focus-visible .os-name,.dock li>button:hover .os-name,.dock li>button:focus-visible .os-name{opacity:1}}
+@media (max-width:760px){.what{margin-top:calc(var(--s9) - var(--s3))}.what-tabs{grid-template-columns:repeat(2,minmax(0,165px));justify-content:center;gap:9px}.what-tabs button{gap:5px;padding:0 4px}.what-tabs img{height:10px}.what-tabs button span{font-size:1.03rem}.what-panel{padding:var(--s2);border-radius:20px}.screen{border-width:5px;border-radius:15px}.desk{height:420px;padding:var(--s5) var(--s2) var(--s2)}.desk p{font-size:1.25rem}.dock{width:100%;box-sizing:border-box;gap:2px;padding:var(--s2);border-radius:20px}.dock li{flex:1;min-width:0}.dock .os-icon{width:50px;height:50px}.dock .os-name{min-height:2.6em;font-size:.6875rem}}
+
 /* bento of product vignettes */
 /* heading for screen readers only, so the card h3s do not follow the h1 directly */
 .sr-only{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
@@ -325,7 +369,7 @@ p{margin:0;max-width:60ch}
 .term pre{container-type:inline-size}
 .term pre span.art{white-space:pre;font-size:min(22px,calc(100cqw / 13));line-height:1.15;color:var(--accent);font-weight:700;margin:var(--s3) 0}
 .term b{display:inline-block;width:8px;height:15px;vertical-align:text-bottom;background:#d1d1d6}
-/* desktop: the terminal is the right half of the content, 500px tall (the proportion of aikido.dev's side panel) */
+/* desktop: the terminal is the right half of the content, 500px tall (the proportion of a tall side panel) */
 @media (min-width:861px){
   .pg-split{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
   .pg-split .term{align-self:stretch;max-width:none;min-height:500px}
@@ -340,11 +384,11 @@ p{margin:0;max-width:60ch}
   .pg-split .term pre span.art{font-size:min(16px,1.15em);margin:var(--s2) 0}
 }
 @media (max-width:860px){.pg-split{grid-template-columns:minmax(0,1fr)}}
-/* tagged cards, aikido.dev layout, sober: same navy and one blue on the first three, the last filled with the button blue */
+/* tagged cards, side-pane layout, sober: same navy and one blue on the first three, the last filled with the button blue */
 .menu-page .pg-grid.pg-tags li{display:flex;flex-direction:column;align-items:flex-start;min-height:340px;padding:24px;border-radius:14px;border:0;background:var(--card)}
 .menu-page .pg-tags .tag{display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:6px;background:oklch(99% .005 262 / .07);color:var(--ink);font-size:15px;line-height:1.2}
 .menu-page .pg-tags .tag::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--accent-ink)}
-/* fourth card: fine grain over a diagonal sheen, like aikido.dev's last tile */
+/* fourth card: fine grain over a diagonal sheen, on the last tile */
 .menu-page.menu-page .pg-drop details[open],.menu-page .pg-grid.pg-tags li:last-child{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E"),linear-gradient(160deg,oklch(48% .18 262) 30%,var(--accent) 65%,oklch(72% .15 250));background-blend-mode:overlay,normal}
 .menu-page.menu-page .pg-grid.pg-tags li:last-child p{color:#fff}
 .menu-page .pg-grid.pg-tags li:last-child .tag{background:oklch(99% .005 262 / .18)}
@@ -1493,3 +1537,21 @@ html[lang="it"] .demo-ticks{column-gap:16px}html[lang="it"] .demo-fields .demo-t
 /* solution pages: all text white */
 .menu-page.page-sol,.menu-page.page-sol ~ *{--ink-2:#fff;--ink-3:#fff}
 .menu-page.page-sol :is(h1,h2,h3,p,li),.menu-page.page-sol ~ * :is(h2,p){color:#fff!important}
+.mega li a{display:flex;align-items:center;gap:8px}.mega li a .os-icon{flex:none;width:20px;height:20px}
+.desk>.idle{display:none}
+@media (min-width:1000px){.desk>.idle{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:14px;width:84%;margin:auto;animation:in .25s}
+.idle a{display:grid;grid-template-columns:44px 1fr;gap:4px 14px;align-content:start;padding:18px;border:1px solid rgb(255 255 255 / .12);border-radius:14px;background:rgb(10 13 22 / .55);color:#fff;text-align:left;text-decoration:none;transition:border-color .2s,background .2s}
+.idle a:hover,.idle a:focus-visible{border-color:rgb(255 255 255 / .32);background:rgb(20 26 44 / .72)}
+.idle .os-icon{grid-row:span 2;width:44px;height:44px}
+.idle strong{font-weight:500;font-size:17px}
+.idle span{font-size:14px;line-height:1.45;opacity:.68}}
+@media (max-width:760px){.what-tabs{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.what-tabs button{flex-direction:column;gap:5px;min-height:52px;padding:0 2px}.what-tabs img{height:9px}.what-tabs button span{font-size:.8rem}}
+@media (max-width:760px){.what-panel.what-panel{padding:3px}.screen.screen{border-width:3px}.desk.desk{padding-inline:4px}.dock li .os-name{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;padding:0;border:0}}
+@media (max-width:760px){.dock.dock{height:auto;width:auto;max-width:100%;align-self:center;justify-content:center;align-items:center;gap:10px;padding:10px 12px;border-radius:22px}.dock.dock li{flex:0 1 54px;min-width:0;padding:0;display:block}.dock.dock li>a,.dock.dock li>button{display:block;width:100%;line-height:0}.dock.dock .os-icon{display:block;width:100%;height:auto;aspect-ratio:1}}
+@media (max-width:999px){.desk.desk{height:auto;min-height:420px;gap:var(--s4)}.desk.desk>p{margin:0 auto}.desk>.idle{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;margin:auto 0;animation:in .25s}
+.idle a{display:flex;flex-direction:column;gap:6px;padding:12px;border:1px solid rgb(255 255 255 / .12);border-radius:14px;background:rgb(10 13 22 / .55);color:#fff;text-align:left;text-decoration:none}
+.idle .os-icon{width:32px;height:32px}.idle strong{font-weight:500;font-size:14px;line-height:1.25}.idle span{font-size:12px;line-height:1.4;opacity:.68}}
+.idle .narrow{display:none}@media (max-width:760px){.idle .wide{display:none}.idle .narrow{display:inline}}
+/* phone and tablet: the four panels share one cell, so the screen takes the tallest one's height on every tab */
+@media (max-width:999px){.what{display:grid;grid-template-columns:minmax(0,1fr)}.what>.what-tabs{grid-row:1}.what>.what-panel{grid-area:2/1;display:flex;flex-direction:column}.what>.what-panel[hidden]{display:flex;visibility:hidden}.what-panel>.screen{flex:1;display:flex;flex-direction:column}.screen>.desk.desk{flex:1}}
+@media (max-width:760px){.desk.desk{padding-inline:8px}.idle a{padding-right:4px}}

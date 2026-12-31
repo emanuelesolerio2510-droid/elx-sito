@@ -48,16 +48,32 @@ export default function Ball() {
 
     // while the search bar is in use the ball shows inside it: the same frame, copied small
     const slot = stage.current.closest('.hero')?.querySelector('.search-blob');
-    const copy = () => {
-      const s = c.width * .66, o = (c.width - s) / 2, g = slot.getContext('2d'); // the middle of the frame, where the ball is
-      g.clearRect(0, 0, slot.width, slot.height);
-      g.drawImage(c, o, o, s, s, 0, 0, slot.width, slot.height);
-      slot.dataset.live = '';
+    const copy = (to = slot) => {
+      const s = c.width * .66, o = (c.width - s) / 2, g = to.getContext('2d'); // the middle of the frame, where the ball is
+      g.clearRect(0, 0, to.width, to.height);
+      g.drawImage(c, o, o, s, s, 0, 0, to.width, to.height);
+      to.dataset.live = '';
     };
-    const stop = () => { removeEventListener('resize', resize); worker?.terminate(); };
+    // a second blob on the "what we do" screens: the pointer only says where it drifts to (not over the dock)
+    let blob = null, over = false, until = 0, mx = 0, my = 0, bx = null, by = 0;
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const follow = (e) => {
+      const desk = e.type === 'pointermove' && e.pointerType === 'mouse' && !e.target.closest('.dock') && e.target.closest('.desk');
+      over = !!desk;
+      if (!over) return blob?.removeAttribute('data-on');
+      const next = desk.querySelector('.screen-blob'), r = desk.getBoundingClientRect();
+      if (next !== blob) { blob?.removeAttribute('data-on'); blob = next; bx = null; }
+      mx = e.clientX - r.left; my = e.clientY - r.top;
+      // the hero blob scaled by screen width / hero width; .66 is the part of the frame that copy() keeps
+      const d = S * .66 * r.width / W;
+      blob.style.width = blob.style.height = `${d}px`; blob.style.margin = `${-d / 2}px 0 0 ${-d / 2}px`;
+    };
+    const leave = (e) => { if (!e.relatedTarget) follow(e); }; // mouse left the window
+    if (!still) { addEventListener('pointermove', follow); addEventListener('pointerout', leave); }
+    const stop = () => { removeEventListener('resize', resize); removeEventListener('pointermove', follow); removeEventListener('pointerout', leave); worker?.terminate(); };
     resize(); addEventListener('resize', resize);
     x = mobile ? (W - S) / 2 : W * .66;
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    if (still) {
       place(0); draw(4.0, false);
       const id = setTimeout(() => slot && copy(), 500); // one still frame
       return () => { clearTimeout(id); stop(); };
@@ -73,9 +89,23 @@ export default function Ball() {
     const loop = (now) => {
       raf = requestAnimationFrame(loop);
       const dt = Math.min((now - prev) / 1000, .1); prev = now;
-      if (!visible || document.hidden) return;
+      const mini = document.querySelector('.desk .search.active .search-blob'); // the screen's search bar
+      if (over || mini) until = now + 1000; // keep drawing while the screen blob animates out
+      if ((!visible && now >= until) || document.hidden) return;
       if (slot?.closest('.search.active')) copy();
+      if (mini) copy(mini);
       const t = (now - t0) / 1000;
+      if (blob && now < until) {
+        // the hero's own wander, trailing the pointer
+        const wave = (p) => Math.sin(t * .07 + p) + .55 * Math.sin(t * .15 + 1.3 + p) + .3 * Math.sin(t * .27 + 4 + p);
+        const tx = mx + 120 * wave(2), ty = my + 70 * wave(0), k = 1 - Math.exp(-dt);
+        if (bx === null) [bx, by] = [tx, ty];
+        bx += (tx - bx) * k; by += (ty - by) * k;
+        blob.style.translate = `${bx}px ${by}px`;
+        // only once the hero's blob has scrolled away
+        blob.toggleAttribute('data-on', over && main.current.getBoundingClientRect().bottom < S * .17);
+        copy(blob);
+      }
       // slow wander: drifts right on average, speeds up, slows down, sometimes drifts back
       const vx = W * (.006 + .011 * Math.sin(t * .04) + .006 * Math.sin(t * .1 + 2));
       x += vx * dt;
