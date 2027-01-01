@@ -198,7 +198,7 @@ export default function Quote({slug, it, title}) {
         <ul>{shares.map((s, i) => <li key={s.name}><i style={{background: COLORS[i % COLORS.length]}} />{s.name} <b>{upTo(i + 1) - upTo(i)}%</b></li>)}</ul>
         {todo.length > 0 && <div className="quote-todo">{todo.map(([h, list]) => <section key={h}><h3>{h}</h3><ul>{list.map((x) => <li key={x}>{x}</li>)}</ul></section>)}</div>}
         {fit && <p className="quote-fit" role="status">{fit}</p>}
-        <div className="quote-who">{field('name', L('Your name', 'Il tuo nome'), 'text', 'name')}{field('phone', L('Phone (optional)', 'Telefono (facoltativo)'), 'tel', 'tel')}{field('email', 'Email', 'email', 'email')}</div>
+        <div className="quote-who">{field('name', L('Your name', 'Il tuo nome'), 'text', 'name')}{field('phone', L('Phone (optional)', 'Telefono (facoltativo)'), 'tel', 'tel')}{field('email', 'Email', 'email', 'email')}<p className="quote-privacy">{L('How we use your details: ', 'Come usiamo i tuoi dati: ')}<a href={(it ? '/it' : '') + '/policies/'} target="_blank" rel="noreferrer">{L('privacy notice', 'informativa privacy')}</a></p></div>
         </div>
         <div className="quote-nav">
           <button type="button" className="quote-back" onClick={() => go(questions.length)}>{L('Back', 'Indietro')}</button>
@@ -206,7 +206,6 @@ export default function Quote({slug, it, title}) {
           <button type="button" className="quote-send go" onClick={send} disabled={!ready || sent === 'sending' || sent === 'sent'}>
             {sent === 'sending' ? L('Sending…', 'Invio in corso…') : sent === 'sent' ? L('Sent!', 'Inviata!') : <>{L('Request your custom quote', 'Richiedi il tuo preventivo')}<span aria-hidden="true">→</span></>}</button>
           <p className="quote-status" role="status">{sent === 'sent' ? L('Request sent. We will reply by email.', 'Richiesta inviata. Ti risponderemo via email.') : sent === 'failed' ? L(`Sending failed. Write to us at ${MAIL}.`, `Invio non riuscito. Scrivici a ${MAIL}.`) : ''}</p>
-          <p className="quote-privacy">{L('How we use your details: ', 'Come usiamo i tuoi dati: ')}<a href={(it ? '/it' : '') + '/policies/'} target="_blank" rel="noreferrer">{L('privacy notice', 'informativa privacy')}</a></p>
         </div>
       </div></div>
     </section>
