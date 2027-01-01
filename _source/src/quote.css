@@ -75,7 +75,7 @@
 .quote-link .quote-extra{margin-top:0}
 .quote-choice input{position:absolute;opacity:0;pointer-events:none}
 .quote-nav{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding-top:24px;border-top:1px solid rgb(255 255 255 / .08)}
-.quote-nav>:last-child{margin-left:auto}
+.quote-nav>:last-child,.quote-nav>.go{margin-left:auto}
 .quote-back{padding:12px 22px;border:1px solid rgb(255 255 255 / .14);border-radius:999px;background:none;color:#fff;font:inherit;cursor:pointer;transition:background-color .2s}
 .quote-back:hover{background:rgb(255 255 255 / .08)}
 .quote-send{padding:13px 30px;border:0;border-radius:999px;background:#2f6fed;color:#fff;font:inherit;font-weight:600;text-decoration:none;cursor:pointer;box-shadow:inset 0 1px 0 rgb(255 255 255 / .2);transition:background-color .2s}
@@ -145,3 +145,5 @@ button.quote-send.go:hover:not(:disabled) span{margin-left:9px}
 .quote-box .quote-side>.quote-fit{margin:0;font-weight:600;text-wrap:balance}
 .quote-who label:has(input[type=email]){grid-column:1/-1}
 .quote-status{flex-basis:100%;margin:0;text-align:center;font-size:14px}.quote-status:empty{display:none}
+.quote-privacy{flex-basis:100%;margin:0;text-align:center;font-size:13px;color:rgb(255 255 255 / .7)}.quote-privacy a{color:inherit;text-decoration:underline}
+.quote-who input:-webkit-autofill{-webkit-text-fill-color:#fff;caret-color:#fff;transition:background-color 0s 600000s}

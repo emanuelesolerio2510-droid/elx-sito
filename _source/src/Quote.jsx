@@ -206,6 +206,7 @@ export default function Quote({slug, it, title}) {
           <button type="button" className="quote-send go" onClick={send} disabled={!ready || sent === 'sending' || sent === 'sent'}>
             {sent === 'sending' ? L('Sending…', 'Invio in corso…') : sent === 'sent' ? L('Sent!', 'Inviata!') : <>{L('Request your custom quote', 'Richiedi il tuo preventivo')}<span aria-hidden="true">→</span></>}</button>
           <p className="quote-status" role="status">{sent === 'sent' ? L('Request sent. We will reply by email.', 'Richiesta inviata. Ti risponderemo via email.') : sent === 'failed' ? L(`Sending failed. Write to us at ${MAIL}.`, `Invio non riuscito. Scrivici a ${MAIL}.`) : ''}</p>
+          <p className="quote-privacy">{L('How we use your details: ', 'Come usiamo i tuoi dati: ')}<a href={(it ? '/it' : '') + '/policies/'} target="_blank" rel="noreferrer">{L('privacy notice', 'informativa privacy')}</a></p>
         </div>
       </div></div>
     </section>
