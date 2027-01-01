@@ -83,10 +83,10 @@ button.quote-send:hover:not(:disabled){background:var(--accent-hi)}
 .quote-send:disabled{opacity:.35;cursor:default}
 .quote-send span{margin-left:6px}
 /* same arrow and hover as the menu bar Contact us button */
-a.quote-send{display:inline-flex;align-items:center;justify-content:center;gap:0;color:#fff;background:var(--accent);transition:background-color .2s,gap .2s}
-a.quote-send span{transition:margin .2s}
-a.quote-send:hover{background:var(--accent-hi)}
-a.quote-send:hover span{margin-left:9px}
+button.quote-send.go{display:inline-flex;align-items:center;justify-content:center;gap:0;color:#fff;background:var(--accent);transition:background-color .2s,gap .2s}
+button.quote-send.go span{transition:margin .2s}
+button.quote-send.go:hover:not(:disabled){background:var(--accent-hi)}
+button.quote-send.go:hover:not(:disabled) span{margin-left:9px}
 
 .quote-out{align-items:center;gap:22px;text-align:center;animation:quote-in .35s cubic-bezier(.2,.7,.3,1)}
 .menu-page .quote-box p.quote-price{margin-top:8px;font-family:var(--font-display);font-weight:300;font-size:clamp(38px,6.4vw,72px);line-height:1;letter-spacing:-.02em;color:#fff;font-variant-numeric:tabular-nums;text-shadow:0 0 40px rgb(47 111 237 / .7)}
@@ -143,3 +143,5 @@ a.quote-send:hover span{margin-left:9px}
 .quote-side>ul li b{font-weight:600}
 .quote-budget{display:flex;align-items:center;justify-content:center;gap:10px;font-size:28px}
 .quote-box .quote-side>.quote-fit{margin:0;font-weight:600;text-wrap:balance}
+.quote-who label:has(input[type=email]){grid-column:1/-1}
+.quote-status{flex-basis:100%;margin:0;text-align:center;font-size:14px}.quote-status:empty{display:none}

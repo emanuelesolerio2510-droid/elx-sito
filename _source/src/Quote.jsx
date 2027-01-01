@@ -22,7 +22,8 @@ export default function Quote({slug, it, title}) {
   const usual = () => questions.map((s) => (kind(s) === 'number' ? String(s[4]) : undefined));
   const [values, setValues] = useState(usual);
   const [links, setLinks] = useState([]);
-  const [who, setWho] = useState({name: '', phone: ''});
+  const [who, setWho] = useState({name: '', email: '', phone: ''});
+  const [sent, setSent] = useState('idle'); // idle, sending, sent, failed
   const [budget, setBudget] = useState(''); // euro, typed by the visitor; may stay empty
   const [step, setStep] = useState(0);
   const [moved, setMoved] = useState(false); // take focus only after the visitor has pressed something
@@ -33,12 +34,12 @@ export default function Quote({slug, it, title}) {
   const rows = type === 'choice' && q.link && !q.link.one;
   const linkable = (k) => items(q, [k]).length > 0;
   const need = q ? needs(q, v) : 0, link = links[step];
-  const valid = (type !== 'number' ? v !== undefined && v.length !== 0 : q && (v === 'unsure' || v === `${q[3]}+` || (/^\d+$/.test(v ?? '') && +v >= q[2]))) && (!need || (rows ? items(q, v).every((k) => link?.[k] !== undefined) : link !== undefined));
+  const valid = (type !== 'number' ? v !== undefined && v.length !== 0 : q && (v === 'unsure' || v === `${q[3]}+` || (/^\d+$/.test(v ?? '') && +v >= (q.floor ?? q[2])))) && (!need || (rows ? items(q, v).every((k) => link?.[k] !== undefined) : link !== undefined));
   const setLink = (x) => setLinks((a) => Object.assign([...a], {[step]: x}));
   const set = (x) => setValues((a) => Object.assign([...a], {[step]: x}, q.pages && {[step + 1]: q.pages[x]}));
   // anything above the top number reads "99+"
   const show = (n) => (n > q[3] ? `${q[3]}+` : String(n));
-  const bump = (d) => set(show(Math.max(q[2], v === '' || v === 'unsure' ? q[4] : v === `${q[3]}+` ? q[3] + (d > 0) : +v + d)));
+  const bump = (d) => set(show(Math.max(q.floor ?? q[2], v === '' || v === 'unsure' ? q[4] : v === `${q[3]}+` ? q[3] + (d > 0) : +v + d)));
   const typed = (text) => { const n = text.replace(/\D/g, ''); set(text === `${q[3]}+` || !n ? n && text : show(+n)); };
   const tick = (k) => {
     const on = v || [], alone = (i) => ALONE.includes(q[2][i][0]);
@@ -50,7 +51,7 @@ export default function Quote({slug, it, title}) {
     set(on ? v.filter((i) => i !== k) : [...(v || []).filter((i) => i !== k && !ALONE.includes(q[2][i][0])), k].sort());
     setLink({...link, [k]: on ? undefined : j});
   };
-  const go = (n) => { const d = n > step ? 1 : -1; while (questions[n] && !shown(questions[n], values)) n += d; setMoved(true); setStep(n); };
+  const go = (n) => { const d = n > step ? 1 : -1; while (questions[n] && !shown(questions[n], values)) n += d; setMoved(true); setSent('idle'); setStep(n); };
   // the questions this visitor is asked, by their place in the list; the budget comes after the last
   const asked = questions.map((_, i) => i).filter((i) => shown(questions[i], values));
   const next = (e) => { e.preventDefault(); if (valid) go(step + 1); };
@@ -89,7 +90,7 @@ export default function Quote({slug, it, title}) {
             <label key={t}><input type="radio" name="yn" checked={v === x} onChange={() => set(x)} autoFocus={moved && x && v !== false} />
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d={x ? 'm5 12.5 4.5 4.5L19 7.5' : 'M7 7l10 10M17 7 7 17'} /></svg>{t}</label>)}</div>
             : <><div className="quote-stepper">
-                <button type="button" onClick={() => bump(-1)} disabled={parseInt(v, 10) <= q[2]} aria-label={L('One less', 'Uno in meno')}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14" /></svg></button>
+                <button type="button" onClick={() => bump(-1)} disabled={parseInt(v, 10) <= (q.floor ?? q[2])} aria-label={L('One less', 'Uno in meno')}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14" /></svg></button>
                 <input className="quote-num" type="text" inputMode="numeric" value={v === 'unsure' ? '' : v} onChange={(e) => typed(e.target.value)}
                   onKeyDown={(e) => { const d = {ArrowUp: 1, ArrowDown: -1}[e.key]; if (d) { e.preventDefault(); bump(d); } }} aria-labelledby="quote-q" autoFocus={moved && keys()} />
                 <button type="button" onClick={() => bump(1)} disabled={v === `${q[3]}+`} aria-label={L('One more', 'Uno in più')}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14" /></svg></button>
@@ -132,7 +133,7 @@ export default function Quote({slug, it, title}) {
   const total = shares.reduce((a, s) => a + s.n, 0);
   // rounded on the running sum, so the percentages always add up to 100
   const upTo = (i) => Math.round(shares.slice(0, i).reduce((a, s) => a + s.n, 0) / total * 100);
-  const given = (s, i) => (kind(s) === 'choice' ? [values[i]].flat().map((k) => s[2][k][it ? 1 : 0]).join(', ') : kind(s) === 'yn' ? (values[i] ? L('Yes', 'Sì') : 'No') : values[i] === 'unsure' ? L('Not sure', 'Non so') : values[i]);
+  const given = (s, i) => (kind(s) === 'choice' ? [values[i]].flat().map((k) => s[2][k][it ? 1 : 0]).join(', ') : kind(s) === 'yn' ? (values[i] ? L('Yes', 'Sì') : 'No') : values[i] === 'unsure' ? L('Not sure', 'Non so') : values[i] === `${s[3]}+` ? L(`More than ${s[3]}`, `Più di ${s[3]}`) : values[i]);
   const picked = (j) => LINK[j]?.[it ? 1 : 0];
   const answer = (s, i) => {
     if (!needs(s, values[i])) return given(s, i);
@@ -145,8 +146,8 @@ export default function Quote({slug, it, title}) {
   const licensed = !MONTHLY.includes(slug), offer = licensed && models(low);
   const time = weeks(low), when = L(`Indicative delivery time: ${time[0]} to ${time[1]} weeks`, `Tempo di consegna indicativo: da ${time[0]} a ${time[1]} settimane`);
   const MODELS = [
-    ['own', L('Full code ownership', 'Proprietà completa del codice'), [L('The full source code', 'Tutto il codice sorgente'), L('Agreed rights to the custom code once paid in full', 'Diritti concordati sul codice su misura a saldo avvenuto'), L('Host and maintain it wherever you like', 'Lo ospiti e lo mantieni dove vuoi'), L('No required ELX licence fee', 'Nessun canone di licenza ELX obbligatorio')]],
-    ['managed', L('Complete product access', 'Accesso completo al prodotto'), [L('Unlimited use of the product', 'Uso illimitato del prodotto'), L('ELX keeps the source code', 'Il codice sorgente resta a ELX'), L('ELX runs the hosting and infrastructure', 'Hosting e infrastruttura gestiti da ELX'), L('Updates, maintenance and support in the agreed scope', 'Aggiornamenti, manutenzione e assistenza nei limiti concordati'), L('Licence paid monthly or yearly', 'Canone mensile o annuale')]],
+    ['own', L('Full code ownership', 'Proprietà completa del codice'), [L('Unlimited use of the product', 'Uso illimitato del prodotto'), L('The full source code', 'Tutto il codice sorgente'), L('Agreed rights to the custom code once paid in full', 'Diritti concordati sul codice su misura a saldo avvenuto'), L('Host and maintain it wherever you like', 'Lo ospiti e lo mantieni dove vuoi'), L('No required ELX licence fee', 'Nessun canone di licenza ELX obbligatorio')]],
+    ['managed', L('Complete product access', 'Accesso completo al prodotto'), [L('Unlimited use of the product', 'Uso illimitato del prodotto'), L('ELX runs the hosting and infrastructure', 'Hosting e infrastruttura gestiti da ELX'), L('Updates, maintenance and support in the agreed scope', 'Aggiornamenti, manutenzione e assistenza nei limiti concordati'), L('Licence paid monthly or yearly', 'Canone mensile o annuale')]],
   ];
   const cost = licensed
     ? [...MODELS.map(([k, label]) => `${label}: ${L('From', 'Da')} ${eur(offer[k].start)}${offer[k].fee ? ` + ${L('from', 'da')} ${eur(offer[k].fee)}${month}` : ''}`), when]
@@ -159,8 +160,19 @@ export default function Quote({slug, it, title}) {
     : licensed && max >= local(offer.managed.start) ? L(`Your budget of ${fmt(max)} covers Complete product access.`, `Il tuo budget di ${fmt(max)} copre l’Accesso completo al prodotto.`)
     : L(`This is ${fmt(price - max)}${per} above your budget of ${fmt(max)}.`, `Supera di ${fmt(price - max)}${per} il tuo budget di ${fmt(max)}.`)
       + (later.length ? ' ' + L('Could wait for a second phase: ', 'Può aspettare una seconda fase: ') + later.join(', ') + '.' : '');
-  const field = (key, label, type, auto) => <label><span>{label}{key === 'name' && !who.name.trim() && <b className="quote-req" aria-hidden="true"> *</b>}</span><input type={type} autoComplete={auto} required={key === 'name'} value={who[key]} maxLength={key === 'name' ? 50 : 25} onChange={(e) => setWho({...who, [key]: key === 'name' ? clean(e.target.value) : e.target.value.replace(/[^\d+ ]/g, '')})} /></label>;
-  const body = [title, ...asked.map((i) => `${names[i + 1]}: ${answer(questions[i], i)}`), ...todo.map(([h, list]) => `${h}: ${list.join(', ')}`), ...cost, ...(max ? [`${L('Budget', 'Budget')}: ${fmt(max)}${per}`] : []), `${L('Name', 'Nome')}: ${who.name}`, `${L('Phone', 'Telefono')}: ${who.phone}`].join('\n');
+  const field = (key, label, type, auto) => <label><span>{label}{key !== 'phone' && !who[key].trim() && <b className="quote-req" aria-hidden="true"> *</b>}</span><input type={type} autoComplete={auto} required={key !== 'phone'} value={who[key]} maxLength={key === 'phone' ? 25 : 50} onChange={(e) => setWho({...who, [key]: key === 'name' ? clean(e.target.value) : key === 'email' ? e.target.value.replace(/\s/g, '') : e.target.value.replace(/[^\d+ ]/g, '')})} /></label>;
+  const body = [title, ...asked.map((i) => `${names[i + 1]}: ${answer(questions[i], i)}`), ...todo.map(([h, list]) => `${h}: ${list.join(', ')}`), ...cost, ...(max ? [`${L('Budget', 'Budget')}: ${fmt(max)}${per}`] : [])].join('\n');
+  const ready = who.name.trim() && /^[^\s@<>,;]+@[^\s@<>,;]+\.[^\s@<>,;]+$/.test(who.email.trim());
+  // the same Worker as the demo form emails it to us
+  const send = async () => {
+    setSent('sending');
+    try {
+      const r = await fetch('https://api.elxentertainment.com/quote', {method: 'POST', headers: {'Content-Type': 'application/json', Accept: 'application/json'},
+        body: JSON.stringify({...who, title, message: body.slice(0, 4000)}), signal: AbortSignal.timeout(20000)});
+      if (!r.ok || String((await r.json()).success) !== 'true') throw new Error();
+      setSent('sent');
+    } catch { setSent('failed'); }
+  };
   return (
     <section className="quote wrap">
       {head}
@@ -186,15 +198,14 @@ export default function Quote({slug, it, title}) {
         <ul>{shares.map((s, i) => <li key={s.name}><i style={{background: COLORS[i % COLORS.length]}} />{s.name} <b>{upTo(i + 1) - upTo(i)}%</b></li>)}</ul>
         {todo.length > 0 && <div className="quote-todo">{todo.map(([h, list]) => <section key={h}><h3>{h}</h3><ul>{list.map((x) => <li key={x}>{x}</li>)}</ul></section>)}</div>}
         {fit && <p className="quote-fit" role="status">{fit}</p>}
-        <div className="quote-who">{field('name', L('Your name', 'Il tuo nome'), 'text', 'name')}{field('phone', L('Phone (optional)', 'Telefono (facoltativo)'), 'tel', 'tel')}</div>
+        <div className="quote-who">{field('name', L('Your name', 'Il tuo nome'), 'text', 'name')}{field('phone', L('Phone (optional)', 'Telefono (facoltativo)'), 'tel', 'tel')}{field('email', 'Email', 'email', 'email')}</div>
         </div>
         <div className="quote-nav">
           <button type="button" className="quote-back" onClick={() => go(questions.length)}>{L('Back', 'Indietro')}</button>
           <button type="button" className="quote-back" onClick={() => { setValues(usual()); setLinks([]); setBudget(''); go(0); }}>{L('Start over', 'Ricomincia')}</button>
-          {/* a link cannot be disabled, so without a name it is a disabled button */}
-          {who.name.trim()
-            ? <a className="quote-send" href={`mailto:${MAIL}?subject=${encodeURIComponent(L('Quote: ', 'Preventivo: ') + title)}&body=${encodeURIComponent(body)}`}>{L('Request your custom quote', 'Richiedi il tuo preventivo')}<span aria-hidden="true">→</span></a>
-            : <button type="button" className="quote-send" disabled>{L('Request your custom quote', 'Richiedi il tuo preventivo')}<span aria-hidden="true">→</span></button>}
+          <button type="button" className="quote-send go" onClick={send} disabled={!ready || sent === 'sending' || sent === 'sent'}>
+            {sent === 'sending' ? L('Sending…', 'Invio in corso…') : sent === 'sent' ? L('Sent!', 'Inviata!') : <>{L('Request your custom quote', 'Richiedi il tuo preventivo')}<span aria-hidden="true">→</span></>}</button>
+          <p className="quote-status" role="status">{sent === 'sent' ? L('Request sent. We will reply by email.', 'Richiesta inviata. Ti risponderemo via email.') : sent === 'failed' ? L(`Sending failed. Write to us at ${MAIL}.`, `Invio non riuscito. Scrivici a ${MAIL}.`) : ''}</p>
         </div>
       </div></div>
     </section>

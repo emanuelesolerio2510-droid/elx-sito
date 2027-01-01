@@ -45,4 +45,18 @@ assert.equal(estimate('websites', [0, '1', [3], 3]).parts[4], 1000);
 assert.deepEqual(weeks(10000), [5, 7]);
 assert.deepEqual(weeks(1000), [1, 2]);
 assert.deepEqual(weeks(160000), [20, 26]);
+// ranges: each one starts right after the one before ends, and "more than" starts at the last end
+const ranged = new Set();
+for (const [slug, [, ...qs]] of Object.entries(RATES)) for (const q of qs.filter((x) => kind(x) === 'choice' && x.length !== 6)) for (const l of [0, 1]) {
+  let end;
+  for (const o of q[2]) {
+    const n = (o[l].replace(/[.,](?=\d{3})/g, '').match(/\d+/g) || []).map(Number);
+    assert(!o[l].includes('+'), `${slug} ${o[l]}`);
+    if (!n.length || q[0] === 'Response') continue;
+    const over = /^(More than|Oltre|Più di)/.test(o[l]), orMore = /(or more|o più)$/.test(o[l]);
+    if (end !== undefined) assert.equal(n[0], over ? end : end + 1, `${slug} ${q[0]} ${o[l]}`);
+    end = over || orMore ? undefined : n.at(-1); ranged.add(q[0]);
+  }
+}
+assert(ranged.size >= 7, [...ranged].join());
 console.log('quote ok');
