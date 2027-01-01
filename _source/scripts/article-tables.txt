@@ -1,0 +1,145 @@
+## native-vs-hybrid-app | The three approaches in plain words
+Approach | How it is built | Often suits
+Native | One app with Apple's tools, another with Google's | Heavy graphics or unusual hardware
+Cross platform | One codebase, native style screens on both systems | Forms, bookings and content
+Hybrid | A web app wrapped in an installable shell | Reusing web skills, reaching both stores faster
+
+## react-native-vs-flutter | The main difference
+ | React Native | Flutter
+Made by | Meta | Google
+Language | JavaScript or TypeScript | Dart
+Screens | Mostly the phone's own components | Drawn by Flutter itself
+Often suits | Teams that know web JavaScript | A very custom look
+
+## mvp-vs-mlp | MVP vs MLP
+ | MVP | MLP
+Question | Will anyone use this? | Will they want to come back?
+Choose it when | The idea is unproven | Users already have alternatives
+First release | Small | Small, with polish where it matters most
+
+## fixed-price-vs-time-and-materials | Where the risk sits
+ | Fixed fee | Time and materials
+You pay for | A defined scope, one figure | Hours and costs
+Changes | Through change requests | Reprioritised as you go
+Uncertainty carried by | Mostly the supplier | You
+Suits | Clear, small, stable work | Research and shifting goals
+
+## in-house-vs-outsourcing | Outsourcing vs in house at a glance
+ | In house | Outsourcing
+Start | Hiring takes time | A team can often begin sooner
+Skills | One hire covers some | A team covers several
+Control | Daily | Stage by stage
+Knowledge | Stays with staff | Documentation and contracts
+Ending | Notice periods | Exit terms in the agreement
+
+## staff-augmentation-vs-outsourcing | The difference in one table of a sentence
+ | Staff augmentation | Outsourcing
+Who directs the work | You | The outside team
+Process followed | Yours | Theirs
+You need | Technical leadership and a clear backlog | A written scope and someone to decide
+Your job | Assign and check | Decide and give feedback
+
+## website-vs-web-application | Website versus web application in practice
+ | Website | Web application
+Main job | Show information | Let people act on their own data
+Accounts | Usually none | Yes, with rules
+Needs | Good content, kept current | Security, backups, testing and support
+Example | Menu, hours and photos | Pick a table, leave a deposit, change the booking
+
+## shopify-vs-bigcommerce-vs-magento | Magento vs WooCommerce
+Platform | Type | Note
+Shopify | Hosted | Themes, checkout and updates handled for you
+BigCommerce | Hosted | Themes, checkout and updates handled for you
+WooCommerce | Self hosted | Adds selling to a WordPress site
+Magento | Self hosted | Larger, complex catalogues, more technical care
+
+## showcase-website-or-online-shop | When to sell online
+ | Showcase site | Online shop
+Job | Explains and brings enquiries | Takes orders and handles them
+Suits | A service, venue or experience | Goods to ship or collect
+Also needs | Current hours, real photos | Stock, payments, returns and support
+
+## types-of-crm-systems | Collaborative
+Type | What it does | Example
+Operational | Runs daily tasks | An enquiry becomes a contact with a next step
+Analytical | Studies customer records | Which guests came twice in three months
+Collaborative | Shares history between teams | The door's note is seen on the phone
+
+## digital-menu-for-restaurants | Three kinds of digital restaurant menu
+Kind | Where | What it does
+QR code menu | Guest's phone | Shows the menu
+Menu boards | Screens at the counter or wall | Catches people while they queue
+Table ordering system | At the table | Sends orders to the kitchen
+
+## app-nativa-o-ibrida | I tre approcci in parole semplici
+Approccio | Come si costruisce | Spesso adatto a
+Nativa | Un'app con gli strumenti di Apple, un'altra con quelli di Google | Grafica pesante o hardware insolito
+Multipiattaforma | Un codice, schermate in stile nativo su entrambi | Moduli, prenotazioni e contenuti
+Ibrida | Un'app web in un involucro installabile | Riusare competenze web e arrivare prima sugli store
+
+## react-native-o-flutter | La differenza principale
+ | React Native | Flutter
+Di chi è | Meta | Google
+Linguaggio | JavaScript o TypeScript | Dart
+Schermate | Per lo più componenti del telefono | Disegnate da Flutter
+Spesso adatto a | Team che conoscono JavaScript | Un aspetto molto personalizzato
+
+## mvp-o-mlp | Le due domande
+ | MVP | MLP
+Domanda | Qualcuno lo userà? | Vorranno tornare?
+Sceglilo quando | L'idea è da verificare | Le persone hanno già alternative
+Primo rilascio | Piccolo | Piccolo, curato dove conta di più
+
+## prezzo-fisso-o-a-consumo | Dove sta il rischio
+ | Prezzo fisso | Tempo e materiali
+Si paga | Un ambito definito, una cifra | Ore e costi
+Modifiche | Richieste di variazione | Si cambiano le priorità
+Incertezza a carico di | Soprattutto il fornitore | Te
+Adatto a | Lavori chiari, piccoli, stabili | Ricerca e obiettivi che cambiano
+
+## team-interno-o-outsourcing | La scelta di fondo
+ | Interno | Outsourcing
+Avvio | Assumere richiede tempo | Un team spesso parte prima
+Competenze | Una persona ne copre alcune | Un team ne copre diverse
+Controllo | Quotidiano | A tappe
+Conoscenza | Resta allo staff | Documentazione e contratti
+Fine | Preavvisi | Condizioni di uscita del contratto
+
+## staff-augmentation-o-outsourcing | Chi tiene il volante
+ | Staff augmentation | Outsourcing
+Chi dirige il lavoro | Tu | Il team esterno
+Metodo seguito | Il tuo | Il loro
+Ti serve | Una guida tecnica e un elenco chiaro | Un ambito scritto e chi decide
+Il tuo compito | Assegnare e controllare | Decidere e dare riscontri
+
+## sito-web-o-applicazione-web | Come distinguerli
+ | Sito web | Applicazione web
+Compito principale | Mostrare informazioni | Far agire le persone sui propri dati
+Account | Di solito no | Sì, con regole
+Richiede | Buoni contenuti aggiornati | Sicurezza, backup, test e assistenza
+Esempio | Menu, orari e foto | Scegliere un tavolo, lasciare una caparra
+
+## shopify-bigcommerce-magento | Magento o WooCommerce
+Piattaforma | Tipo | Nota
+Shopify | In hosting | Temi, pagamento e aggiornamenti gestiti
+BigCommerce | In hosting | Temi, pagamento e aggiornamenti gestiti
+WooCommerce | In proprio | Aggiunge la vendita a WordPress
+Magento | In proprio | Cataloghi grandi e complessi, più cura tecnica
+
+## sito-vetrina-o-ecommerce | Quando serve vendere online
+ | Sito vetrina | Ecommerce
+Compito | Presenta e porta richieste | Prende e gestisce ordini
+Adatto a | Un servizio, un locale, un'esperienza | Prodotti da spedire o ritirare
+Serve anche | Orari aggiornati, foto vere | Scorte, pagamenti, resi e assistenza
+
+## tipi-di-crm | Collaborativo
+Tipo | Cosa fa | Esempio
+Operativo | Gestisce le attività quotidiane | Una richiesta diventa un contatto con un prossimo passo
+Analitico | Studia le schede clienti | Quali ospiti sono venuti due volte in tre mesi
+Collaborativo | Condivide la storia tra reparti | La nota dell'ingresso è visibile al telefono
+
+## menu-digitale-ristorante | Tre tipi di menu digitale
+Tipo | Dove | Cosa fa
+Menu QR code | Telefono del cliente | Mostra il menu
+Menu board | Schermi al banco o a parete | Si legge mentre si è in coda
+Sistema di ordinazione | Al tavolo | Manda gli ordini in cucina

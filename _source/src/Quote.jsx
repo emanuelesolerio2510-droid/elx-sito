@@ -70,7 +70,7 @@ export default function Quote({slug, it, title}) {
   const dots = <div className="quote-steps" aria-hidden="true">{[...asked, questions.length].map((i) => <i key={i} className={i < step ? 'done' : i === step ? 'now' : undefined} />)}</div>;
 
   if (q) return (
-    <section className="quote wrap">
+    <section className="quote wrap" id="estimate">
       {head}
       <div className="quote-box">{bar}<form className="quote-step" onSubmit={next}>
         <div className="quote-top">
@@ -109,7 +109,7 @@ export default function Quote({slug, it, title}) {
   );
 
   if (step === questions.length) return (
-    <section className="quote wrap">
+    <section className="quote wrap" id="estimate">
       {head}
       <div className="quote-box">{bar}<form className="quote-step" onSubmit={(e) => { e.preventDefault(); go(step + 1); }}>
         <div className="quote-top"><p className="quote-count">{count}</p>{dots}</div>
@@ -174,7 +174,7 @@ export default function Quote({slug, it, title}) {
     } catch { setSent('failed'); }
   };
   return (
-    <section className="quote wrap">
+    <section className="quote wrap" id="estimate">
       {head}
       <div className="quote-box result" ref={showResult}>{bar}<div className="quote-out">
         <p tabIndex={-1}>{L('Prices and deliverables displayed are subject to customization and represent an estimate', 'Prezzi e contenuti mostrati sono personalizzabili e rappresentano una stima')}</p>

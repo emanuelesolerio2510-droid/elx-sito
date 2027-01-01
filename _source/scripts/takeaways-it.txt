@@ -1,0 +1,354 @@
+## app-aziendali-su-misura
+- Un'app su misura dà a un lavoro una sola casa.
+- Coinvolgi la squadra presto: si difende ciò che si è contribuito a creare.
+- Accessi per ruolo, da togliere quando qualcuno se ne va.
+
+## app-fitness-gamificate
+- Obiettivi, serie e sfide funzionano se sono raggiungibili da tutti.
+- I dati su corpo e attività possono essere sensibili per il GDPR.
+- Misura visite e riempimento dei corsi prima e dopo il lancio.
+
+## app-nativa-o-ibrida
+- Nativa significa due versioni; multipiattaforma e ibrida condividono il codice.
+- Moduli, prenotazioni e contenuti stanno bene con un codice condiviso.
+- Grafica pesante o hardware insolito spingono verso il nativo.
+
+## app-per-eventi-e-palestre
+- Le app per eventi portano programma e mappe; in palestra si parte dai corsi.
+- Account, pagamenti, notifiche e pannello di gestione sono le basi comuni.
+- Prevedi il segnale debole tra la folla e nei seminterrati.
+
+## audit-del-software
+- L'audit controlla codice, dipendenze, sicurezza, backup e licenze.
+- I problemi vanno spiegati chiaramente e ordinati per rischio.
+- Fallo prima di rilevare un sistema o di rifarlo.
+
+## automazione-aziendale-significato
+- Automazione aziendale: un software fa i compiti ripetitivi seguendo una regola.
+- Gestisce conferme e promemoria, anche di notte.
+- Ci si fida quando si vede cosa ha fatto.
+
+## automazione-intelligente
+- Prima le regole, poi i report, poi l'AI.
+- Serve un'unica fonte di verità che registri cosa è stato fatto.
+- Chiedi quale compito toglie davvero una funzione AI.
+
+## automazione-piccole-imprese
+- Parti da un solo flusso, come prenotazione e richiamo.
+- Gli strumenti senza codice gestiscono i collegamenti semplici.
+- Ogni flusso ha bisogno di un responsabile.
+
+## come-automatizzare-processi
+- Il lavoro comincia molto prima del software.
+- Semplifica i passaggi prima di automatizzarli.
+- Muovi un processo alla volta, in un giorno calmo.
+
+## come-creare-un-app
+- Parti da chi userà l'app e dai pochi tocchi che contano.
+- Un'app è anche server, account e manutenzione.
+- Il su misura ha senso quando i tuoi passaggi non entrano in un prodotto pronto.
+
+## consulenza-automazione
+- Si parte osservando una settimana normale e i processi più trafficati.
+- Aspettati colli di bottiglia individuati, strade possibili e un piano.
+- Un buon consiglio dice se collegare, comprare o costruire.
+
+## consulenza-sviluppo-software
+- Un buon consulente sa anche dire "compralo".
+- Aspettati una raccomandazione breve, priorità, rischi e il passo successivo.
+- Porta obiettivi, i tre problemi peggiori e gli strumenti che paghi.
+
+## consulenza-tecnologica-locali
+- Si parte da una serata vera, dalla prenotazione all'ultimo pagamento.
+- Prova un'idea con persone vere prima di spendere molto.
+- Il momento giusto è prima di aprire, ampliare o ristrutturare.
+
+## cos-e-elx
+- ELX crea software e siti costruiti attorno a come lavora un'attività.
+- I locali di intrattenimento sono il terreno principale, ma non l'unico.
+- Due fondatori seguono ogni progetto e il prezzo è su richiesta.
+
+## cos-e-un-database-clienti
+- È un archivio ordinato di chi compra, come raggiungerlo e cosa ha prenotato.
+- Registra il consenso e parti da pochi campi utili.
+- Il database ricorda, il CRM richiama.
+
+## cos-e-una-web-app
+- Una web app funziona nel browser ed è costruita intorno a un'attività.
+- Una progressive web app sta sul telefono come un'app.
+- Si progetta prima per il telefono e per i momenti di folla.
+
+## costo-sviluppo-software
+- Il costo dipende da funzioni, ruoli, collegamenti e dati vecchi.
+- Conviene partire dalla versione utile più piccola.
+- Metti in conto la manutenzione dopo il lancio.
+
+## database-per-aziende
+- Un database su misura segue i tuoi dati e le tue regole.
+- Passare dai fogli di calcolo è soprattutto pulizia.
+- Un buon progetto non vende lo stesso tavolo due volte.
+
+## demo-software-gestionale
+- Prepara i tuoi compiti veri prima della demo.
+- Non chiedere cosa può fare: guardalo fare il tuo lavoro.
+- Chiedi come si spostano i dati e chi risponde quando qualcosa si ferma.
+
+## digital-signage-e-totem
+- Gli schermi rendono di più quando leggono prezzi, menu ed eventi dal vivo.
+- Serve una persona per i contenuti e una per i guasti.
+- Il totem va raggiungibile, leggibile e azzerato tra un utente e l'altro.
+
+## email-marketing-software
+- Cerca consenso chiaro, disiscrizione semplice e segmentazione dei clienti.
+- Pochi invii utili, con un solo pulsante.
+- Le prenotazioni dicono più dei clic.
+
+## esempi-automazione-processi
+- Esempi comuni: promemoria, controllo biglietti e invio dei turni.
+- Automatizza prima ciò che fa più male: tavoli vuoti o code.
+- Solleciti e riepiloghi mattutini sono piccoli flussi molto utili.
+
+## fidelizzazione-clienti-crm
+- Prima servizio e prodotto buoni, poi il programma fedeltà.
+- Un CRM tiene in ordine contatti, visite e preferenze.
+- Pochi messaggi utili, facili da disattivare.
+
+## funzioni-software-gestione-immobili
+- Le basi sono unità, contratti, pagamenti e manutenzioni.
+- Gli affitti brevi chiedono calendari, portali e pulizie.
+- Provalo con poche unità vere per un paio di settimane.
+
+## gestionale-erp
+- Un ERP unisce amministrazione, acquisti, vendite e magazzino.
+- Dati che non coincidono e chiusure lente sono segnali che serve.
+- Si introduce un reparto alla volta.
+
+## gestionale-magazzino
+- Registra carico e scarico e avvisa prima di restare senza.
+- Rende di più collegato a cassa, negozio online e fornitori.
+- Prima fai un inventario vero e pulisci i nomi.
+
+## gestionale-palestre
+- Gestisce iscritti, rinnovi, certificati e prenotazione dei corsi.
+- Le prenotazioni dal telefono alleggeriscono la reception.
+- Controlla come importa i dati e cosa succede se vuoi cambiare.
+
+## gestionale-per-locali-eventi
+- Tiene insieme calendario, prenotazioni, biglietti e staff.
+- Deve funzionare al buio, sul telefono e con poco segnale.
+- Ascolta chi lo usa il sabato sera.
+
+## gestionale-per-ristoranti
+- Copre tavoli, comande, menu, allergeni e conto.
+- Un prodotto pronto va bene se la tua sala funziona come le altre.
+- Provalo simulando un sabato pieno.
+
+## integrazione-e-ammodernamento-software
+- Collegando i sistemi un dato si scrive una volta sola.
+- Mappa prima tutti gli strumenti, anche il foglio non ufficiale.
+- Muovi un collegamento alla volta e tieni ciò che funziona.
+
+## menu-digitale-ristorante
+- I tipi principali sono menu QR, schermi e menu board.
+- Inserisci le voci una volta e decidi chi può modificarle.
+- Tieni qualche copia stampata per chi la vuole.
+
+## mvp-o-mlp
+- L'MVP chiede se qualcuno lo userà; l'MLP se piacerà.
+- MVP per un'idea da verificare, MLP se le persone hanno alternative.
+- Entrambi: un tipo di utente, un compito centrale, un rilascio piccolo.
+
+## piattaforme-ecommerce-enterprise
+- Confronta le piattaforme sui tuoi processi e indispensabili.
+- I problemi stanno spesso tra gestionale, pagamenti e logistica.
+- Calcola il costo totale in più anni, non solo la licenza.
+
+## prezzi-sviluppo-software
+- Una tariffa ha senso solo accanto a ciò che compra.
+- Confronta le proposte sulla stessa lista.
+- Un prezzo molto basso spesso salta test, dati o assistenza.
+
+## prezzo-fisso-o-a-consumo
+- Il prezzo fisso va bene per lavori chiari, piccoli e stabili.
+- Tempo e materiali va bene per lavori che cambieranno strada facendo.
+- La differenza vera è chi si carica l'incertezza.
+
+## prodotti-e-servizi-digitali
+- Si va dalla scoperta del problema a disegno, sviluppo e rilascio.
+- La prima versione resta piccola.
+- Il lancio è l'inizio dei riscontri sinceri.
+
+## progettazione-software-su-misura
+- Si parte guardando come si lavora oggi.
+- Cambiare un disegno costa poco, cambiare un sistema finito no.
+- Prova con pochi utenti veri e resta in silenzio.
+
+## react-native-o-flutter
+- React Native usa JavaScript; Flutter usa Dart e disegna da sé le schermate.
+- Per prenotazioni e ordini è difficile che gli utenti notino la differenza.
+- Conta più chi sviluppa e mantiene che il framework.
+
+## scegliere-chi-sviluppa-software
+- Chiedi chi costruisce, quando vedrai qualcosa e di chi è il codice.
+- Un buon partner chiede del vostro lavoro prima di parlare di tecnologia.
+- Proprietà vaga e nessun piano per il dopo sono campanelli d'allarme.
+
+## servizi-automazione-processi
+- Comprendono analisi del processo, integrazione e assistenza dopo l'avvio.
+- Prima un flusso piccolo, provato da chi lo userà.
+- Metti per iscritto di chi sono account e dati.
+
+## servizi-outsourcing-software
+- Può coprire un intero prodotto, un modulo, la manutenzione o i test.
+- Il contratto definisce codice, dati, assistenza e uscita.
+- Aspettati software funzionante a scadenze regolari.
+
+## shopify-bigcommerce-magento
+- Shopify e BigCommerce sono in hosting; Magento e WooCommerce si gestiscono in proprio.
+- In hosting si mantiene meno; in proprio si controlla di più.
+- Confronta sui tuoi prodotti e somma i costi oltre il piano.
+
+## sistema-ordini-ristorante
+- Mostra il menu, prende l'ordine e lo manda in cucina.
+- Deve reggere modifiche, allergie e conti separati.
+- Parti con un menu e un modo chiaro per sospendere gli ordini.
+
+## siti-web-personalizzati
+- Il sito di un locale deve dire dove, quando e come prenotare.
+- In cinque secondi da telefono si deve capire cos'è.
+- Tieni aggiornati orari, foto ed eventi.
+
+## sito-vetrina-o-ecommerce
+- Per un servizio o un'esperienza spesso basta un sito vetrina.
+- Vendi online se hai prodotti, scorte e pagamenti da gestire.
+- Chiedi di chi sono account e dati dopo il lancio.
+
+## sito-web-o-applicazione-web
+- Il sito informa; l'applicazione web ha account, regole e dati che cambiano.
+- Se qualcuno deve accedere o modificare dati, è un'applicazione.
+- Molte attività partono dal sito e aggiungono le prenotazioni.
+
+## sito-web-per-eventi
+- Servono subito cosa, quando, dove, quanto costa e come entrare.
+- Per una serata con un biglietto basta spesso una landing page.
+- Quasi tutti arrivano dal telefono: velocità e chiarezza.
+
+## software-analisi-clienti
+- Contano nuovi e abituali, frequenza delle visite e presenze.
+- Profili puliti e consensi vengono prima dei grafici.
+- Una serata strana non è una tendenza.
+
+## software-database-clienti
+- Il software giusto è quello che la squadra tiene aggiornato.
+- Contano ricerca veloce, etichette, storico visite e permessi.
+- Le vecchie liste di solito si possono importare.
+
+## software-gestionale-personalizzato
+- Un gestionale tiene insieme turni, magazzino, clienti e incassi.
+- Si costruisce prima l'area che crea più errori.
+- Fogli paralleli e numeri diversi dicono che quello standard va stretto.
+
+## software-house-su-misura
+- Una software house ascolta, disegna, sviluppa, prova e mantiene.
+- Il su misura serve quando lo stesso dato si copia più volte.
+- Prima di firmare chiedi di chi sono codice e dati.
+
+## software-negozi-ed-ecommerce
+- Un unico conteggio di magazzino per negozio, deposito e sito.
+- Online e banco rendono di più su un solo profilo, con il consenso.
+- Prova pensando alla serata di punta.
+
+## software-per-grandi-aziende
+- Serve molte squadre e sedi con un modo di lavorare comune.
+- L'accesso segue il ruolo e sparisce quando qualcuno va via.
+- Rilasci piccoli, in ore tranquille, con possibilità di tornare indietro.
+
+## software-pianificazione-intrattenimento
+- Deve coprire staff, sale e artisti.
+- Prenotare un artista e pianificare la serata sono lavori diversi.
+- Provalo con la settimana più piena del mese scorso.
+
+## software-prenotazione-eventi
+- Gestisce prenotazioni, caparre, liste ospiti e ingressi.
+- Gli strumenti devono scambiarsi le informazioni.
+- Scegli quello che un team impegnato usa senza manuale.
+
+## software-su-misura-piccole-imprese
+- Parti da una schermata che sostituisce il foglio peggiore.
+- Il pronto va bene se il tuo lavoro gli somiglia.
+- Non ogni fastidio richiede software.
+
+## software-tutto-in-uno-per-locali
+- Un sistema solo vuol dire un accesso e un fornitore; vanno bene anche strumenti collegati.
+- Confronta i prodotti su una serata piena, dalla prenotazione alla cassa.
+- Conta anche avviamento, importazione, formazione e lettori di carte.
+
+## staff-augmentation-o-outsourcing
+- Lo staff augmentation aggiunge persone a un team che guidi tu.
+- L'outsourcing affida il progetto a un partner che lo guida.
+- Se nessuno in azienda può guidare lo sviluppo, meglio affidarlo.
+
+## strategia-prodotto-digitale
+- Un prodotto digitale è un software o servizio a cui le persone tornano.
+- Le priorità si scelgono sui fatti.
+- La roadmap di un locale segue la stagione.
+
+## sviluppo-api-e-integrazioni
+- Un'API fa parlare due programmi, per esempio modulo e calendario.
+- Chiarisci subito di chi sono chiavi e account.
+- Prevedi i guasti: nuovi tentativi, errori chiari e controllo.
+
+## sviluppo-app-multipiattaforma
+- Un codice condiviso produce l'app per iPhone e Android.
+- Va bene per prenotazioni, ordini, tessere e contenuti.
+- Test, account degli store e aggiornamenti restano per entrambi.
+
+## sviluppo-app-personalizzate
+- Prima del codice: a cosa serve l'app e chi la aprirà.
+- L'uso quotidiano dello staff può giustificare un'app; a volte basta una web app.
+- Prova su più telefoni, con poco segnale e batteria scarica.
+
+## sviluppo-mvp
+- Un MVP è un utente, un problema e un compito centrale.
+- Prova un prototipo cliccabile prima del codice.
+- Dopo il rilascio correggi prima di aggiungere.
+
+## sviluppo-saas
+- SaaS è un unico prodotto online per molti clienti paganti.
+- Account, piani e separazione dei dati si decidono presto.
+- Non ogni strumento interno deve diventare un abbonamento.
+
+## sviluppo-software-personalizzato
+- Si passa per analisi, disegno, sviluppo, test e assistenza.
+- Test, backup e codice leggibile contano anche se non si vedono.
+- A volte serve qualcosa di nuovo, a volte solo un'integrazione.
+
+## sviluppo-software-su-misura-australia
+- ELX lavora da remoto con attività australiane.
+- Se un prodotto pronto basta, usalo.
+- La proposta deve dire di chi sono codice e account.
+
+## team-interno-o-outsourcing
+- Assumi se il software è il tuo prodotto e il lavoro è continuo.
+- Scegli un partner se ti serve uno strumento, non un reparto.
+- Intesta all'azienda hosting, store e domini.
+
+## tecnologia-nell-ospitalita
+- La tecnologia aiuta prima, durante e dopo la visita.
+- Parti da dove si scrive due volte la stessa cosa.
+- Resta umano: un tablet prende l'ordine, non accoglie.
+
+## tipi-di-crm
+- Operativo gestisce le richieste, analitico studia le schede, collaborativo le condivide.
+- Molti prodotti fanno un po' di tutto.
+- Elenca cinque attività e provale in demo.
+
+## vantaggi-automazione-processi
+- Meno errori di ricopiatura e risposte più rapide ai clienti.
+- Il ritorno dipende da quante volte accade un compito e quanto dura.
+- Non riempie una serata vuota e non sostituisce l'accoglienza.
+
+## vendite-saas
+- Vendite SaaS significa vendere software in abbonamento.
+- Una buona demo mostra un compito reale, non tutti i menu.
+- Ascolta la settimana del cliente prima di presentare.

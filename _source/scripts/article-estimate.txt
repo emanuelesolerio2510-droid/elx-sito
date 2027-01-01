@@ -1,0 +1,26 @@
+## mobile-apps
+custom-mobile-app-development cross-platform-app-development custom-event-and-fitness-apps gamified-fitness-apps mvp-app-development-company sviluppo-app-personalizzate sviluppo-app-multipiattaforma app-per-eventi-e-palestre app-fitness-gamificate sviluppo-mvp
+## web-platforms
+custom-web-app-development saas-development enterprise-ecommerce-platforms sviluppo-saas piattaforme-ecommerce-enterprise
+## websites
+custom-websites event-website-design siti-web-personalizzati sito-web-per-eventi
+## custom-software
+custom-software-development-services custom-software-development-pricing custom-software-development-cost custom-software-development-australia custom-software-for-small-business enterprise-custom-software-development software-development-consulting software-outsourcing-services digital-product-development digital-product-and-venue-tech-consulting sviluppo-software-personalizzato prezzi-sviluppo-software costo-sviluppo-software sviluppo-software-su-misura-australia software-su-misura-piccole-imprese software-per-grandi-aziende consulenza-sviluppo-software servizi-outsourcing-software prodotti-e-servizi-digitali consulenza-tecnologica-locali software-house-su-misura
+## operations-tools
+all-in-one-venue-software custom-business-apps custom-management-software venue-management-software entertainment-scheduling-software event-booking-software restaurant-management-software restaurant-ordering-system gym-management-software inventory-management-software custom-retail-and-ecommerce-software digital-menu-for-restaurants property-management-software-features management-software-demo software-tutto-in-uno-per-locali app-aziendali-su-misura software-gestionale-personalizzato gestionale-per-locali-eventi software-pianificazione-intrattenimento software-prenotazione-eventi gestionale-per-ristoranti sistema-ordini-ristorante gestionale-palestre gestionale-magazzino software-negozi-ed-ecommerce menu-digitale-ristorante funzioni-software-gestione-immobili demo-software-gestionale
+## integrations-and-apis
+api-development-company sviluppo-api-e-integrazioni
+## automations
+business-automation-consulting business-process-automation-services workflow-automation-small-business consulenza-automazione servizi-automazione-processi automazione-piccole-imprese
+## migrations
+custom-software-integration-and-modernization integrazione-e-ammodernamento-software
+## databases
+custom-database-development customer-database-software database-per-aziende software-database-clienti
+## analytics-and-reporting
+customer-analytics-software software-analisi-clienti
+## customer-experience
+customer-loyalty-and-crm email-marketing-software digital-signage-and-kiosks fidelizzazione-clienti-crm digital-signage-e-totem
+## design-systems
+custom-software-design progettazione-software-su-misura
+## secure-infrastructure
+software-audit-services audit-del-software
