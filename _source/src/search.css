@@ -48,7 +48,15 @@
   .search-hints{font-size:min(17px,3.9vw)}
   .search-bar button{width:40px;height:40px;margin:0 -7px 0 8px;font-size:18px}
   .search-results{grid-template-columns:1fr}
-  .search-bar .agents{display:none}
+  /* phones have room for the icons only */
+  .search-bar .agents{justify-content:center;height:42px;min-width:68px;margin:0 -7px 0 6px;padding:0 8px}
+  .agents-label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .agents-icons i{width:24px;height:24px}.agents-icons i+i{margin-left:-11px}
+  /* after a tap: a small notice above the button */
+  .search-bar .agents{position:relative}
+  .search-bar .agents[data-state] .agents-label{width:auto;height:auto;clip-path:none;right:0;bottom:calc(100% + 12px);padding:7px 12px;border-radius:999px;background:#fff;color:#030713;font-weight:600}
+  .agents[data-state] .agents-label::first-letter{text-transform:uppercase}
+  .agents-label .wide{display:none}
 }
 @media (prefers-reduced-motion:reduce){.search-hints .in,.search-hints i{animation:none!important}}
 

@@ -24,6 +24,11 @@ export const EXAMPLES = {
   en: ["I’m looking for...", 'How do I take bookings online?', 'Can you build an app for my staff?', 'How do I move off spreadsheets?', 'Where can I see my sales?'],
   it: ['Sto cercando...', 'Come prendo prenotazioni online?', "Fate un'app per il mio staff?", 'Come lascio i fogli Excel?', 'Dove vedo le mie vendite?'],
 };
+// phones: shorter wording, the bar also holds the agents button
+export const SHORT = {
+  en: [EXAMPLES.en[0], 'Taking bookings online', 'An app for my staff', 'Moving off spreadsheets', EXAMPLES.en[4]],
+  it: [EXAMPLES.it[0], 'Prenotazioni online', "Un'app per il mio staff", 'Lasciare i fogli Excel', EXAMPLES.it[4]],
+};
 
 const STOP = new Set('the and for our your you are want need like would how can with from that this have get make new some una uno del della dei che per con non sono vorrei voglio devo come posso fare mio mia miei nostro nostra bisogno serve'.split(' '));
 

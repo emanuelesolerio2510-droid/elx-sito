@@ -1,5 +1,5 @@
 import {useEffect, useMemo, useState} from 'react';
-import {search, EXAMPLES} from './search.js';
+import {search, EXAMPLES, SHORT} from './search.js';
 import {solutions} from './solutions.js';
 import {MAIL} from './i18n.js';
 import './search.css';
@@ -47,9 +47,9 @@ Contact: info@elxentertainment.com`;
   const prompt = facts + (it ? `\n\nTutte le soluzioni (nei testi, "tu" è l'azienda cliente):\n\n` : `\n\nAll solutions ("you" in the text means the client business):\n\n`) + all;
   const copy = () => (navigator.clipboard ? navigator.clipboard.writeText(prompt) : Promise.reject())
     .then(() => setState('ok'), () => setState('no')).then(() => setTimeout(setState, 4000, ''));
-  const label = state === 'ok' ? (it ? 'Prompt copiato' : 'Prompt copied') : state === 'no' ? (it ? 'Errore' : 'Failed') : (it ? <>Istruisci<br />agenti</> : <>Onboard<br />agents</>);
+  const label = state === 'ok' ? <><span className="wide">Prompt </span>{it ? 'copiato' : 'copied'}</> : state === 'no' ? (it ? 'Errore' : 'Failed') : (it ? <>Istruisci<br />agenti</> : <>Onboard<br />agents</>);
   const hint = it ? 'Copia un prompt su ELX per il tuo agente AI' : 'Copy a prompt about ELX for your AI agent';
-  return <button type="button" className="agents" onClick={copy} aria-label={hint} title={hint}>
+  return <button type="button" className="agents" data-state={state || undefined} onClick={copy} aria-label={hint} title={hint}>
     <span className="agents-icons" aria-hidden="true">
       {state === 'ok' ? <i><svg className="tick" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg></i> : LOGOS.map((logo, i) => <i key={i}>{logo}</i>)}
     </span>
@@ -63,7 +63,7 @@ export default function Search({it, titles, groups}) {
   const lang = it ? 'it' : 'en';
   const [focus, setFocus] = useState(false);
   const [n, setN] = useState(0); // which example is showing
-  const examples = EXAMPLES[lang];
+  const examples = (n && matchMedia('(max-width:760px)').matches ? SHORT : EXAMPLES)[lang]; // n is 0 while prerendering
   const idle = !focus && !q;
   useEffect(() => {
     if (!idle || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
