@@ -266,7 +266,7 @@ function What({t}) {
             <p>{WHAT[i][IT ? 1 : 0]}</p>
             <div className="idle">{ids.map((j) => <a key={j} href={pre + '/solutions/' + solutions[j].slug + '/'}><AppIcon i={j} tag="-idle" /><strong>{t.ticker[j]}</strong>{SHORT[solutions[j].slug] ? <><span className="wide">{solutions[j][IT ? 'it' : 'en'][0]}</span><span className="narrow">{SHORT[solutions[j].slug][IT ? 1 : 0]}</span></> : <span>{solutions[j][IT ? 'it' : 'en'][0]}</span>}</a>)}</div>
           </>}
-          {on === i && find && <div className="find"><Search it={IT} titles={t.ticker} /></div>}
+          {on === i && find && <div className="find"><Search it={IT} titles={t.ticker} groups={SOL} /></div>}
           <ul className="dock" onPointerMove={magnify} onPointerLeave={(e) => { unmagnify(e); setPeek(null); }} onBlur={(e) => e.currentTarget.contains(e.relatedTarget) || setPeek(null)}>{finder(i, find, press, () => setPeek(null))}{ids.map((j) => <li key={j} onPointerEnter={(e) => e.pointerType === 'mouse' && see(j)} onFocus={() => see(j)}><a href={pre + '/solutions/' + solutions[j].slug + '/'}><AppIcon i={j} /><span className="os-name">{t.ticker[j]}</span></a></li>)}</ul>
         </div>
         </div>
@@ -851,7 +851,7 @@ export default function App() {
           <div className="wrap hero-in">
             <Heading level={1} className="h1 r">{t.heroH}</Heading>
             <Text type="large" color="secondary" as="p" display="block" className="lead r">{t.lead}</Text>
-            <Search it={IT} titles={t.ticker} />
+            <Search it={IT} titles={t.ticker} groups={SOL} />
           </div>
         </section>
 

@@ -20,8 +20,8 @@
 
 .search-bar button{flex:none;width:44px;height:44px;margin:0 -5px 0 12px;border:0;border-radius:50%;background:var(--accent);color:#fff;font-size:20px;cursor:pointer;transition:background-color .2s}
 .search-bar button:hover{background:var(--accent-hi)}
-.search-bar button span{display:inline-block;transition:translate .2s}
-.search-bar button:hover span{translate:3px 0}
+.search-bar button[type=submit] span{display:inline-block;transition:translate .2s}
+.search-bar button[type=submit]:hover span{translate:3px 0}
 .search-bar button:focus-visible{border-radius:50%;outline-offset:2px}
 
 .search-results{position:absolute;left:0;right:0;top:calc(var(--h) + 10px);display:grid;grid-template-columns:1fr 1fr;gap:2px;margin:0;padding:8px;list-style:none;border-radius:26px;background:oklch(15% .035 262);border:1px solid oklch(100% 0 0 / .1);box-shadow:0 24px 60px oklch(4% .03 262 / .8)}
@@ -35,13 +35,23 @@
 .search-results strong{font-size:16px;font-weight:600}
 .search-results span{font-size:14px;color:oklch(100% 0 0 / .65)}
 
+/* copy-a-prompt button at the right end of the bar */
+.search-bar .agents{display:flex;align-items:center;gap:8px;width:auto;height:52px;margin:0 -8px 0 12px;padding:0 16px 0 10px;border:1px solid oklch(100% 0 0 / .14);border-radius:999px;background:oklch(100% 0 0 / .06);color:oklch(100% 0 0 / .85);font:500 12px/1.2 Inter,system-ui,sans-serif;white-space:nowrap;text-align:left;transition:background-color .2s,gap .2s}
+.search-bar .agents:hover{background:oklch(100% 0 0 / .12);color:#fff;gap:11px}
+.agents-icons{display:flex}.agents-icons i{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#fff;border:2px solid #0a1022}.agents-icons i+i{margin-left:-10px}
+.search-bar .agents .agents-icons svg{width:16px;height:16px}
+.search-bar .agents .agents-icons .tick{fill:none;stroke:var(--accent);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 @media (max-width:760px){
   .search{--h:56px;--orb:28px}
   .search-field{margin-left:12px;font-size:17px}
   /* the longest question has to fit; typed text stays above 16px so iOS does not zoom */
-  .search-hints{font-size:min(17px,3.9vw)}
+  .search-hints{font-size:min(17px,3.2vw)}
   .search-bar button{width:40px;height:40px;margin:0 -7px 0 8px;font-size:18px}
   .search-results{grid-template-columns:1fr}
+  /* phones have room for the icons only */
+  .search-bar .agents{height:42px;margin:0 -7px 0 6px;padding:0 5px}
+  .agents-label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .agents-icons i{width:24px;height:24px}.agents-icons i+i{margin-left:-11px}
 }
 @media (prefers-reduced-motion:reduce){.search-hints .in,.search-hints i{animation:none!important}}
 
