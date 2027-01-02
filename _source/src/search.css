@@ -45,13 +45,10 @@
   .search{--h:56px;--orb:28px}
   .search-field{margin-left:12px;font-size:17px}
   /* the longest question has to fit; typed text stays above 16px so iOS does not zoom */
-  .search-hints{font-size:min(17px,3.2vw)}
+  .search-hints{font-size:min(17px,3.9vw)}
   .search-bar button{width:40px;height:40px;margin:0 -7px 0 8px;font-size:18px}
   .search-results{grid-template-columns:1fr}
-  /* phones have room for the icons only */
-  .search-bar .agents{height:42px;margin:0 -7px 0 6px;padding:0 5px}
-  .agents-label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-  .agents-icons i{width:24px;height:24px}.agents-icons i+i{margin-left:-11px}
+  .search-bar .agents{display:none}
 }
 @media (prefers-reduced-motion:reduce){.search-hints .in,.search-hints i{animation:none!important}}
 
