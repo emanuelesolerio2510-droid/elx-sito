@@ -60,7 +60,7 @@ export function extendArticles(dist, site) {
       h = h.replace(contact, (_, a, b) => `${a}${target}#estimate${b}${lang === 'it' ? 'Preventivo' : 'Get a quote'}`);
       h = h.replace('</body>', () => `<a class="estimate" href="${target}#estimate">${lang === 'it' ? '<span class="quote-label"><span>Richiedi un </span>preventivo</span>' : 'Get a quote'}<span aria-hidden="true">→</span></a>\n</body>`);
       // the same button inside the solution box, so the two travel and dock together
-      h = h.replace(/(<div class="dock">[\s\S]*?<\/a>)(<\/div>)/, (_, a, b) => `${a}<a class="estimate in" href="${target}#estimate">${lang === 'it' ? '<span class="quote-label"><span>Richiedi un </span>preventivo</span>' : 'Get a quote'}<span aria-hidden="true">→</span></a>${b}`);
+      h = h.replace(/(<div class="dock">[\s\S]*?<\/a>)(<\/div>)/, (_, a, b) => `${a}<a class="estimate in" href="${target}#estimate">${lang === 'it' ? 'Preventivo' : 'Get a quote'}<span aria-hidden="true">→</span></a>${b}`);
       seen.add(slug);
     }
 
