@@ -31,7 +31,7 @@ const LIGHT = `body{padding-top:76px}
 @media (min-width:761px){header.nav.nav::before{display:none}}
 @media (max-width:760px){body{padding-top:64px}.nav .burger{background:#eef1f6}.nav.open .nav-links{background:#fff;border-color:#e5e8ef}
 .nav.open .nav-links>a,.nav.open .sol>button{border-color:#e5e8ef}.nav.open .nav-links a[aria-current="page"]{background:#eef1f6}.nav .sol-back{background:#fff;color:var(--ink)}
-.nav.nav.open .nav-in{background:#fff}.nav.open .nav-links a.flag{padding:0}}`;
+.nav.nav.open .nav-in{background:#fff}.nav.open .nav-links a.flag{padding:0}.nav.open .nav-links .nav-foot a.nav-cta{height:44px;padding:0 20px;border-radius:999px;font-size:.9375rem;font-weight:600}}`;
 
 // what React does on the site: phone menu button, Solutions dropdown
 const SCRIPT = `<script>(()=>{const n=document.querySelector('header.nav'),s=n.querySelector('.sol'),b=s.querySelector('button'),m=s.querySelector('.mega'),g=n.querySelector('.burger');
